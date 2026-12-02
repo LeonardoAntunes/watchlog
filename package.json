@@ -21,11 +21,12 @@
     "url": "https://github.com/LeonardoAntunes/watchlog/issues"
   },
   "homepage": "https://github.com/LeonardoAntunes/watchlog#readme",
-  "dependencies": {
-    "jquery": "^4.0.0",
-    "uuid": "^14.0.2"
-  },
-  "devDependencies": {
-    "gh-pages": "^6.3.0"
-  }
+"dependencies": {
+  "bootstrap": "^5.3.9",
+  "jquery": "^4.0.0",
+  "uuid": "^14.0.2"
+},
+"devDependencies": {
+  "gh-pages": "^6.3.0"
+}
 }

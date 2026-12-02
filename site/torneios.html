@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Torneios — Watchlog VGC</title>
+  <link
+    href="../node_modules/bootstrap/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <input type="checkbox" id="wl-drawer-toggle" class="d-none" />
+
+  <!-- Navbar idêntica ao Watchlog VGC -->
+  <header class="sticky-top wl-navbar">
+    <div class="container-xl px-3 px-lg-4 d-flex align-items-center justify-content-between gap-2 gap-lg-3" style="min-height: 60px;">
+      <!-- Zone 1: Hambúrguer (<992px) + Marca -->
+      <div class="d-flex align-items-center gap-2 flex-shrink-0">
+        <label
+          for="wl-drawer-toggle"
+          class="btn wl-btn-dark d-lg-none d-flex align-items-center justify-content-center p-0 cursor-pointer mb-0"
+          style="width: 40px; height: 40px;"
+          title="Abrir menu lateral"
+        >
+          ☰
+        </label>
+        <a href="index.html" class="d-flex align-items-center gap-2 text-decoration-none">
+          <div
+            class="rounded-3 d-flex align-items-center justify-content-center fw-bold font-mono-num"
+            style="width: 32px; height: 32px; background-color: #111827; border: 1px solid rgba(6,182,212,0.4); color: #22d3ee;"
+          >
+            W
+          </div>
+          <span class="fs-6 fw-bold text-white text-uppercase" style="letter-spacing: -0.02em;">WATCHLOG</span>
+        </a>
+      </div>
+
+      <!-- Zone 2: Abas Desktop/Tablet -->
+      <nav class="d-none d-md-flex flex-grow-1 align-items-center justify-content-center gap-3 gap-lg-4 min-w-0">
+          <a href="index.html" class="wl-nav-tab ">Meta Pokémon</a>
+          <a href="times.html" class="wl-nav-tab ">Times no Meta</a>
+          <a href="torneios.html" class="wl-nav-tab active">Torneios</a>
+          <a href="detalhes.html" class="wl-nav-tab ">Detalhes: Garchomp</a>
+          <a href="perfil.html" class="wl-nav-tab wl-user-logged-in d-none">Meu Painel</a>
+      </nav>
+
+      <!-- Zone 3: Busca (Desktop) + Botão Entrar -->
+      <div class="d-flex align-items-center gap-2 flex-shrink-0">
+        <div class="d-none d-lg-block" style="width: 220px;">
+          <input
+            type="search"
+            list="pokemon-list"
+            class="form-control form-control-sm wl-form-control"
+            placeholder="Procurar Pokémon, golpe..."
+          />
+          <datalist id="pokemon-list">
+            <option value="Garchomp">
+            <option value="Sinistcha">
+            <option value="Basculegion (M)">
+            <option value="Whimsicott">
+            <option value="Kingambit">
+            <option value="Staraptor">
+            <option value="Incineroar">
+            <option value="Charizard">
+            <option value="Gholdengo">
+            <option value="Annihilape">
+            <option value="Rillaboom">
+            <option value="Farigiraf">
+            <option value="Swampert">
+            <option value="Pelipper">
+            <option value="Archaludon">
+            <option value="Torkoal">
+          </datalist>
+        </div>
+                <!-- Estado Visitante (Deslogado) -->
+        <a
+          href="login.html"
+          class="btn btn-sm bg-cyan-subtle-wl px-3 py-2 fs-xs fw-bold text-nowrap wl-user-logged-out"
+        >
+          Entrar
+        </a>
+
+        <!-- Estado Autenticado (Logado) -->
+        <div class="d-none align-items-center gap-2 p-1 ps-2 pe-1 rounded-3 wl-card-dark border border-secondary-subtle wl-user-logged-in wl-auth-pill">
+          <a href="perfil.html" class="d-flex align-items-center gap-2 text-decoration-none">
+            <div class="wl-avatar wl-avatar-xs" style="background:linear-gradient(135deg,#06b6d4 0%,#3b82f6 100%);">
+              <span class="font-mono-num fw-bold fs-3xs text-white">LUC</span>
+            </div>
+            <div class="d-none d-sm-block text-start lh-1 pe-1">
+              <div class="fs-xs fw-bold text-white">ChompVGC</div>
+              <div class="fs-3xs text-emerald fw-semibold">● Online</div>
+            </div>
+          </a>
+          <a
+            href="login.html"
+            class="btn btn-sm wl-btn-dark px-2 py-1 fs-3xs text-danger fw-semibold wl-logout-btn"
+            title="Encerrar Sessão"
+          >
+            Sair
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu Lateral Mobile/Tablet (CSS puro) -->
+  <div id="wl-drawer-backdrop" class="wl-css-backdrop d-lg-none"></div>
+  <aside id="wl-mobile-drawer" class="wl-css-drawer d-lg-none p-3 d-flex flex-column justify-content-between">
+    <div>
+      <div class="d-flex align-items-center justify-content-between pb-3 mb-3 border-bottom border-secondary-subtle">
+        <div>
+          <div class="fs-6 fw-bold text-white text-uppercase">WATCHLOG VGC</div>
+          <div class="fs-2xs text-cyan fw-semibold">Champions · Reg M-B S3</div>
+        </div>
+        <button type="button" id="wl-drawer-close-btn" class="btn wl-btn-dark btn-sm cursor-pointer mb-0" aria-label="Fechar menu">✕</button>
+      </div>
+      <div class="d-flex flex-column gap-2">
+        <span class="px-1 fs-xxs fw-bold text-uppercase text-slate-dim">Abas da Plataforma</span>
+        <a href="index.html" class="btn wl-card text-light text-start p-2 px-3 fs-xs fw-bold">Meta Pokémon</a>
+        <a href="times.html" class="btn wl-card text-light text-start p-2 px-3 fs-xs fw-bold">Times no Meta</a>
+        <a href="torneios.html" class="btn bg-cyan-subtle-wl text-start p-2 px-3 fs-xs fw-bold">Torneios</a>
+        <a href="detalhes.html" class="btn wl-card text-light text-start p-2 px-3 fs-xs fw-bold">Detalhes: Garchomp</a>
+        <a href="perfil.html" class="btn wl-card text-light text-start p-2 px-3 fs-xs fw-bold wl-user-logged-in d-none">
+          Meu Painel / Perfil
+        </a>
+        <a href="login.html" class="btn wl-card text-light text-start p-2 px-3 fs-xs fw-bold wl-user-logged-out">
+          Login / Acesso Watchlog
+        </a>
+      </div>
+    </div>
+    <div class="wl-card-dark p-2 fs-2xs text-slate-muted">
+      Pokémon Champions · Regulation M-B (Season 3) · Sem Terastallization
+    </div>
+  </aside>
+
+  <!-- Conteúdo Principal -->
+  <main class="flex-grow-1 container-xl px-3 px-lg-4 py-3 py-md-4 wl-main-content">
+    <div class="d-flex flex-column gap-4">
+      <section class="wl-card p-3 p-md-4">
+        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+          <div>
+            <span class="fs-xs fw-bold text-cyan text-uppercase">Regulation M-B · Season 3</span>
+            <h1 class="h4 fw-bold text-white mb-1 mt-1">Torneios e Resultados Oficiais</h1>
+            <p class="fs-xs text-slate-muted mb-0">Classificações completas dos eventos Pokémon Champions com acesso rápido às equipes.</p>
+          </div>
+          <a href="times.html" class="btn btn-sm wl-btn-cyan px-3 py-2 fs-xs align-self-start">Abrir Times no Meta</a>
+        </div>
+      </section>
+
+      <div class="row g-4">
+        <div class="col-12 col-xl-8 d-flex flex-column gap-3">
+          <div class="wl-card p-3 p-md-4">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+              <div>
+                <span class="badge bg-cyan-subtle-wl fs-xxs mb-1">Regional · América Latina</span>
+                <h2 class="h6 fw-bold text-white mb-0">Campeonato Regional de São Paulo VGC</h2>
+              </div>
+              <span class="fs-2xs text-slate-muted font-mono-num">08 Nov 2026 · 684 jogadores</span>
+            </div>
+            <div class="list-group list-group-flush d-flex flex-column gap-2">
+              <div class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs">
+                <div><span class="badge bg-amber-subtle-wl font-mono-num me-2">1º Lugar</span><strong class="text-white">Lucas Mendes</strong> <span class="text-slate-muted">(BRA) · Sun + Ground Tailwind</span></div>
+                <a href="times.html" class="btn btn-sm wl-btn-dark fs-2xs px-2 py-1">Ver Time (14-1)</a>
+              </div>
+              <div class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs">
+                <div><span class="badge bg-cyan-subtle-wl font-mono-num me-2">2º Lugar</span><strong class="text-white">Mateo Silva</strong> <span class="text-slate-muted">(ARG) · Dual Intimidate Pivot</span></div>
+                <a href="times.html" class="btn btn-sm wl-btn-dark fs-2xs px-2 py-1">Ver Time (12-3)</a>
+              </div>
+              <div class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs">
+                <div><span class="badge bg-emerald-subtle-wl font-mono-num me-2">Top 4</span><strong class="text-white">Sofia Carvalho</strong> <span class="text-slate-muted">(BRA) · TailRoom Adaptability</span></div>
+                <a href="times.html" class="btn btn-sm wl-btn-dark fs-2xs px-2 py-1">Ver Time (11-3)</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="wl-card p-3 p-md-4">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+              <div>
+                <span class="badge bg-amber-subtle-wl fs-xxs mb-1">Internacional · Europa</span>
+                <h2 class="h6 fw-bold text-white mb-0">Internacional da Europa — Frankfurt</h2>
+              </div>
+              <span class="fs-2xs text-slate-muted font-mono-num">25 Out 2026 · 1.420 jogadores</span>
+            </div>
+            <div class="d-flex flex-column gap-2 fs-xs">
+              <div class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center">
+                <div><span class="badge bg-amber-subtle-wl font-mono-num me-2">1º Lugar</span><strong class="text-white">Elena Rostova</strong> <span class="text-slate-muted">(POL) · TailRoom Adaptability</span></div>
+                <a href="times.html" class="btn btn-sm wl-btn-dark fs-2xs px-2 py-1">Ver Time (16-2)</a>
+              </div>
+              <div class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center">
+                <div><span class="badge bg-cyan-subtle-wl font-mono-num me-2">2º Lugar</span><strong class="text-white">Julian Weber</strong> <span class="text-slate-muted">(GER) · Sun + Ground Tailwind</span></div>
+                <a href="times.html" class="btn btn-sm wl-btn-dark fs-2xs px-2 py-1">Ver Time (15-3)</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="wl-card p-3 p-md-4">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+              <div>
+                <span class="badge bg-cyan-subtle-wl fs-xxs mb-1">Regional · Ásia-Pacífico</span>
+                <h2 class="h6 fw-bold text-white mb-0">Champions Cup Tóquio — Master Division</h2>
+              </div>
+              <span class="fs-2xs text-slate-muted font-mono-num">14 Out 2026 · 912 jogadores</span>
+            </div>
+            <div class="d-flex flex-column gap-2 fs-xs">
+              <div class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center">
+                <div><span class="badge bg-amber-subtle-wl font-mono-num me-2">1º Lugar</span><strong class="text-white">Kenji Takahashi</strong> <span class="text-slate-muted">(JPN) · Dual Intimidate Pivot</span></div>
+                <a href="times.html" class="btn btn-sm wl-btn-dark fs-2xs px-2 py-1">Ver Time (13-1)</a>
+              </div>
+              <div class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center">
+                <div><span class="badge bg-emerald-subtle-wl font-mono-num me-2">Top 4</span><strong class="text-white">Haruto Sato</strong> <span class="text-slate-muted">(JPN) · Sun + Ground Tailwind</span></div>
+                <a href="times.html" class="btn btn-sm wl-btn-dark fs-2xs px-2 py-1">Ver Time (11-2)</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-xl-4 d-flex flex-column gap-3">
+          <div class="wl-card p-3">
+            <h3 class="fs-xs fw-bold text-uppercase text-white mb-2">Acesso Watchlog</h3>
+            <p class="fs-xs text-slate-muted mb-3">Entre na sua conta para sincronizar seus times favoritos e Pokémon pesquisados.</p>
+            <a href="login.html" class="btn wl-btn-cyan btn-sm w-100 py-2 fs-xs">Acessar Conta</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer Desktop -->
+  <footer class="d-none d-md-block w-100 py-3 mt-auto" style="background-color:#0a0e18;border-top:1px solid #282f42;">
+    <div class="container-xl px-4 d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2">
+      <div class="d-flex align-items-center gap-3">
+        <span class="fs-xs fw-bold text-uppercase text-white">Watchlog VGC</span>
+        <span class="fs-xs text-slate-muted">Telemetria e Análise Competitiva de Pokémon Champions Doubles</span>
+      </div>
+      <div class="fs-xs text-slate-muted">© 2026 Watchlog · Dados regulamentares VGC Champions Reg M-B</div>
+    </div>
+  </footer>
+
+  <!-- Barra Inferior Fixa Mobile -->
+  <nav class="d-md-none fixed-bottom wl-bottom-nav px-2 py-2">
+    <div class="row g-0 text-center align-items-center" style="height: 44px;">
+      <div class="col-3"><a href="index.html" class="text-decoration-none text-slate-muted fs-xxs fw-bold text-uppercase">Meta</a></div>
+      <div class="col-3"><a href="times.html" class="text-decoration-none text-slate-muted fs-xxs fw-bold text-uppercase">Times</a></div>
+      <div class="col-3"><a href="torneios.html" class="text-decoration-none text-cyan fs-xxs fw-bold text-uppercase">Torneios</a></div>
+      <div class="col-3"><a href="login.html" class="text-decoration-none text-slate-muted fs-xxs fw-bold text-uppercase">Login</a></div>
+    </div>
+  </nav>
+  <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

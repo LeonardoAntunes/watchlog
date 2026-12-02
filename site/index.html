@@ -1,0 +1,1204 @@
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meta Pokémon — Watchlog VGC</title>
+  <link
+    href="../node_modules/bootstrap/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <input type="checkbox" id="wl-drawer-toggle" class="d-none" />
+
+  <!-- Navbar idêntica ao Watchlog VGC -->
+  <header class="sticky-top wl-navbar">
+    <div class="container-xl px-3 px-lg-4 d-flex align-items-center justify-content-between gap-2 gap-lg-3" style="min-height: 60px;">
+      <!-- Zone 1: Hambúrguer (<992px) + Marca -->
+      <div class="d-flex align-items-center gap-2 flex-shrink-0">
+        <label
+          for="wl-drawer-toggle"
+          class="btn wl-btn-dark d-lg-none d-flex align-items-center justify-content-center p-0 cursor-pointer mb-0"
+          style="width: 40px; height: 40px;"
+          title="Abrir menu lateral"
+        >
+          ☰
+        </label>
+        <a href="index.html" class="d-flex align-items-center gap-2 text-decoration-none">
+          <div
+            class="rounded-3 d-flex align-items-center justify-content-center fw-bold font-mono-num"
+            style="width: 32px; height: 32px; background-color: #111827; border: 1px solid rgba(6,182,212,0.4); color: #22d3ee;"
+          >
+            W
+          </div>
+          <span class="fs-6 fw-bold text-white text-uppercase" style="letter-spacing: -0.02em;">WATCHLOG</span>
+        </a>
+      </div>
+
+      <!-- Zone 2: Abas Desktop/Tablet -->
+      <nav class="d-none d-md-flex flex-grow-1 align-items-center justify-content-center gap-3 gap-lg-4 min-w-0">
+          <a href="index.html" class="wl-nav-tab active">Meta Pokémon</a>
+          <a href="times.html" class="wl-nav-tab ">Times no Meta</a>
+          <a href="torneios.html" class="wl-nav-tab ">Torneios</a>
+          <a href="detalhes.html" class="wl-nav-tab ">Detalhes: Garchomp</a>
+          <a href="perfil.html" class="wl-nav-tab wl-user-logged-in d-none">Meu Painel</a>
+      </nav>
+
+      <!-- Zone 3: Busca (Desktop) + Botão Entrar -->
+      <div class="d-flex align-items-center gap-2 flex-shrink-0">
+        <div class="d-none d-lg-block" style="width: 220px;">
+          <input
+            type="search"
+            list="pokemon-list"
+            class="form-control form-control-sm wl-form-control"
+            placeholder="Procurar Pokémon, golpe..."
+          />
+          <datalist id="pokemon-list">
+            <option value="Garchomp">
+            <option value="Sinistcha">
+            <option value="Basculegion (M)">
+            <option value="Whimsicott">
+            <option value="Kingambit">
+            <option value="Staraptor">
+            <option value="Incineroar">
+            <option value="Charizard">
+            <option value="Gholdengo">
+            <option value="Annihilape">
+            <option value="Rillaboom">
+            <option value="Farigiraf">
+            <option value="Swampert">
+            <option value="Pelipper">
+            <option value="Archaludon">
+            <option value="Torkoal">
+          </datalist>
+        </div>
+                <!-- Estado Visitante (Deslogado) -->
+        <a
+          href="login.html"
+          class="btn btn-sm bg-cyan-subtle-wl px-3 py-2 fs-xs fw-bold text-nowrap wl-user-logged-out"
+        >
+          Entrar
+        </a>
+
+        <!-- Estado Autenticado (Logado) -->
+        <div class="d-none align-items-center gap-2 p-1 ps-2 pe-1 rounded-3 wl-card-dark border border-secondary-subtle wl-user-logged-in wl-auth-pill">
+          <a href="perfil.html" class="d-flex align-items-center gap-2 text-decoration-none">
+            <div class="wl-avatar wl-avatar-xs" style="background:linear-gradient(135deg,#06b6d4 0%,#3b82f6 100%);">
+              <span class="font-mono-num fw-bold fs-3xs text-white">LUC</span>
+            </div>
+            <div class="d-none d-sm-block text-start lh-1 pe-1">
+              <div class="fs-xs fw-bold text-white">ChompVGC</div>
+              <div class="fs-3xs text-emerald fw-semibold">● Online</div>
+            </div>
+          </a>
+          <a
+            href="login.html"
+            class="btn btn-sm wl-btn-dark px-2 py-1 fs-3xs text-danger fw-semibold wl-logout-btn"
+            title="Encerrar Sessão"
+          >
+            Sair
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu Lateral Mobile/Tablet (CSS puro) -->
+  <div id="wl-drawer-backdrop" class="wl-css-backdrop d-lg-none"></div>
+  <aside id="wl-mobile-drawer" class="wl-css-drawer d-lg-none p-3 d-flex flex-column justify-content-between">
+    <div>
+      <div class="d-flex align-items-center justify-content-between pb-3 mb-3 border-bottom border-secondary-subtle">
+        <div>
+          <div class="fs-6 fw-bold text-white text-uppercase">WATCHLOG VGC</div>
+          <div class="fs-2xs text-cyan fw-semibold">Champions · Reg M-B S3</div>
+        </div>
+        <button type="button" id="wl-drawer-close-btn" class="btn wl-btn-dark btn-sm cursor-pointer mb-0" aria-label="Fechar menu">✕</button>
+      </div>
+      <div class="d-flex flex-column gap-2">
+        <span class="px-1 fs-xxs fw-bold text-uppercase text-slate-dim">Abas da Plataforma</span>
+        <a href="index.html" class="btn bg-cyan-subtle-wl text-start p-2 px-3 fs-xs fw-bold">Meta Pokémon</a>
+        <a href="times.html" class="btn wl-card text-light text-start p-2 px-3 fs-xs fw-bold">Times no Meta</a>
+        <a href="torneios.html" class="btn wl-card text-light text-start p-2 px-3 fs-xs fw-bold">Torneios</a>
+        <a href="detalhes.html" class="btn wl-card text-light text-start p-2 px-3 fs-xs fw-bold">Detalhes: Garchomp</a>
+        <a href="perfil.html" class="btn wl-card text-light text-start p-2 px-3 fs-xs fw-bold wl-user-logged-in d-none">
+          Meu Painel / Perfil
+        </a>
+        <a href="login.html" class="btn wl-card text-light text-start p-2 px-3 fs-xs fw-bold wl-user-logged-out">
+          Login / Acesso Watchlog
+        </a>
+      </div>
+    </div>
+    <div class="wl-card-dark p-2 fs-2xs text-slate-muted">
+      Pokémon Champions · Regulation M-B (Season 3)
+    </div>
+  </aside>
+
+  <!-- Conteúdo Principal -->
+  <main class="flex-grow-1 container-xl px-3 px-lg-4 py-3 py-md-4 wl-main-content">
+    <div class="d-flex flex-column gap-4">
+      <!-- Meta Context Strip -->
+      <section class="wl-card p-3 p-md-4">
+        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+          <div class="d-flex flex-column gap-1">
+            <div class="d-flex flex-wrap align-items-center gap-2 fs-xs text-slate-muted fw-medium">
+              <span class="text-cyan fw-semibold">Champions VGC</span>
+              <span>·</span>
+              <span>Master Ball Tier (246.850 partidas)</span>
+              <span>·</span>
+              <span>Atualizado há 14m</span>
+            </div>
+            <h1 class="h4 fw-bold text-white mb-0">
+              Meta Pokémon Champions <span class="text-cyan">Reg M-B S3</span>
+            </h1>
+            <p class="fs-xs text-slate-muted mb-0">
+              Análise tática de taxa de escolha, times metas, pokémon populares e winrate em torneios Temporada 3.
+            </p>
+          </div>
+          <div class="d-flex flex-wrap align-items-center gap-2 flex-shrink-0">
+            <a href="times.html" class="btn wl-btn-cyan btn-sm px-3 py-2 fs-xs text-nowrap">Times &amp; Replica ID</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Spotlight Hero Card: #1 Garchomp -->
+      <section class="wl-hero-card p-3 p-md-4">
+        <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+          <div class="d-flex align-items-center gap-3">
+            <div class="wl-avatar wl-avatar-lg">
+              <picture>
+                <source type="image/webp" srcset="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto,w_120/v1795737212/DPArt_445_xjvrgs 1x, https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto,w_240/v1795737212/DPArt_445_xjvrgs 2x">
+                <img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737212/DPArt_445_xjvrgs" alt="Garchomp">
+              </picture>
+            </div>
+            <div>
+              <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
+                <span class="badge bg-amber-subtle-wl fs-xxs fw-bold font-mono-num">#1 NO META</span>
+                <span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#4F46E526;border:1px solid #4F46E566;color:#f1f5f9;">Dragão</span> <span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#D9770626;border:1px solid #D9770666;color:#f1f5f9;">Terra</span>
+              </div>
+              <h2 class="h4 fw-bold text-white mb-1">Garchomp</h2>
+              <p class="fs-xs text-slate-muted mb-0">
+                Rough Skin · Life Orb / Clear Amulet · <strong class="text-cyan">48.05%</strong> de uso · <strong class="text-emerald">54.80%</strong> WR
+              </p>
+              <div class="d-flex flex-wrap align-items-center gap-1 mt-2">
+                <span class="fs-2xs text-slate-muted me-1">Principais Golpes:</span>
+                <span class="wl-card-deep px-2 py-0 fs-2xs text-light fw-medium">Earthquake</span>
+                <span class="wl-card-deep px-2 py-0 fs-2xs text-slate-muted">Protect</span>
+                <span class="wl-card-deep px-2 py-0 fs-2xs text-slate-muted">Dragon Claw</span>
+                <span class="wl-card-deep px-2 py-0 fs-2xs text-slate-muted">Stomping Tantrum</span>
+              </div>
+            </div>
+          </div>
+          <div class="d-flex flex-wrap gap-2 flex-shrink-0">
+            <a href="detalhes.html" class="btn wl-btn-cyan btn-sm px-3 py-2 fs-xs">Ver Ficha Completa</a>
+            <a href="times.html" class="btn wl-btn-dark btn-sm px-3 py-2 fs-xs">Ver em Times</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ranking Geral + Sidebar -->
+      <div class="row g-4">
+        <div class="col-12 col-xl-8">
+          <div class="wl-card overflow-hidden d-none d-md-block">
+            <div class="px-3 py-3 border-bottom border-secondary-subtle d-flex align-items-center justify-content-between">
+              <h2 class="h6 fw-bold text-white mb-0">Ranking Geral — Pokémon Champions (Reg M-B)</h2>
+              <span class="font-mono-num fs-2xs text-slate-muted">16 Pokémon disponíveis</span>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle wl-table mb-0">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Pokémon</th>
+                    <th>Habilidade</th>
+                    <th>Item Popular</th>
+                    <th>Principais Golpes</th>
+                    <th class="text-end">Uso (%)</th>
+                    <th class="text-end">Win Rate</th>
+                    <th class="text-center" style="width: 44px;" title="Monitorar Pokémon">★</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr class="wl-row-top">
+                <td class="font-mono-num fw-bold fs-xs"><span class="text-amber">01</span></td>
+                <td>
+                  <a href="detalhes.html" class="d-flex align-items-center gap-3 text-decoration-none">
+                    <div class="wl-avatar wl-avatar-sm"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737212/DPArt_445_xjvrgs" alt="Garchomp"></div>
+                    <div>
+                      <div class="fw-bold text-white fs-xs">Garchomp</div>
+                      <div class="d-flex gap-1 mt-1"><span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#4F46E526;border:1px solid #4F46E566;color:#f1f5f9;">DRG</span> <span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#D9770626;border:1px solid #D9770666;color:#f1f5f9;">GRN</span></div>
+                    </div>
+                  </a>
+                </td>
+                <td class="fs-xs text-light fw-medium">Rough Skin</td>
+                <td class="fs-xs text-slate-muted">Life Orb</td>
+                <td><div class="d-flex flex-wrap gap-1" style="max-width:260px;"><span class="wl-card-deep px-2 py-1 fs-2xs text-light fw-medium">Earthquake</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Protect</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Dragon Claw</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Stomping Tantrum</span></div></td>
+                <td class="text-end">
+                  <span class="font-mono-num fw-bold fs-xs text-cyan">48.05%</span>
+                  <div class="ms-auto mt-1" style="width:64px;">
+                    <div class="progress wl-progress"><div class="progress-bar" style="width:76.9%;background:linear-gradient(90deg,#06b6d4 0%,#67e8f9 100%);"></div></div>
+                  </div>
+                </td>
+                <td class="text-end">
+                  <span class="badge bg-emerald-subtle-wl font-mono-num fw-bold fs-2xs">54.80%</span>
+                </td>
+              
+    <td class="text-center"><button type="button" class="btn btn-sm btn-link text-decoration-none p-0 text-slate-muted wl-save-poke-btn" data-poke-name="Garchomp" title="Monitorar Garchomp no seu perfil"><span class="wl-save-icon fs-6">☆</span></button></td>
+  </tr>
+              <tr class="">
+                <td class="font-mono-num fw-bold fs-xs"><span class="text-slate-muted">02</span></td>
+                <td>
+                  <a href="detalhes.html" class="d-flex align-items-center gap-3 text-decoration-none">
+                    <div class="wl-avatar wl-avatar-sm"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737246/pokemon-sinistcha_huyyrg.png" alt="Sinistcha"></div>
+                    <div>
+                      <div class="fw-bold text-white fs-xs">Sinistcha</div>
+                      <div class="d-flex gap-1 mt-1"><span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#4ADE8026;border:1px solid #4ADE8066;color:#f1f5f9;">GRA</span> <span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#818CF826;border:1px solid #818CF866;color:#f1f5f9;">GHO</span></div>
+                    </div>
+                  </a>
+                </td>
+                <td class="fs-xs text-light fw-medium">Hospitality</td>
+                <td class="fs-xs text-slate-muted">Sitrus Berry</td>
+                <td><div class="d-flex flex-wrap gap-1" style="max-width:260px;"><span class="wl-card-deep px-2 py-1 fs-2xs text-light fw-medium">Matcha Gotcha</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Rage Powder</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Trick Room</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Life Dew</span></div></td>
+                <td class="text-end">
+                  <span class="font-mono-num fw-bold fs-xs text-cyan">48.58%</span>
+                  <div class="ms-auto mt-1" style="width:64px;">
+                    <div class="progress wl-progress"><div class="progress-bar" style="width:77.7%;background:linear-gradient(90deg,#06b6d4 0%,#67e8f9 100%);"></div></div>
+                  </div>
+                </td>
+                <td class="text-end">
+                  <span class="badge bg-emerald-subtle-wl font-mono-num fw-bold fs-2xs">51.20%</span>
+                </td>
+              
+    <td class="text-center"><button type="button" class="btn btn-sm btn-link text-decoration-none p-0 text-slate-muted wl-save-poke-btn" data-poke-name="Sinistcha" title="Monitorar Sinistcha no seu perfil"><span class="wl-save-icon fs-6">☆</span></button></td>
+  </tr>
+              <tr class="">
+                <td class="font-mono-num fw-bold fs-xs"><span class="text-slate-muted">03</span></td>
+                <td>
+                  <a href="detalhes.html" class="d-flex align-items-center gap-3 text-decoration-none">
+                    <div class="wl-avatar wl-avatar-sm"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737314/902_dcctlg.png" alt="Basculegion (M)"></div>
+                    <div>
+                      <div class="fw-bold text-white fs-xs">Basculegion (M)</div>
+                      <div class="d-flex gap-1 mt-1"><span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#38BDF826;border:1px solid #38BDF866;color:#f1f5f9;">WAT</span> <span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#818CF826;border:1px solid #818CF866;color:#f1f5f9;">GHO</span></div>
+                    </div>
+                  </a>
+                </td>
+                <td class="fs-xs text-light fw-medium">Adaptability</td>
+                <td class="fs-xs text-slate-muted">Mystic Water</td>
+                <td><div class="d-flex flex-wrap gap-1" style="max-width:260px;"><span class="wl-card-deep px-2 py-1 fs-2xs text-light fw-medium">Wave Crash</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Last Respects</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Aqua Jet</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Protect</span></div></td>
+                <td class="text-end">
+                  <span class="font-mono-num fw-bold fs-xs text-cyan">50.82%</span>
+                  <div class="ms-auto mt-1" style="width:64px;">
+                    <div class="progress wl-progress"><div class="progress-bar" style="width:81.3%;background:linear-gradient(90deg,#06b6d4 0%,#67e8f9 100%);"></div></div>
+                  </div>
+                </td>
+                <td class="text-end">
+                  <span class="badge bg-emerald-subtle-wl font-mono-num fw-bold fs-2xs">53.40%</span>
+                </td>
+              
+    <td class="text-center"><button type="button" class="btn btn-sm btn-link text-decoration-none p-0 text-slate-muted wl-save-poke-btn" data-poke-name="Basculegion (M)" title="Monitorar Basculegion (M) no seu perfil"><span class="wl-save-icon fs-6">☆</span></button></td>
+  </tr>
+              <tr class="">
+                <td class="font-mono-num fw-bold fs-xs"><span class="text-slate-muted">04</span></td>
+                <td>
+                  <a href="detalhes.html" class="d-flex align-items-center gap-3 text-decoration-none">
+                    <div class="wl-avatar wl-avatar-sm"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737334/547_h8g0ua.png" alt="Whimsicott"></div>
+                    <div>
+                      <div class="fw-bold text-white fs-xs">Whimsicott</div>
+                      <div class="d-flex gap-1 mt-1"><span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#4ADE8026;border:1px solid #4ADE8066;color:#f1f5f9;">GRA</span> <span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#F472B626;border:1px solid #F472B666;color:#f1f5f9;">FAI</span></div>
+                    </div>
+                  </a>
+                </td>
+                <td class="fs-xs text-light fw-medium">Prankster</td>
+                <td class="fs-xs text-slate-muted">Focus Sash</td>
+                <td><div class="d-flex flex-wrap gap-1" style="max-width:260px;"><span class="wl-card-deep px-2 py-1 fs-2xs text-light fw-medium">Tailwind</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Moonblast</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Encore</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Protect</span></div></td>
+                <td class="text-end">
+                  <span class="font-mono-num fw-bold fs-xs text-cyan">48.60%</span>
+                  <div class="ms-auto mt-1" style="width:64px;">
+                    <div class="progress wl-progress"><div class="progress-bar" style="width:77.8%;background:linear-gradient(90deg,#06b6d4 0%,#67e8f9 100%);"></div></div>
+                  </div>
+                </td>
+                <td class="text-end">
+                  <span class="badge bg-emerald-subtle-wl font-mono-num fw-bold fs-2xs">51.90%</span>
+                </td>
+              
+    <td class="text-center"><button type="button" class="btn btn-sm btn-link text-decoration-none p-0 text-slate-muted wl-save-poke-btn" data-poke-name="Whimsicott" title="Monitorar Whimsicott no seu perfil"><span class="wl-save-icon fs-6">☆</span></button></td>
+  </tr>
+              <tr class="">
+                <td class="font-mono-num fw-bold fs-xs"><span class="text-slate-muted">05</span></td>
+                <td>
+                  <a href="detalhes.html" class="d-flex align-items-center gap-3 text-decoration-none">
+                    <div class="wl-avatar wl-avatar-sm"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737372/983_udn3px.png" alt="Kingambit"></div>
+                    <div>
+                      <div class="fw-bold text-white fs-xs">Kingambit</div>
+                      <div class="d-flex gap-1 mt-1"><span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#33415526;border:1px solid #33415566;color:#f1f5f9;">DRK</span> <span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#64748B26;border:1px solid #64748B66;color:#f1f5f9;">STL</span></div>
+                    </div>
+                  </a>
+                </td>
+                <td class="fs-xs text-light fw-medium">Defiant</td>
+                <td class="fs-xs text-slate-muted">Black Glasses</td>
+                <td><div class="d-flex flex-wrap gap-1" style="max-width:260px;"><span class="wl-card-deep px-2 py-1 fs-2xs text-light fw-medium">Kowtow Cleave</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Sucker Punch</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Iron Head</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Protect</span></div></td>
+                <td class="text-end">
+                  <span class="font-mono-num fw-bold fs-xs text-cyan">51.40%</span>
+                  <div class="ms-auto mt-1" style="width:64px;">
+                    <div class="progress wl-progress"><div class="progress-bar" style="width:82.2%;background:linear-gradient(90deg,#06b6d4 0%,#67e8f9 100%);"></div></div>
+                  </div>
+                </td>
+                <td class="text-end">
+                  <span class="badge bg-emerald-subtle-wl font-mono-num fw-bold fs-2xs">54.10%</span>
+                </td>
+              
+    <td class="text-center"><button type="button" class="btn btn-sm btn-link text-decoration-none p-0 text-slate-muted wl-save-poke-btn" data-poke-name="Kingambit" title="Monitorar Kingambit no seu perfil"><span class="wl-save-icon fs-6">☆</span></button></td>
+  </tr>
+              <tr class="">
+                <td class="font-mono-num fw-bold fs-xs"><span class="text-slate-muted">06</span></td>
+                <td>
+                  <a href="detalhes.html" class="d-flex align-items-center gap-3 text-decoration-none">
+                    <div class="wl-avatar wl-avatar-sm"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737387/398_wunupr.png" alt="Staraptor"></div>
+                    <div>
+                      <div class="fw-bold text-white fs-xs">Staraptor</div>
+                      <div class="d-flex gap-1 mt-1"><span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#94A3B826;border:1px solid #94A3B866;color:#f1f5f9;">NOR</span> <span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#818CF826;border:1px solid #818CF866;color:#f1f5f9;">FLY</span></div>
+                    </div>
+                  </a>
+                </td>
+                <td class="fs-xs text-light fw-medium">Intimidate</td>
+                <td class="fs-xs text-slate-muted">Choice Scarf</td>
+                <td><div class="d-flex flex-wrap gap-1" style="max-width:260px;"><span class="wl-card-deep px-2 py-1 fs-2xs text-light fw-medium">Brave Bird</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Close Combat</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">U-turn</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Final Gambit</span></div></td>
+                <td class="text-end">
+                  <span class="font-mono-num fw-bold fs-xs text-amber">44.30%</span>
+                  <div class="ms-auto mt-1" style="width:64px;">
+                    <div class="progress wl-progress"><div class="progress-bar" style="width:70.9%;background:#22d3ee;"></div></div>
+                  </div>
+                </td>
+                <td class="text-end">
+                  <span class="badge bg-emerald-subtle-wl font-mono-num fw-bold fs-2xs">52.10%</span>
+                </td>
+              
+    <td class="text-center"><button type="button" class="btn btn-sm btn-link text-decoration-none p-0 text-slate-muted wl-save-poke-btn" data-poke-name="Staraptor" title="Monitorar Staraptor no seu perfil"><span class="wl-save-icon fs-6">☆</span></button></td>
+  </tr>
+              <tr class="">
+                <td class="font-mono-num fw-bold fs-xs"><span class="text-slate-muted">07</span></td>
+                <td>
+                  <a href="detalhes.html" class="d-flex align-items-center gap-3 text-decoration-none">
+                    <div class="wl-avatar wl-avatar-sm"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737410/727_veehay.png" alt="Incineroar"></div>
+                    <div>
+                      <div class="fw-bold text-white fs-xs">Incineroar</div>
+                      <div class="d-flex gap-1 mt-1"><span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#F9731626;border:1px solid #F9731666;color:#f1f5f9;">FIR</span> <span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#33415526;border:1px solid #33415566;color:#f1f5f9;">DRK</span></div>
+                    </div>
+                  </a>
+                </td>
+                <td class="fs-xs text-light fw-medium">Intimidate</td>
+                <td class="fs-xs text-slate-muted">Sitrus Berry</td>
+                <td><div class="d-flex flex-wrap gap-1" style="max-width:260px;"><span class="wl-card-deep px-2 py-1 fs-2xs text-light fw-medium">Fake Out</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Parting Shot</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Flare Blitz</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Knock Off</span></div></td>
+                <td class="text-end">
+                  <span class="font-mono-num fw-bold fs-xs text-amber">42.10%</span>
+                  <div class="ms-auto mt-1" style="width:64px;">
+                    <div class="progress wl-progress"><div class="progress-bar" style="width:67.4%;background:#22d3ee;"></div></div>
+                  </div>
+                </td>
+                <td class="text-end">
+                  <span class="badge bg-emerald-subtle-wl font-mono-num fw-bold fs-2xs">50.80%</span>
+                </td>
+              
+    <td class="text-center"><button type="button" class="btn btn-sm btn-link text-decoration-none p-0 text-slate-muted wl-save-poke-btn" data-poke-name="Incineroar" title="Monitorar Incineroar no seu perfil"><span class="wl-save-icon fs-6">☆</span></button></td>
+  </tr>
+              <tr class="">
+                <td class="font-mono-num fw-bold fs-xs"><span class="text-slate-muted">08</span></td>
+                <td>
+                  <a href="detalhes.html" class="d-flex align-items-center gap-3 text-decoration-none">
+                    <div class="wl-avatar wl-avatar-sm"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737437/006_silyt3.png" alt="Charizard"></div>
+                    <div>
+                      <div class="fw-bold text-white fs-xs">Charizard</div>
+                      <div class="d-flex gap-1 mt-1"><span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#F9731626;border:1px solid #F9731666;color:#f1f5f9;">FIR</span> <span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#818CF826;border:1px solid #818CF866;color:#f1f5f9;">FLY</span></div>
+                    </div>
+                  </a>
+                </td>
+                <td class="fs-xs text-light fw-medium">Drought</td>
+                <td class="fs-xs text-slate-muted">Charizardite Y</td>
+                <td><div class="d-flex flex-wrap gap-1" style="max-width:260px;"><span class="wl-card-deep px-2 py-1 fs-2xs text-light fw-medium">Heat Wave</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Solar Beam</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Air Slash</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Protect</span></div></td>
+                <td class="text-end">
+                  <span class="font-mono-num fw-bold fs-xs text-cyan">49.50%</span>
+                  <div class="ms-auto mt-1" style="width:64px;">
+                    <div class="progress wl-progress"><div class="progress-bar" style="width:79.2%;background:linear-gradient(90deg,#06b6d4 0%,#67e8f9 100%);"></div></div>
+                  </div>
+                </td>
+                <td class="text-end">
+                  <span class="badge bg-emerald-subtle-wl font-mono-num fw-bold fs-2xs">53.80%</span>
+                </td>
+              
+    <td class="text-center"><button type="button" class="btn btn-sm btn-link text-decoration-none p-0 text-slate-muted wl-save-poke-btn" data-poke-name="Charizard" title="Monitorar Charizard no seu perfil"><span class="wl-save-icon fs-6">☆</span></button></td>
+  </tr>
+              <tr class="">
+                <td class="font-mono-num fw-bold fs-xs"><span class="text-slate-muted">09</span></td>
+                <td>
+                  <a href="detalhes.html" class="d-flex align-items-center gap-3 text-decoration-none">
+                    <div class="wl-avatar wl-avatar-sm"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737455/1000_a7b87v.png" alt="Gholdengo"></div>
+                    <div>
+                      <div class="fw-bold text-white fs-xs">Gholdengo</div>
+                      <div class="d-flex gap-1 mt-1"><span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#64748B26;border:1px solid #64748B66;color:#f1f5f9;">STL</span> <span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#818CF826;border:1px solid #818CF866;color:#f1f5f9;">GHO</span></div>
+                    </div>
+                  </a>
+                </td>
+                <td class="fs-xs text-light fw-medium">Good as Gold</td>
+                <td class="fs-xs text-slate-muted">Leftovers</td>
+                <td><div class="d-flex flex-wrap gap-1" style="max-width:260px;"><span class="wl-card-deep px-2 py-1 fs-2xs text-light fw-medium">Make It Rain</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Shadow Ball</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Nasty Plot</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Protect</span></div></td>
+                <td class="text-end">
+                  <span class="font-mono-num fw-bold fs-xs text-amber">18.40%</span>
+                  <div class="ms-auto mt-1" style="width:64px;">
+                    <div class="progress wl-progress"><div class="progress-bar" style="width:29.4%;background:#fbbf24;"></div></div>
+                  </div>
+                </td>
+                <td class="text-end">
+                  <span class="badge bg-emerald-subtle-wl font-mono-num fw-bold fs-2xs">53.10%</span>
+                </td>
+              
+    <td class="text-center"><button type="button" class="btn btn-sm btn-link text-decoration-none p-0 text-slate-muted wl-save-poke-btn" data-poke-name="Gholdengo" title="Monitorar Gholdengo no seu perfil"><span class="wl-save-icon fs-6">☆</span></button></td>
+  </tr>
+              <tr class="">
+                <td class="font-mono-num fw-bold fs-xs"><span class="text-slate-muted">10</span></td>
+                <td>
+                  <a href="detalhes.html" class="d-flex align-items-center gap-3 text-decoration-none">
+                    <div class="wl-avatar wl-avatar-sm"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737478/979_d4e1zc.png" alt="Annihilape"></div>
+                    <div>
+                      <div class="fw-bold text-white fs-xs">Annihilape</div>
+                      <div class="d-flex gap-1 mt-1"><span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#DC262626;border:1px solid #DC262666;color:#f1f5f9;">FGT</span> <span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#818CF826;border:1px solid #818CF866;color:#f1f5f9;">GHO</span></div>
+                    </div>
+                  </a>
+                </td>
+                <td class="fs-xs text-light fw-medium">Defiant</td>
+                <td class="fs-xs text-slate-muted">Leftovers</td>
+                <td><div class="d-flex flex-wrap gap-1" style="max-width:260px;"><span class="wl-card-deep px-2 py-1 fs-2xs text-light fw-medium">Rage Fist</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Drain Punch</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Bulk Up</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Protect</span></div></td>
+                <td class="text-end">
+                  <span class="font-mono-num fw-bold fs-xs text-amber">14.75%</span>
+                  <div class="ms-auto mt-1" style="width:64px;">
+                    <div class="progress wl-progress"><div class="progress-bar" style="width:23.6%;background:#fbbf24;"></div></div>
+                  </div>
+                </td>
+                <td class="text-end">
+                  <span class="badge bg-emerald-subtle-wl font-mono-num fw-bold fs-2xs">52.60%</span>
+                </td>
+              
+    <td class="text-center"><button type="button" class="btn btn-sm btn-link text-decoration-none p-0 text-slate-muted wl-save-poke-btn" data-poke-name="Annihilape" title="Monitorar Annihilape no seu perfil"><span class="wl-save-icon fs-6">☆</span></button></td>
+  </tr>
+              <tr class="">
+                <td class="font-mono-num fw-bold fs-xs"><span class="text-slate-muted">11</span></td>
+                <td>
+                  <a href="detalhes.html" class="d-flex align-items-center gap-3 text-decoration-none">
+                    <div class="wl-avatar wl-avatar-sm"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737493/812_slmb8k.png" alt="Rillaboom"></div>
+                    <div>
+                      <div class="fw-bold text-white fs-xs">Rillaboom</div>
+                      <div class="d-flex gap-1 mt-1"><span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#4ADE8026;border:1px solid #4ADE8066;color:#f1f5f9;">GRA</span></div>
+                    </div>
+                  </a>
+                </td>
+                <td class="fs-xs text-light fw-medium">Grassy Surge</td>
+                <td class="fs-xs text-slate-muted">Sitrus Berry</td>
+                <td><div class="d-flex flex-wrap gap-1" style="max-width:260px;"><span class="wl-card-deep px-2 py-1 fs-2xs text-light fw-medium">Fake Out</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Grassy Glide</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Wood Hammer</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">U-turn</span></div></td>
+                <td class="text-end">
+                  <span class="font-mono-num fw-bold fs-xs text-amber">12.90%</span>
+                  <div class="ms-auto mt-1" style="width:64px;">
+                    <div class="progress wl-progress"><div class="progress-bar" style="width:20.6%;background:#fbbf24;"></div></div>
+                  </div>
+                </td>
+                <td class="text-end">
+                  <span class="badge bg-emerald-subtle-wl font-mono-num fw-bold fs-2xs">51.40%</span>
+                </td>
+              
+    <td class="text-center"><button type="button" class="btn btn-sm btn-link text-decoration-none p-0 text-slate-muted wl-save-poke-btn" data-poke-name="Rillaboom" title="Monitorar Rillaboom no seu perfil"><span class="wl-save-icon fs-6">☆</span></button></td>
+  </tr>
+              <tr class="">
+                <td class="font-mono-num fw-bold fs-xs"><span class="text-slate-muted">12</span></td>
+                <td>
+                  <a href="detalhes.html" class="d-flex align-items-center gap-3 text-decoration-none">
+                    <div class="wl-avatar wl-avatar-sm"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737509/981_bizl2n.png" alt="Farigiraf"></div>
+                    <div>
+                      <div class="fw-bold text-white fs-xs">Farigiraf</div>
+                      <div class="d-flex gap-1 mt-1"><span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#94A3B826;border:1px solid #94A3B866;color:#f1f5f9;">NOR</span> <span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#EC489926;border:1px solid #EC489966;color:#f1f5f9;">PSY</span></div>
+                    </div>
+                  </a>
+                </td>
+                <td class="fs-xs text-light fw-medium">Armor Tail</td>
+                <td class="fs-xs text-slate-muted">Sitrus Berry</td>
+                <td><div class="d-flex flex-wrap gap-1" style="max-width:260px;"><span class="wl-card-deep px-2 py-1 fs-2xs text-light fw-medium">Trick Room</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Helping Hand</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Psychic</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Hyper Voice</span></div></td>
+                <td class="text-end">
+                  <span class="font-mono-num fw-bold fs-xs text-amber">11.20%</span>
+                  <div class="ms-auto mt-1" style="width:64px;">
+                    <div class="progress wl-progress"><div class="progress-bar" style="width:17.9%;background:#fbbf24;"></div></div>
+                  </div>
+                </td>
+                <td class="text-end">
+                  <span class="badge bg-emerald-subtle-wl font-mono-num fw-bold fs-2xs">52.30%</span>
+                </td>
+              
+    <td class="text-center"><button type="button" class="btn btn-sm btn-link text-decoration-none p-0 text-slate-muted wl-save-poke-btn" data-poke-name="Farigiraf" title="Monitorar Farigiraf no seu perfil"><span class="wl-save-icon fs-6">☆</span></button></td>
+  </tr>
+              <tr class="">
+                <td class="font-mono-num fw-bold fs-xs"><span class="text-slate-muted">13</span></td>
+                <td>
+                  <a href="detalhes.html" class="d-flex align-items-center gap-3 text-decoration-none">
+                    <div class="wl-avatar wl-avatar-sm"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737522/260_j7griq.png" alt="Swampert"></div>
+                    <div>
+                      <div class="fw-bold text-white fs-xs">Swampert</div>
+                      <div class="d-flex gap-1 mt-1"><span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#38BDF826;border:1px solid #38BDF866;color:#f1f5f9;">WAT</span> <span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#D9770626;border:1px solid #D9770666;color:#f1f5f9;">GRN</span></div>
+                    </div>
+                  </a>
+                </td>
+                <td class="fs-xs text-light fw-medium">Swift Swim</td>
+                <td class="fs-xs text-slate-muted">Swampertite</td>
+                <td><div class="d-flex flex-wrap gap-1" style="max-width:260px;"><span class="wl-card-deep px-2 py-1 fs-2xs text-light fw-medium">Liquidation</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">High Horsepower</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Ice Punch</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Protect</span></div></td>
+                <td class="text-end">
+                  <span class="font-mono-num fw-bold fs-xs text-amber">8.65%</span>
+                  <div class="ms-auto mt-1" style="width:64px;">
+                    <div class="progress wl-progress"><div class="progress-bar" style="width:13.8%;background:#64748b;"></div></div>
+                  </div>
+                </td>
+                <td class="text-end">
+                  <span class="badge bg-emerald-subtle-wl font-mono-num fw-bold fs-2xs">53.90%</span>
+                </td>
+              
+    <td class="text-center"><button type="button" class="btn btn-sm btn-link text-decoration-none p-0 text-slate-muted wl-save-poke-btn" data-poke-name="Swampert" title="Monitorar Swampert no seu perfil"><span class="wl-save-icon fs-6">☆</span></button></td>
+  </tr>
+              <tr class="">
+                <td class="font-mono-num fw-bold fs-xs"><span class="text-slate-muted">14</span></td>
+                <td>
+                  <a href="detalhes.html" class="d-flex align-items-center gap-3 text-decoration-none">
+                    <div class="wl-avatar wl-avatar-sm"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737540/279_xp7dam.png" alt="Pelipper"></div>
+                    <div>
+                      <div class="fw-bold text-white fs-xs">Pelipper</div>
+                      <div class="d-flex gap-1 mt-1"><span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#38BDF826;border:1px solid #38BDF866;color:#f1f5f9;">WAT</span> <span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#818CF826;border:1px solid #818CF866;color:#f1f5f9;">FLY</span></div>
+                    </div>
+                  </a>
+                </td>
+                <td class="fs-xs text-light fw-medium">Drizzle</td>
+                <td class="fs-xs text-slate-muted">Damp Rock</td>
+                <td><div class="d-flex flex-wrap gap-1" style="max-width:260px;"><span class="wl-card-deep px-2 py-1 fs-2xs text-light fw-medium">Weather Ball</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Hurricane</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Tailwind</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Protect</span></div></td>
+                <td class="text-end">
+                  <span class="font-mono-num fw-bold fs-xs text-amber">7.40%</span>
+                  <div class="ms-auto mt-1" style="width:64px;">
+                    <div class="progress wl-progress"><div class="progress-bar" style="width:11.8%;background:#64748b;"></div></div>
+                  </div>
+                </td>
+                <td class="text-end">
+                  <span class="badge bg-emerald-subtle-wl font-mono-num fw-bold fs-2xs">52.10%</span>
+                </td>
+              
+    <td class="text-center"><button type="button" class="btn btn-sm btn-link text-decoration-none p-0 text-slate-muted wl-save-poke-btn" data-poke-name="Pelipper" title="Monitorar Pelipper no seu perfil"><span class="wl-save-icon fs-6">☆</span></button></td>
+  </tr>
+              <tr class="">
+                <td class="font-mono-num fw-bold fs-xs"><span class="text-slate-muted">15</span></td>
+                <td>
+                  <a href="detalhes.html" class="d-flex align-items-center gap-3 text-decoration-none">
+                    <div class="wl-avatar wl-avatar-sm"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737552/1018_c8x94a.png" alt="Archaludon"></div>
+                    <div>
+                      <div class="fw-bold text-white fs-xs">Archaludon</div>
+                      <div class="d-flex gap-1 mt-1"><span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#64748B26;border:1px solid #64748B66;color:#f1f5f9;">STL</span> <span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#4F46E526;border:1px solid #4F46E566;color:#f1f5f9;">DRG</span></div>
+                    </div>
+                  </a>
+                </td>
+                <td class="fs-xs text-light fw-medium">Stamina</td>
+                <td class="fs-xs text-slate-muted">Leftovers</td>
+                <td><div class="d-flex flex-wrap gap-1" style="max-width:260px;"><span class="wl-card-deep px-2 py-1 fs-2xs text-light fw-medium">Electro Shot</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Body Press</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Flash Cannon</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Protect</span></div></td>
+                <td class="text-end">
+                  <span class="font-mono-num fw-bold fs-xs text-amber">6.15%</span>
+                  <div class="ms-auto mt-1" style="width:64px;">
+                    <div class="progress wl-progress"><div class="progress-bar" style="width:9.8%;background:#64748b;"></div></div>
+                  </div>
+                </td>
+                <td class="text-end">
+                  <span class="badge bg-emerald-subtle-wl font-mono-num fw-bold fs-2xs">51.90%</span>
+                </td>
+              
+    <td class="text-center"><button type="button" class="btn btn-sm btn-link text-decoration-none p-0 text-slate-muted wl-save-poke-btn" data-poke-name="Archaludon" title="Monitorar Archaludon no seu perfil"><span class="wl-save-icon fs-6">☆</span></button></td>
+  </tr>
+              <tr class="">
+                <td class="font-mono-num fw-bold fs-xs"><span class="text-slate-muted">16</span></td>
+                <td>
+                  <a href="detalhes.html" class="d-flex align-items-center gap-3 text-decoration-none">
+                    <div class="wl-avatar wl-avatar-sm"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737563/324_li6qjk.png" alt="Torkoal"></div>
+                    <div>
+                      <div class="fw-bold text-white fs-xs">Torkoal</div>
+                      <div class="d-flex gap-1 mt-1"><span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#F9731626;border:1px solid #F9731666;color:#f1f5f9;">FIR</span></div>
+                    </div>
+                  </a>
+                </td>
+                <td class="fs-xs text-light fw-medium">Drought</td>
+                <td class="fs-xs text-slate-muted">Charcoal</td>
+                <td><div class="d-flex flex-wrap gap-1" style="max-width:260px;"><span class="wl-card-deep px-2 py-1 fs-2xs text-light fw-medium">Eruption</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Heat Wave</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Protect</span> <span class="wl-card-deep px-2 py-1 fs-2xs text-slate-muted">Earth Power</span></div></td>
+                <td class="text-end">
+                  <span class="font-mono-num fw-bold fs-xs text-amber">4.80%</span>
+                  <div class="ms-auto mt-1" style="width:64px;">
+                    <div class="progress wl-progress"><div class="progress-bar" style="width:7.7%;background:#64748b;"></div></div>
+                  </div>
+                </td>
+                <td class="text-end">
+                  <span class="badge bg-emerald-subtle-wl font-mono-num fw-bold fs-2xs">50.60%</span>
+                </td>
+              
+    <td class="text-center"><button type="button" class="btn btn-sm btn-link text-decoration-none p-0 text-slate-muted wl-save-poke-btn" data-poke-name="Torkoal" title="Monitorar Torkoal no seu perfil"><span class="wl-save-icon fs-6">☆</span></button></td>
+  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="row g-2 d-md-none">
+        <div class="col-12">
+          <a href="detalhes.html" class="wl-card p-3 d-block text-decoration-none">
+            <div class="d-flex align-items-center justify-content-between gap-2">
+              <div class="d-flex align-items-center gap-2 min-w-0">
+                <span class="font-mono-num fw-bold text-amber fs-xs">01</span>
+                <div class="wl-avatar wl-avatar-sm"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737212/DPArt_445_xjvrgs" alt="Garchomp"></div>
+                <div class="min-w-0">
+                  <div class="fw-bold text-white fs-sm text-truncate">Garchomp</div>
+                  <div class="fs-2xs text-slate-muted">Rough Skin · Life Orb</div>
+                </div>
+              </div>
+              <div class="text-end flex-shrink-0">
+                <div class="font-mono-num fw-bold text-cyan fs-xs">48.05%</div>
+                <span class="badge bg-emerald-subtle-wl font-mono-num fs-xxs">54.8% WR</span>
+              </div>
+            </div>
+            <div class="d-flex align-items-center justify-content-between gap-2 mt-2 pt-2 border-top border-secondary-subtle">
+              <div class="d-flex align-items-center gap-1"><span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#4F46E526;border:1px solid #4F46E566;color:#f1f5f9;">DRG</span> <span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#D9770626;border:1px solid #D9770666;color:#f1f5f9;">GRN</span></div>
+              <span class="font-mono-num fs-2xs text-slate-muted">169 Spe</span>
+            </div>
+                        <div class="d-flex flex-wrap align-items-center gap-1 mt-2 pt-2 border-top border-secondary-subtle">
+              <span class="fs-3xs text-slate-muted me-1">Golpes:</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-light fw-medium">Earthquake</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Protect</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Dragon Claw</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Stomping Tantrum</span>
+            </div>
+          </a>
+        </div>
+        <div class="col-12">
+          <a href="detalhes.html" class="wl-card p-3 d-block text-decoration-none">
+            <div class="d-flex align-items-center justify-content-between gap-2">
+              <div class="d-flex align-items-center gap-2 min-w-0">
+                <span class="font-mono-num fw-bold text-slate-muted fs-xs">02</span>
+                <div class="wl-avatar wl-avatar-sm"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737246/pokemon-sinistcha_huyyrg.png" alt="Sinistcha"></div>
+                <div class="min-w-0">
+                  <div class="fw-bold text-white fs-sm text-truncate">Sinistcha</div>
+                  <div class="fs-2xs text-slate-muted">Hospitality · Sitrus Berry</div>
+                </div>
+              </div>
+              <div class="text-end flex-shrink-0">
+                <div class="font-mono-num fw-bold text-cyan fs-xs">48.58%</div>
+                <span class="badge bg-emerald-subtle-wl font-mono-num fs-xxs">51.2% WR</span>
+              </div>
+            </div>
+            <div class="d-flex align-items-center justify-content-between gap-2 mt-2 pt-2 border-top border-secondary-subtle">
+              <div class="d-flex align-items-center gap-1"><span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#4ADE8026;border:1px solid #4ADE8066;color:#f1f5f9;">GRA</span> <span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#818CF826;border:1px solid #818CF866;color:#f1f5f9;">GHO</span></div>
+              <span class="font-mono-num fs-2xs text-slate-muted">122 Spe</span>
+            </div>
+                        <div class="d-flex flex-wrap align-items-center gap-1 mt-2 pt-2 border-top border-secondary-subtle">
+              <span class="fs-3xs text-slate-muted me-1">Golpes:</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-light fw-medium">Matcha Gotcha</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Rage Powder</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Trick Room</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Life Dew</span>
+            </div>
+          </a>
+        </div>
+        <div class="col-12">
+          <a href="detalhes.html" class="wl-card p-3 d-block text-decoration-none">
+            <div class="d-flex align-items-center justify-content-between gap-2">
+              <div class="d-flex align-items-center gap-2 min-w-0">
+                <span class="font-mono-num fw-bold text-slate-muted fs-xs">03</span>
+                <div class="wl-avatar wl-avatar-sm"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737314/902_dcctlg.png" alt="Basculegion (M)"></div>
+                <div class="min-w-0">
+                  <div class="fw-bold text-white fs-sm text-truncate">Basculegion (M)</div>
+                  <div class="fs-2xs text-slate-muted">Adaptability · Mystic Water</div>
+                </div>
+              </div>
+              <div class="text-end flex-shrink-0">
+                <div class="font-mono-num fw-bold text-cyan fs-xs">50.82%</div>
+                <span class="badge bg-emerald-subtle-wl font-mono-num fs-xxs">53.4% WR</span>
+              </div>
+            </div>
+            <div class="d-flex align-items-center justify-content-between gap-2 mt-2 pt-2 border-top border-secondary-subtle">
+              <div class="d-flex align-items-center gap-1"><span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#38BDF826;border:1px solid #38BDF866;color:#f1f5f9;">WAT</span> <span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#818CF826;border:1px solid #818CF866;color:#f1f5f9;">GHO</span></div>
+              <span class="font-mono-num fs-2xs text-slate-muted">130 Spe</span>
+            </div>
+                        <div class="d-flex flex-wrap align-items-center gap-1 mt-2 pt-2 border-top border-secondary-subtle">
+              <span class="fs-3xs text-slate-muted me-1">Golpes:</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-light fw-medium">Wave Crash</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Last Respects</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Aqua Jet</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Protect</span>
+            </div>
+          </a>
+        </div>
+        <div class="col-12">
+          <a href="detalhes.html" class="wl-card p-3 d-block text-decoration-none">
+            <div class="d-flex align-items-center justify-content-between gap-2">
+              <div class="d-flex align-items-center gap-2 min-w-0">
+                <span class="font-mono-num fw-bold text-slate-muted fs-xs">04</span>
+                <div class="wl-avatar wl-avatar-sm"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737334/547_h8g0ua.png" alt="Whimsicott"></div>
+                <div class="min-w-0">
+                  <div class="fw-bold text-white fs-sm text-truncate">Whimsicott</div>
+                  <div class="fs-2xs text-slate-muted">Prankster · Focus Sash</div>
+                </div>
+              </div>
+              <div class="text-end flex-shrink-0">
+                <div class="font-mono-num fw-bold text-cyan fs-xs">48.60%</div>
+                <span class="badge bg-emerald-subtle-wl font-mono-num fs-xxs">51.9% WR</span>
+              </div>
+            </div>
+            <div class="d-flex align-items-center justify-content-between gap-2 mt-2 pt-2 border-top border-secondary-subtle">
+              <div class="d-flex align-items-center gap-1"><span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#4ADE8026;border:1px solid #4ADE8066;color:#f1f5f9;">GRA</span> <span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#F472B626;border:1px solid #F472B666;color:#f1f5f9;">FAI</span></div>
+              <span class="font-mono-num fs-2xs text-slate-muted">184 Spe</span>
+            </div>
+                        <div class="d-flex flex-wrap align-items-center gap-1 mt-2 pt-2 border-top border-secondary-subtle">
+              <span class="fs-3xs text-slate-muted me-1">Golpes:</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-light fw-medium">Tailwind</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Moonblast</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Encore</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Protect</span>
+            </div>
+          </a>
+        </div>
+        <div class="col-12">
+          <a href="detalhes.html" class="wl-card p-3 d-block text-decoration-none">
+            <div class="d-flex align-items-center justify-content-between gap-2">
+              <div class="d-flex align-items-center gap-2 min-w-0">
+                <span class="font-mono-num fw-bold text-slate-muted fs-xs">05</span>
+                <div class="wl-avatar wl-avatar-sm"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737372/983_udn3px.png" alt="Kingambit"></div>
+                <div class="min-w-0">
+                  <div class="fw-bold text-white fs-sm text-truncate">Kingambit</div>
+                  <div class="fs-2xs text-slate-muted">Defiant · Black Glasses</div>
+                </div>
+              </div>
+              <div class="text-end flex-shrink-0">
+                <div class="font-mono-num fw-bold text-cyan fs-xs">51.40%</div>
+                <span class="badge bg-emerald-subtle-wl font-mono-num fs-xxs">54.1% WR</span>
+              </div>
+            </div>
+            <div class="d-flex align-items-center justify-content-between gap-2 mt-2 pt-2 border-top border-secondary-subtle">
+              <div class="d-flex align-items-center gap-1"><span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#33415526;border:1px solid #33415566;color:#f1f5f9;">DRK</span> <span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#64748B26;border:1px solid #64748B66;color:#f1f5f9;">STL</span></div>
+              <span class="font-mono-num fs-2xs text-slate-muted">70 Spe</span>
+            </div>
+                        <div class="d-flex flex-wrap align-items-center gap-1 mt-2 pt-2 border-top border-secondary-subtle">
+              <span class="fs-3xs text-slate-muted me-1">Golpes:</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-light fw-medium">Kowtow Cleave</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Sucker Punch</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Iron Head</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Protect</span>
+            </div>
+          </a>
+        </div>
+        <div class="col-12">
+          <a href="detalhes.html" class="wl-card p-3 d-block text-decoration-none">
+            <div class="d-flex align-items-center justify-content-between gap-2">
+              <div class="d-flex align-items-center gap-2 min-w-0">
+                <span class="font-mono-num fw-bold text-slate-muted fs-xs">06</span>
+                <div class="wl-avatar wl-avatar-sm"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737387/398_wunupr.png" alt="Staraptor"></div>
+                <div class="min-w-0">
+                  <div class="fw-bold text-white fs-sm text-truncate">Staraptor</div>
+                  <div class="fs-2xs text-slate-muted">Intimidate · Choice Scarf</div>
+                </div>
+              </div>
+              <div class="text-end flex-shrink-0">
+                <div class="font-mono-num fw-bold text-amber fs-xs">44.30%</div>
+                <span class="badge bg-emerald-subtle-wl font-mono-num fs-xxs">52.1% WR</span>
+              </div>
+            </div>
+            <div class="d-flex align-items-center justify-content-between gap-2 mt-2 pt-2 border-top border-secondary-subtle">
+              <div class="d-flex align-items-center gap-1"><span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#94A3B826;border:1px solid #94A3B866;color:#f1f5f9;">NOR</span> <span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#818CF826;border:1px solid #818CF866;color:#f1f5f9;">FLY</span></div>
+              <span class="font-mono-num fs-2xs text-slate-muted">250 Spe</span>
+            </div>
+                        <div class="d-flex flex-wrap align-items-center gap-1 mt-2 pt-2 border-top border-secondary-subtle">
+              <span class="fs-3xs text-slate-muted me-1">Golpes:</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-light fw-medium">Brave Bird</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Close Combat</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">U-turn</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Final Gambit</span>
+            </div>
+          </a>
+        </div>
+        <div class="col-12">
+          <a href="detalhes.html" class="wl-card p-3 d-block text-decoration-none">
+            <div class="d-flex align-items-center justify-content-between gap-2">
+              <div class="d-flex align-items-center gap-2 min-w-0">
+                <span class="font-mono-num fw-bold text-slate-muted fs-xs">07</span>
+                <div class="wl-avatar wl-avatar-sm"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737410/727_veehay.png" alt="Incineroar"></div>
+                <div class="min-w-0">
+                  <div class="fw-bold text-white fs-sm text-truncate">Incineroar</div>
+                  <div class="fs-2xs text-slate-muted">Intimidate · Sitrus Berry</div>
+                </div>
+              </div>
+              <div class="text-end flex-shrink-0">
+                <div class="font-mono-num fw-bold text-amber fs-xs">42.10%</div>
+                <span class="badge bg-emerald-subtle-wl font-mono-num fs-xxs">50.8% WR</span>
+              </div>
+            </div>
+            <div class="d-flex align-items-center justify-content-between gap-2 mt-2 pt-2 border-top border-secondary-subtle">
+              <div class="d-flex align-items-center gap-1"><span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#F9731626;border:1px solid #F9731666;color:#f1f5f9;">FIR</span> <span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#33415526;border:1px solid #33415566;color:#f1f5f9;">DRK</span></div>
+              <span class="font-mono-num fs-2xs text-slate-muted">80 Spe</span>
+            </div>
+                        <div class="d-flex flex-wrap align-items-center gap-1 mt-2 pt-2 border-top border-secondary-subtle">
+              <span class="fs-3xs text-slate-muted me-1">Golpes:</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-light fw-medium">Fake Out</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Parting Shot</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Flare Blitz</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Knock Off</span>
+            </div>
+          </a>
+        </div>
+        <div class="col-12">
+          <a href="detalhes.html" class="wl-card p-3 d-block text-decoration-none">
+            <div class="d-flex align-items-center justify-content-between gap-2">
+              <div class="d-flex align-items-center gap-2 min-w-0">
+                <span class="font-mono-num fw-bold text-slate-muted fs-xs">08</span>
+                <div class="wl-avatar wl-avatar-sm"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737437/006_silyt3.png" alt="Charizard"></div>
+                <div class="min-w-0">
+                  <div class="fw-bold text-white fs-sm text-truncate">Charizard</div>
+                  <div class="fs-2xs text-slate-muted">Solar Power · Charizardite Y</div>
+                </div>
+              </div>
+              <div class="text-end flex-shrink-0">
+                <div class="font-mono-num fw-bold text-cyan fs-xs">49.50%</div>
+                <span class="badge bg-emerald-subtle-wl font-mono-num fs-xxs">53.8% WR</span>
+              </div>
+            </div>
+            <div class="d-flex align-items-center justify-content-between gap-2 mt-2 pt-2 border-top border-secondary-subtle">
+              <div class="d-flex align-items-center gap-1"><span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#F9731626;border:1px solid #F9731666;color:#f1f5f9;">FIR</span> <span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#818CF826;border:1px solid #818CF866;color:#f1f5f9;">FLY</span></div>
+              <span class="font-mono-num fs-2xs text-slate-muted">167 Spe</span>
+            </div>
+                        <div class="d-flex flex-wrap align-items-center gap-1 mt-2 pt-2 border-top border-secondary-subtle">
+              <span class="fs-3xs text-slate-muted me-1">Golpes:</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-light fw-medium">Heat Wave</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Solar Beam</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Air Slash</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Protect</span>
+            </div>
+          </a>
+        </div>
+        <div class="col-12">
+          <a href="detalhes.html" class="wl-card p-3 d-block text-decoration-none">
+            <div class="d-flex align-items-center justify-content-between gap-2">
+              <div class="d-flex align-items-center gap-2 min-w-0">
+                <span class="font-mono-num fw-bold text-slate-muted fs-xs">09</span>
+                <div class="wl-avatar wl-avatar-sm"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737455/1000_a7b87v.png" alt="Gholdengo"></div>
+                <div class="min-w-0">
+                  <div class="fw-bold text-white fs-sm text-truncate">Gholdengo</div>
+                  <div class="fs-2xs text-slate-muted">Good as Gold · Leftovers</div>
+                </div>
+              </div>
+              <div class="text-end flex-shrink-0">
+                <div class="font-mono-num fw-bold text-amber fs-xs">18.40%</div>
+                <span class="badge bg-emerald-subtle-wl font-mono-num fs-xxs">53.1% WR</span>
+              </div>
+            </div>
+            <div class="d-flex align-items-center justify-content-between gap-2 mt-2 pt-2 border-top border-secondary-subtle">
+              <div class="d-flex align-items-center gap-1"><span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#64748B26;border:1px solid #64748B66;color:#f1f5f9;">STL</span> <span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#818CF826;border:1px solid #818CF866;color:#f1f5f9;">GHO</span></div>
+              <span class="font-mono-num fs-2xs text-slate-muted">136 Spe</span>
+            </div>
+                        <div class="d-flex flex-wrap align-items-center gap-1 mt-2 pt-2 border-top border-secondary-subtle">
+              <span class="fs-3xs text-slate-muted me-1">Golpes:</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-light fw-medium">Make It Rain</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Shadow Ball</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Nasty Plot</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Protect</span>
+            </div>
+          </a>
+        </div>
+        <div class="col-12">
+          <a href="detalhes.html" class="wl-card p-3 d-block text-decoration-none">
+            <div class="d-flex align-items-center justify-content-between gap-2">
+              <div class="d-flex align-items-center gap-2 min-w-0">
+                <span class="font-mono-num fw-bold text-slate-muted fs-xs">10</span>
+                <div class="wl-avatar wl-avatar-sm"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737478/979_d4e1zc.png" alt="Annihilape"></div>
+                <div class="min-w-0">
+                  <div class="fw-bold text-white fs-sm text-truncate">Annihilape</div>
+                  <div class="fs-2xs text-slate-muted">Defiant · Leftovers</div>
+                </div>
+              </div>
+              <div class="text-end flex-shrink-0">
+                <div class="font-mono-num fw-bold text-amber fs-xs">14.75%</div>
+                <span class="badge bg-emerald-subtle-wl font-mono-num fs-xxs">52.6% WR</span>
+              </div>
+            </div>
+            <div class="d-flex align-items-center justify-content-between gap-2 mt-2 pt-2 border-top border-secondary-subtle">
+              <div class="d-flex align-items-center gap-1"><span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#DC262626;border:1px solid #DC262666;color:#f1f5f9;">FGT</span> <span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#818CF826;border:1px solid #818CF866;color:#f1f5f9;">GHO</span></div>
+              <span class="font-mono-num fs-2xs text-slate-muted">156 Spe</span>
+            </div>
+                        <div class="d-flex flex-wrap align-items-center gap-1 mt-2 pt-2 border-top border-secondary-subtle">
+              <span class="fs-3xs text-slate-muted me-1">Golpes:</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-light fw-medium">Rage Fist</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Drain Punch</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Bulk Up</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Protect</span>
+            </div>
+          </a>
+        </div>
+        <div class="col-12">
+          <a href="detalhes.html" class="wl-card p-3 d-block text-decoration-none">
+            <div class="d-flex align-items-center justify-content-between gap-2">
+              <div class="d-flex align-items-center gap-2 min-w-0">
+                <span class="font-mono-num fw-bold text-slate-muted fs-xs">11</span>
+                <div class="wl-avatar wl-avatar-sm"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737493/812_slmb8k.png" alt="Rillaboom"></div>
+                <div class="min-w-0">
+                  <div class="fw-bold text-white fs-sm text-truncate">Rillaboom</div>
+                  <div class="fs-2xs text-slate-muted">Grassy Surge · Sitrus Berry</div>
+                </div>
+              </div>
+              <div class="text-end flex-shrink-0">
+                <div class="font-mono-num fw-bold text-amber fs-xs">12.90%</div>
+                <span class="badge bg-emerald-subtle-wl font-mono-num fs-xxs">51.4% WR</span>
+              </div>
+            </div>
+            <div class="d-flex align-items-center justify-content-between gap-2 mt-2 pt-2 border-top border-secondary-subtle">
+              <div class="d-flex align-items-center gap-1"><span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#4ADE8026;border:1px solid #4ADE8066;color:#f1f5f9;">GRA</span></div>
+              <span class="font-mono-num fs-2xs text-slate-muted">137 Spe</span>
+            </div>
+                        <div class="d-flex flex-wrap align-items-center gap-1 mt-2 pt-2 border-top border-secondary-subtle">
+              <span class="fs-3xs text-slate-muted me-1">Golpes:</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-light fw-medium">Fake Out</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Grassy Glide</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Wood Hammer</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">U-turn</span>
+            </div>
+          </a>
+        </div>
+        <div class="col-12">
+          <a href="detalhes.html" class="wl-card p-3 d-block text-decoration-none">
+            <div class="d-flex align-items-center justify-content-between gap-2">
+              <div class="d-flex align-items-center gap-2 min-w-0">
+                <span class="font-mono-num fw-bold text-slate-muted fs-xs">12</span>
+                <div class="wl-avatar wl-avatar-sm"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737509/981_bizl2n.png" alt="Farigiraf"></div>
+                <div class="min-w-0">
+                  <div class="fw-bold text-white fs-sm text-truncate">Farigiraf</div>
+                  <div class="fs-2xs text-slate-muted">Armor Tail · Sitrus Berry</div>
+                </div>
+              </div>
+              <div class="text-end flex-shrink-0">
+                <div class="font-mono-num fw-bold text-amber fs-xs">11.20%</div>
+                <span class="badge bg-emerald-subtle-wl font-mono-num fs-xxs">52.3% WR</span>
+              </div>
+            </div>
+            <div class="d-flex align-items-center justify-content-between gap-2 mt-2 pt-2 border-top border-secondary-subtle">
+              <div class="d-flex align-items-center gap-1"><span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#94A3B826;border:1px solid #94A3B866;color:#f1f5f9;">NOR</span> <span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#EC489926;border:1px solid #EC489966;color:#f1f5f9;">PSY</span></div>
+              <span class="font-mono-num fs-2xs text-slate-muted">80 Spe</span>
+            </div>
+                        <div class="d-flex flex-wrap align-items-center gap-1 mt-2 pt-2 border-top border-secondary-subtle">
+              <span class="fs-3xs text-slate-muted me-1">Golpes:</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-light fw-medium">Trick Room</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Helping Hand</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Psychic</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Hyper Voice</span>
+            </div>
+          </a>
+        </div>
+        <div class="col-12">
+          <a href="detalhes.html" class="wl-card p-3 d-block text-decoration-none">
+            <div class="d-flex align-items-center justify-content-between gap-2">
+              <div class="d-flex align-items-center gap-2 min-w-0">
+                <span class="font-mono-num fw-bold text-slate-muted fs-xs">13</span>
+                <div class="wl-avatar wl-avatar-sm"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737522/260_j7griq.png" alt="Swampert"></div>
+                <div class="min-w-0">
+                  <div class="fw-bold text-white fs-sm text-truncate">Swampert</div>
+                  <div class="fs-2xs text-slate-muted">Swift Swim · Swampertite</div>
+                </div>
+              </div>
+              <div class="text-end flex-shrink-0">
+                <div class="font-mono-num fw-bold text-amber fs-xs">8.65%</div>
+                <span class="badge bg-emerald-subtle-wl font-mono-num fs-xxs">53.9% WR</span>
+              </div>
+            </div>
+            <div class="d-flex align-items-center justify-content-between gap-2 mt-2 pt-2 border-top border-secondary-subtle">
+              <div class="d-flex align-items-center gap-1"><span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#38BDF826;border:1px solid #38BDF866;color:#f1f5f9;">WAT</span> <span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#D9770626;border:1px solid #D9770666;color:#f1f5f9;">GRN</span></div>
+              <span class="font-mono-num fs-2xs text-slate-muted">122 Spe</span>
+            </div>
+                        <div class="d-flex flex-wrap align-items-center gap-1 mt-2 pt-2 border-top border-secondary-subtle">
+              <span class="fs-3xs text-slate-muted me-1">Golpes:</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-light fw-medium">Liquidation</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">High Horsepower</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Ice Punch</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Protect</span>
+            </div>
+          </a>
+        </div>
+        <div class="col-12">
+          <a href="detalhes.html" class="wl-card p-3 d-block text-decoration-none">
+            <div class="d-flex align-items-center justify-content-between gap-2">
+              <div class="d-flex align-items-center gap-2 min-w-0">
+                <span class="font-mono-num fw-bold text-slate-muted fs-xs">14</span>
+                <div class="wl-avatar wl-avatar-sm"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737540/279_xp7dam.png" alt="Pelipper"></div>
+                <div class="min-w-0">
+                  <div class="fw-bold text-white fs-sm text-truncate">Pelipper</div>
+                  <div class="fs-2xs text-slate-muted">Drizzle · Damp Rock</div>
+                </div>
+              </div>
+              <div class="text-end flex-shrink-0">
+                <div class="font-mono-num fw-bold text-amber fs-xs">7.40%</div>
+                <span class="badge bg-emerald-subtle-wl font-mono-num fs-xxs">52.1% WR</span>
+              </div>
+            </div>
+            <div class="d-flex align-items-center justify-content-between gap-2 mt-2 pt-2 border-top border-secondary-subtle">
+              <div class="d-flex align-items-center gap-1"><span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#38BDF826;border:1px solid #38BDF866;color:#f1f5f9;">WAT</span> <span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#818CF826;border:1px solid #818CF866;color:#f1f5f9;">FLY</span></div>
+              <span class="font-mono-num fs-2xs text-slate-muted">117 Spe</span>
+            </div>
+                        <div class="d-flex flex-wrap align-items-center gap-1 mt-2 pt-2 border-top border-secondary-subtle">
+              <span class="fs-3xs text-slate-muted me-1">Golpes:</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-light fw-medium">Weather Ball</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Hurricane</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Tailwind</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Protect</span>
+            </div>
+          </a>
+        </div>
+        <div class="col-12">
+          <a href="detalhes.html" class="wl-card p-3 d-block text-decoration-none">
+            <div class="d-flex align-items-center justify-content-between gap-2">
+              <div class="d-flex align-items-center gap-2 min-w-0">
+                <span class="font-mono-num fw-bold text-slate-muted fs-xs">15</span>
+                <div class="wl-avatar wl-avatar-sm"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737540/279_xp7dam.png" alt="Archaludon"></div>
+                <div class="min-w-0">
+                  <div class="fw-bold text-white fs-sm text-truncate">Archaludon</div>
+                  <div class="fs-2xs text-slate-muted">Stamina · Leftovers</div>
+                </div>
+              </div>
+              <div class="text-end flex-shrink-0">
+                <div class="font-mono-num fw-bold text-amber fs-xs">6.15%</div>
+                <span class="badge bg-emerald-subtle-wl font-mono-num fs-xxs">51.9% WR</span>
+              </div>
+            </div>
+            <div class="d-flex align-items-center justify-content-between gap-2 mt-2 pt-2 border-top border-secondary-subtle">
+              <div class="d-flex align-items-center gap-1"><span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#64748B26;border:1px solid #64748B66;color:#f1f5f9;">STL</span> <span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#4F46E526;border:1px solid #4F46E566;color:#f1f5f9;">DRG</span></div>
+              <span class="font-mono-num fs-2xs text-slate-muted">137 Spe</span>
+            </div>
+                        <div class="d-flex flex-wrap align-items-center gap-1 mt-2 pt-2 border-top border-secondary-subtle">
+              <span class="fs-3xs text-slate-muted me-1">Golpes:</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-light fw-medium">Electro Shot</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Body Press</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Flash Cannon</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Protect</span>
+            </div>
+          </a>
+        </div>
+        <div class="col-12">
+          <a href="detalhes.html" class="wl-card p-3 d-block text-decoration-none">
+            <div class="d-flex align-items-center justify-content-between gap-2">
+              <div class="d-flex align-items-center gap-2 min-w-0">
+                <span class="font-mono-num fw-bold text-slate-muted fs-xs">16</span>
+                <div class="wl-avatar wl-avatar-sm"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737563/324_li6qjk.png" alt="Torkoal"></div>
+                <div class="min-w-0">
+                  <div class="fw-bold text-white fs-sm text-truncate">Torkoal</div>
+                  <div class="fs-2xs text-slate-muted">Drought · Charcoal</div>
+                </div>
+              </div>
+              <div class="text-end flex-shrink-0">
+                <div class="font-mono-num fw-bold text-amber fs-xs">4.80%</div>
+                <span class="badge bg-emerald-subtle-wl font-mono-num fs-xxs">50.6% WR</span>
+              </div>
+            </div>
+            <div class="d-flex align-items-center justify-content-between gap-2 mt-2 pt-2 border-top border-secondary-subtle">
+              <div class="d-flex align-items-center gap-1"><span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap" style="height:20px;padding:0 6px;font-size:.625rem;letter-spacing:.05em;background-color:#F9731626;border:1px solid #F9731666;color:#f1f5f9;">FIR</span></div>
+              <span class="font-mono-num fs-2xs text-slate-muted">40 Spe</span>
+            </div>
+                        <div class="d-flex flex-wrap align-items-center gap-1 mt-2 pt-2 border-top border-secondary-subtle">
+              <span class="fs-3xs text-slate-muted me-1">Golpes:</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-light fw-medium">Eruption</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Heat Wave</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Protect</span>
+              <span class="wl-card-deep px-2 py-0 fs-3xs text-slate-muted">Earth Power</span>
+            </div>
+          </a>
+        </div>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-12 col-xl-4 d-flex flex-column gap-3">
+          <div class="wl-card p-3">
+            <h3 class="fs-xs fw-bold text-uppercase text-white mb-3">Principais Cores de Sinergia</h3>
+            <div class="d-flex flex-column gap-2">
+              <div class="wl-card-dark p-2 px-3 d-flex align-items-center justify-content-between">
+                <div>
+                  <div class="fw-bold text-white fs-xs">Charizard + Garchomp</div>
+                  <div class="fs-2xs text-slate-muted">Sun + Ground Coverage · 16.3% uso</div>
+                </div>
+                <span class="font-mono-num fw-bold text-emerald fs-xs">57.2%</span>
+              </div>
+              <div class="wl-card-dark p-2 px-3 d-flex align-items-center justify-content-between">
+                <div>
+                  <div class="fw-bold text-white fs-xs">Garchomp + Kingambit</div>
+                  <div class="fs-2xs text-slate-muted">Anti-Intimidate Dual Threat · 14.9% uso</div>
+                </div>
+                <span class="font-mono-num fw-bold text-emerald fs-xs">56.0%</span>
+              </div>
+              <div class="wl-card-dark p-2 px-3 d-flex align-items-center justify-content-between">
+                <div>
+                  <div class="fw-bold text-white fs-xs">Whimsicott + Garchomp</div>
+                  <div class="fs-2xs text-slate-muted">Fast Priority Tailwind Spike · 13.4% uso</div>
+                </div>
+                <span class="font-mono-num fw-bold text-emerald fs-xs">54.9%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="wl-card p-3">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <h3 class="fs-xs fw-bold text-uppercase text-white mb-0">Speed Tiers</h3>
+              <span class="fs-xxs text-slate-muted font-mono-num">Nível 50 (Spe)</span>
+            </div>
+            <div class="d-flex flex-column gap-2 fs-xs">
+              <div class="wl-card-dark p-2 px-3 d-flex justify-content-between">
+                <span class="text-light">Choice Scarf Staraptor (32 SP)</span>
+                <span class="font-mono-num fw-bold text-cyan">250</span>
+              </div>
+              <div class="wl-card-dark p-2 px-3 d-flex justify-content-between">
+                <span class="text-light">+Tailwind Whimsicott (32 SP)</span>
+                <span class="font-mono-num fw-bold text-cyan">234</span>
+              </div>
+              <div class="wl-card-dark p-2 px-3 d-flex justify-content-between border-info">
+                <span class="fw-bold text-white">Garchomp (Jolly 32 SP Spe)</span>
+                <span class="font-mono-num fw-bold text-cyan">169</span>
+              </div>
+              <div class="wl-card-dark p-2 px-3 d-flex justify-content-between">
+                <span class="text-light">Charizard (Timid 32 SP)</span>
+                <span class="font-mono-num fw-bold text-amber">167</span>
+              </div>
+              <div class="wl-card-dark p-2 px-3 d-flex justify-content-between">
+                <span class="text-light">Kingambit (Adamant 0 SP Spe)</span>
+                <span class="font-mono-num fw-bold text-slate-muted">70</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer Desktop -->
+  <footer class="d-none d-md-block w-100 py-3 mt-auto" style="background-color:#0a0e18;border-top:1px solid #282f42;">
+    <div class="container-xl px-4 d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2">
+      <div class="d-flex align-items-center gap-3">
+        <span class="fs-xs fw-bold text-uppercase text-white">Watchlog VGC</span>
+        <span class="fs-xs text-slate-muted">Telemetria e Análise Competitiva de Pokémon Champions Doubles</span>
+      </div>
+      <div class="fs-xs text-slate-muted">© 2026 Watchlog · Dados regulamentares VGC Champions Reg M-B</div>
+    </div>
+  </footer>
+
+  <!-- Barra Inferior Fixa Mobile -->
+  <nav class="d-md-none fixed-bottom wl-bottom-nav px-2 py-2">
+    <div class="row g-0 text-center align-items-center" style="height: 44px;">
+      <div class="col-3"><a href="index.html" class="text-decoration-none text-cyan fs-xxs fw-bold text-uppercase">Meta</a></div>
+      <div class="col-3"><a href="times.html" class="text-decoration-none text-slate-muted fs-xxs fw-bold text-uppercase">Times</a></div>
+      <div class="col-3"><a href="torneios.html" class="text-decoration-none text-slate-muted fs-xxs fw-bold text-uppercase">Torneios</a></div>
+      <div class="col-3"><a href="login.html" class="text-decoration-none text-slate-muted fs-xxs fw-bold text-uppercase">Login</a></div>
+    </div>
+  </nav>
+  <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

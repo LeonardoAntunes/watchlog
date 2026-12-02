@@ -1,0 +1,520 @@
+/* Watchlog VGC — Tema Escuro Bootstrap 5.3 (HTML + CSS puro) */
+:root,
+[data-bs-theme="dark"] {
+  --bs-body-bg: #0f131d;
+  --bs-body-color: #f8fafc;
+  --bs-secondary-bg: #111827;
+  --bs-tertiary-bg: #171b26;
+  --bs-border-color: #282f42;
+  --bs-primary: #06b6d4;
+  --bs-font-sans-serif: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --bs-font-monospace: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --bs-table-bg: transparent;
+  --bs-table-color: #f8fafc;
+  --bs-table-hover-bg: #1d2230;
+  --bs-table-border-color: rgba(40, 47, 66, 0.65);
+}
+
+body {
+  background-color: #0f131d;
+  color: #f8fafc;
+  font-family: var(--bs-font-sans-serif);
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+main { flex: 1 0 auto; }
+
+.font-mono-num {
+  font-family: var(--bs-font-monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+.fs-xxs { font-size: clamp(0.5625rem, 0.55rem + 0.15vw, 0.625rem); }
+.fs-2xs { font-size: clamp(0.625rem, 0.6rem + 0.2vw, 0.6875rem); }
+.fs-xs { font-size: clamp(0.6875rem, 0.65rem + 0.25vw, 0.75rem); } 
+.fs-sm { font-size: clamp(0.8125rem, 0.75rem + 0.35vw, 0.875rem); }
+.cursor-pointer { cursor: pointer; }
+.min-w-0 { min-width: 0; }
+
+.text-cyan { color: #22d3ee !important; }
+.text-cyan-light { color: #67e8f9 !important; }
+.text-amber { color: #fbbf24 !important; }
+.text-emerald { color: #34d399 !important; }
+.text-slate-muted { color: #94a3b8 !important; }
+.text-slate-dim { color: #64748b !important; }
+
+.wl-navbar {
+  background-color: rgba(15, 19, 29, 0.95);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid #282f42;
+  z-index: 1030;
+}
+
+.wl-nav-tab {
+  position: relative;
+  padding: 1.15rem 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.wl-nav-tab:hover { color: #ffffff; }
+.wl-nav-tab.active { color: #22d3ee; }
+
+.wl-nav-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: #22d3ee;
+  border-radius: 2px 2px 0 0;
+}
+
+.wl-bottom-nav {
+  background-color: rgba(11, 15, 25, 0.94);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  z-index: 1030;
+}
+
+.wl-card {
+  background-color: #171b26;
+  border: 1px solid #282f42;
+  border-radius: 0.75rem;
+}
+
+.wl-card-dark {
+  background-color: #111827;
+  border: 1px solid #282f42;
+  border-radius: 0.5rem;
+}
+
+.wl-card-deep {
+  background-color: #0b0f19;
+  border: 1px solid #282f42;
+  border-radius: 0.5rem;
+}
+
+.wl-hero-card {
+  background: linear-gradient(135deg, #171b26 0%, #111827 52%, #0f172a 100%);
+  border: 1px solid rgba(6, 182, 212, 0.45);
+  border-radius: 0.75rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.wl-interactive-card { transition: border-color 0.15s ease; }
+.wl-interactive-card:hover { border-color: rgba(6, 182, 212, 0.55); }
+
+.wl-btn-cyan {
+  background-color: #06b6d4;
+  border-color: #06b6d4;
+  color: #0b0f19;
+  font-weight: 700;
+}
+
+.wl-btn-cyan:hover {
+  background-color: #22d3ee;
+  border-color: #22d3ee;
+  color: #0b0f19;
+}
+
+.wl-btn-dark {
+  background-color: #111827;
+  border: 1px solid #282f42;
+  color: #f8fafc;
+}
+
+.wl-btn-dark:hover {
+  background-color: #1e293b;
+  border-color: rgba(6, 182, 212, 0.5);
+  color: #ffffff;
+}
+
+.wl-btn-ghost {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.wl-btn-ghost:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.wl-form-control {
+  background-color: #0b0f19;
+  border-color: #282f42;
+  color: #ffffff;
+  font-size: 0.75rem;
+}
+
+.wl-form-control:focus {
+  background-color: #0b0f19;
+  border-color: #22d3ee;
+  color: #ffffff;
+  box-shadow: 0 0 0 0.15rem rgba(6, 182, 212, 0.2);
+}
+
+.wl-table thead th {
+  background-color: #111827;
+  color: #94a3b8;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid #282f42;
+  padding: 0.75rem 1rem;
+}
+
+.wl-table tbody td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid rgba(40, 47, 66, 0.6);
+}
+
+.wl-row-top { background-color: rgba(6, 182, 212, 0.04); }
+
+.wl-progress {
+  height: 6px;
+  background-color: #1e293b;
+  border-radius: 2px;
+}
+
+.wl-avatar {
+  border: 1px solid #282f42;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wl-avatar-xs { width: 2rem; height: 2rem; border-radius: 0.5rem; }
+.wl-avatar-sm { width: 2.5rem; height: 2.5rem; border-radius: 0.5rem; }
+.wl-avatar-lg { width: 6rem; height: 6rem; border-radius: 0.75rem; }
+
+.bg-emerald-subtle-wl {
+  background-color: rgba(16, 185, 129, 0.15) !important;
+  border: 1px solid rgba(16, 185, 129, 0.35) !important;
+  color: #34d399 !important;
+}
+
+.bg-amber-subtle-wl {
+  background-color: rgba(245, 158, 11, 0.15) !important;
+  border: 1px solid rgba(245, 158, 11, 0.4) !important;
+  color: #fbbf24 !important;
+}
+
+.bg-cyan-subtle-wl {
+  background-color: rgba(6, 182, 212, 0.15) !important;
+  border: 1px solid rgba(6, 182, 212, 0.4) !important;
+  color: #67e8f9 !important;
+}
+
+/* Menu Lateral Mobile/Tablet em CSS puro */
+.wl-css-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 290px;
+  max-width: 85vw;
+  background-color: #0f131d;
+  border-right: 1px solid #282f42;
+  z-index: 1050;
+  transform: translateX(-100%);
+  transition: transform 0.25s ease;
+}
+
+.wl-css-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 1045;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+#wl-drawer-toggle:checked ~ .wl-css-drawer,
+.wl-css-drawer.is-open { transform: translateX(0); }
+#wl-drawer-toggle:checked ~ .wl-css-backdrop,
+.wl-css-backdrop.is-open { opacity: 1; pointer-events: auto; }
+
+/* Abas de Times em CSS puro */
+.wl-team-panel { display: none; }
+#tab-team-1:checked ~ .wl-team-tabs label[for="tab-team-1"],
+#tab-team-2:checked ~ .wl-team-tabs label[for="tab-team-2"],
+#tab-team-3:checked ~ .wl-team-tabs label[for="tab-team-3"] {
+  background-color: #06b6d4;
+  border-color: #06b6d4;
+  color: #0b0f19;
+}
+#tab-team-1:checked ~ .wl-team-panel-1,
+#tab-team-2:checked ~ .wl-team-panel-2,
+#tab-team-3:checked ~ .wl-team-panel-3 { display: block; }
+
+/* Abas de Pokémon em Detalhes (CSS puro) */
+.wl-poke-panel { display: none; }
+#poke-1:checked ~ .wl-poke-tabs label[for="poke-1"] { background-color:#06b6d4; border-color:#06b6d4; color:#0b0f19; }
+#poke-1:checked ~ .wl-poke-panel-1 { display:block; }
+#poke-2:checked ~ .wl-poke-tabs label[for="poke-2"] { background-color:#06b6d4; border-color:#06b6d4; color:#0b0f19; }
+#poke-2:checked ~ .wl-poke-panel-2 { display:block; }
+#poke-3:checked ~ .wl-poke-tabs label[for="poke-3"] { background-color:#06b6d4; border-color:#06b6d4; color:#0b0f19; }
+#poke-3:checked ~ .wl-poke-panel-3 { display:block; }
+#poke-4:checked ~ .wl-poke-tabs label[for="poke-4"] { background-color:#06b6d4; border-color:#06b6d4; color:#0b0f19; }
+#poke-4:checked ~ .wl-poke-panel-4 { display:block; }
+#poke-5:checked ~ .wl-poke-tabs label[for="poke-5"] { background-color:#06b6d4; border-color:#06b6d4; color:#0b0f19; }
+#poke-5:checked ~ .wl-poke-panel-5 { display:block; }
+#poke-6:checked ~ .wl-poke-tabs label[for="poke-6"] { background-color:#06b6d4; border-color:#06b6d4; color:#0b0f19; }
+#poke-6:checked ~ .wl-poke-panel-6 { display:block; }
+#poke-7:checked ~ .wl-poke-tabs label[for="poke-7"] { background-color:#06b6d4; border-color:#06b6d4; color:#0b0f19; }
+#poke-7:checked ~ .wl-poke-panel-7 { display:block; }
+#poke-8:checked ~ .wl-poke-tabs label[for="poke-8"] { background-color:#06b6d4; border-color:#06b6d4; color:#0b0f19; }
+#poke-8:checked ~ .wl-poke-panel-8 { display:block; }
+#poke-9:checked ~ .wl-poke-tabs label[for="poke-9"] { background-color:#06b6d4; border-color:#06b6d4; color:#0b0f19; }
+#poke-9:checked ~ .wl-poke-panel-9 { display:block; }
+#poke-10:checked ~ .wl-poke-tabs label[for="poke-10"] { background-color:#06b6d4; border-color:#06b6d4; color:#0b0f19; }
+#poke-10:checked ~ .wl-poke-panel-10 { display:block; }
+#poke-11:checked ~ .wl-poke-tabs label[for="poke-11"] { background-color:#06b6d4; border-color:#06b6d4; color:#0b0f19; }
+#poke-11:checked ~ .wl-poke-panel-11 { display:block; }
+#poke-12:checked ~ .wl-poke-tabs label[for="poke-12"] { background-color:#06b6d4; border-color:#06b6d4; color:#0b0f19; }
+#poke-12:checked ~ .wl-poke-panel-12 { display:block; }
+#poke-13:checked ~ .wl-poke-tabs label[for="poke-13"] { background-color:#06b6d4; border-color:#06b6d4; color:#0b0f19; }
+#poke-13:checked ~ .wl-poke-panel-13 { display:block; }
+#poke-14:checked ~ .wl-poke-tabs label[for="poke-14"] { background-color:#06b6d4; border-color:#06b6d4; color:#0b0f19; }
+#poke-14:checked ~ .wl-poke-panel-14 { display:block; }
+#poke-15:checked ~ .wl-poke-tabs label[for="poke-15"] { background-color:#06b6d4; border-color:#06b6d4; color:#0b0f19; }
+#poke-15:checked ~ .wl-poke-panel-15 { display:block; }
+#poke-16:checked ~ .wl-poke-tabs label[for="poke-16"] { background-color:#06b6d4; border-color:#06b6d4; color:#0b0f19; }
+#poke-16:checked ~ .wl-poke-panel-16 { display:block; }
+
+/* Abas de Login/Cadastro em CSS puro */
+.wl-auth-panel { display: none; }
+#auth-login:checked ~ .wl-auth-tabs label[for="auth-login"],
+#auth-register:checked ~ .wl-auth-tabs label[for="auth-register"] {
+  background-color: #06b6d4;
+  border-color: #06b6d4;
+  color: #0b0f19;
+}
+#auth-login:checked ~ .wl-auth-panel-login,
+#auth-register:checked ~ .wl-auth-panel-register { display: block; }
+
+/* Abas de Distribuição de Status / Builds (CSS puro) */
+.wl-build-panel { display: none; }
+#build-1:checked ~ .wl-build-tabs label[for="build-1"],
+#build-2:checked ~ .wl-build-tabs label[for="build-2"],
+#build-3:checked ~ .wl-build-tabs label[for="build-3"],
+.wl-bt-1:checked ~ .wl-build-tabs .wl-bl-1,
+.wl-bt-2:checked ~ .wl-build-tabs .wl-bl-2,
+.wl-bt-3:checked ~ .wl-build-tabs .wl-bl-3 {
+  background-color: #06b6d4;
+  border-color: #06b6d4;
+  color: #0b0f19;
+}
+#build-1:checked ~ .wl-build-panel-1,
+#build-2:checked ~ .wl-build-panel-2,
+#build-3:checked ~ .wl-build-panel-3,
+.wl-bt-1:checked ~ .wl-build-panel-1,
+.wl-bt-2:checked ~ .wl-build-panel-2,
+.wl-bt-3:checked ~ .wl-build-panel-3 { display: block; }
+
+
+/* Abas do Perfil / Dashboard (CSS puro) */
+.wl-profile-panel { display: none; }
+#tab-profile-teams:checked ~ .wl-profile-tabs label[for="tab-profile-teams"],
+#tab-profile-favs:checked ~ .wl-profile-tabs label[for="tab-profile-favs"],
+#tab-profile-tourneys:checked ~ .wl-profile-tabs label[for="tab-profile-tourneys"],
+#tab-profile-settings:checked ~ .wl-profile-tabs label[for="tab-profile-settings"] {
+  background-color: #06b6d4;
+  border-color: #06b6d4;
+  color: #0b0f19;
+}
+#tab-profile-teams:checked ~ .wl-profile-panel-teams,
+#tab-profile-favs:checked ~ .wl-profile-panel-favs,
+#tab-profile-tourneys:checked ~ .wl-profile-panel-tourneys,
+#tab-profile-settings:checked ~ .wl-profile-panel-settings { display: block; }
+
+.wl-main-content { padding-bottom: 5.5rem; }
+@media (min-width: 768px) {
+  .wl-main-content { padding-bottom: 3rem; }
+}
+
+/* Auth Pill & Navigation State */
+.wl-auth-pill {
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.wl-auth-pill:hover {
+  border-color: rgba(6, 182, 212, 0.4) !important;
+}
+
+
+/* Toast Notification Flutuante (Watchlog VGC) */
+.wl-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background-color: #0f172a;
+  border: 1px solid rgba(6, 182, 212, 0.4);
+  color: #f1f5f9;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6), 0 0 15px rgba(6, 182, 212, 0.2);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+  pointer-events: none;
+}
+.wl-toast.show {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Botões de Favoritar / Salvar */
+.wl-save-team-btn.is-saved,
+.wl-save-poke-btn.is-saved {
+  background-color: rgba(6, 182, 212, 0.15) !important;
+  border-color: #06b6d4 !important;
+  color: #22d3ee !important;
+}
+
+/* Imagem pokemon pagina detalhes*/
+.wl-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.wl-avatar-lg {
+  width: 90px;
+  height: 90px;
+  background: linear-gradient(135deg, #111827 0%, #0b0f19 100%);
+}
+
+.wl-avatar-sm {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, #111827 0%, #0b0f19 100%);
+}
+
+.wl-avatar-xs {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, #111827 0%, #0b0f19 100%);
+}
+
+.wl-avatar picture {
+  display: contents;
+}
+
+.wl-avatar img {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+  border-radius: inherit;
+  display: block;
+}
+
+/* ==========================================================================
+   ID 03 — Layout Autoral com Flexbox Puro (sem classes utilitárias Bootstrap)
+   Hero Card da página Detalhes: container principal + área de estatísticas
+   ========================================================================== */
+
+/* Container principal do hero card: imagem + info na esquerda, stats na direita */
+.wl-hero-layout {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem; /* equivalente ao gap-3 original do Bootstrap */
+  width: 100%;
+}
+
+/* Bloco esquerdo: avatar + nome/badges/descrição lado a lado */
+.wl-hero-info {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 1rem; /* equivalente ao gap-3 original */
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+
+/* Avatar dentro do hero — tamanho fixo para não desalinhar */
+.wl-hero-info .wl-avatar {
+  flex-shrink: 0;
+}
+
+/* Bloco de texto à direita do avatar */
+.wl-hero-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.25rem;
+  min-width: 0;
+  flex: 1 1 0;
+}
+
+/* Linha de badges (tipo Pokémon + ranking) */
+.wl-hero-badges {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Badges de tipo dentro do hero — garante alinhamento vertical do texto interno */
+.wl-hero-badges .badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Bloco direito: USO/VITÓRIAS + botão monitorar — mantém como block (igual ao original) */
+.wl-hero-stats {
+  flex-shrink: 0;
+}
+
+/* Linha interna dos números USO e VITÓRIAS */
+.wl-hero-stats-row {
+  display: flex;
+  flex-direction: row;
+  gap: 1.5rem; /* equivalente ao gap-4 original do Bootstrap */
+  align-items: flex-start;
+}
+
+/* Em telas pequenas (< 640px), o hero vira coluna */
+@media (max-width: 639px) {
+  .wl-hero-layout {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .wl-hero-stats {
+    width: 100%;
+  }
+
+  .wl-hero-stats-row {
+    justify-content: flex-start;
+  }
+}

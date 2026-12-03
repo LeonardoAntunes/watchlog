@@ -96,7 +96,7 @@
               <span class="font-mono-num fw-bold fs-3xs text-white">LUC</span>
             </div>
             <div class="d-none d-sm-block text-start lh-1 pe-1">
-              <div class="fs-xs fw-bold text-white">ChompVGC</div>
+              <div class="fs-xs fw-bold text-white wl-current-nickname"></div>
               <div class="fs-3xs text-emerald fw-semibold">● Online</div>
             </div>
           </a>
@@ -171,35 +171,81 @@
           </div>
 
           <div class="wl-auth-panel wl-auth-panel-login">
-            <form action="perfil.html" method="get" class="d-flex flex-column gap-3">
-              <input type="hidden" name="auth" value="1" />
+            <form id="loginForm" class="d-flex flex-column gap-3">
               <div>
                 <label for="login-email" class="form-label fs-2xs text-uppercase fw-bold text-slate-muted">E-mail</label>
-                <input id="login-email" type="email" class="form-control wl-form-control" placeholder="treinador@watchlog.gg" required />
+                <input
+                  id="login-email"
+                  name="email"
+                  type="email"
+                  class="form-control wl-form-control"
+                  placeholder="treinador@watchlog.gg"
+                  autocomplete="email"
+                  required
+                />
               </div>
+
               <div>
                 <label for="login-pass" class="form-label fs-2xs text-uppercase fw-bold text-slate-muted">Senha</label>
-                <input id="login-pass" type="password" class="form-control wl-form-control" placeholder="••••••••" required />
+                <input
+                  id="login-pass"
+                  name="password"
+                  type="password"
+                  class="form-control wl-form-control"
+                  placeholder="••••••••"
+                  minlength="6"
+                  autocomplete="current-password"
+                  required
+                />
               </div>
+
               <button type="submit" class="btn wl-btn-cyan btn-sm py-2 fs-xs">Entrar</button>
             </form>
           </div>
 
           <div class="wl-auth-panel wl-auth-panel-register">
-            <form action="perfil.html" method="get" class="d-flex flex-column gap-3">
-              <input type="hidden" name="auth" value="1" />
+            <form id="registerForm" class="d-flex flex-column gap-3">
               <div>
                 <label for="reg-nick" class="form-label fs-2xs text-uppercase fw-bold text-slate-muted">Nickname</label>
-                <input id="reg-nick" type="text" class="form-control wl-form-control" placeholder="Ex: ChompVGC" required />
+                <input
+                  id="reg-nick"
+                  name="nickname"
+                  type="text"
+                  class="form-control wl-form-control"
+                  placeholder="Ex: ChompVGC"
+                  minlength="3"
+                  maxlength="20"
+                  required
+                />
               </div>
+
               <div>
                 <label for="reg-email" class="form-label fs-2xs text-uppercase fw-bold text-slate-muted">E-mail</label>
-                <input id="reg-email" type="email" class="form-control wl-form-control" placeholder="treinador@watchlog.gg" required />
+                <input
+                  id="reg-email"
+                  name="email"
+                  type="email"
+                  class="form-control wl-form-control"
+                  placeholder="treinador@watchlog.gg"
+                  autocomplete="email"
+                  required
+                />
               </div>
+
               <div>
                 <label for="reg-pass" class="form-label fs-2xs text-uppercase fw-bold text-slate-muted">Senha</label>
-                <input id="reg-pass" type="password" class="form-control wl-form-control" placeholder="Mínimo 6 caracteres" required />
+                <input
+                  id="reg-pass"
+                  name="password"
+                  type="password"
+                  class="form-control wl-form-control"
+                  placeholder="Mínimo 6 caracteres"
+                  minlength="6"
+                  autocomplete="new-password"
+                  required
+                />
               </div>
+
               <button type="submit" class="btn wl-btn-cyan btn-sm py-2 fs-xs">Criar Conta</button>
             </form>
           </div>

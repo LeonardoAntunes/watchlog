@@ -122,48 +122,71 @@
   /* ==========================================================================
      LOCALSTORAGE: TIMES E POKÉMON SALVOS
      ========================================================================== */
-  function getSavedTeams() {
-    if (!isUserLoggedIn()) {
-      return [];
+function getUserStorageKey(baseKey) {
+    const currentEmail = localStorage.getItem('watchlog_current_user');
+
+    if (!isUserLoggedIn() || !currentEmail) {
+        return null;
     }
-    const raw = localStorage.getItem('watchlog_saved_teams');
+
+    return `${baseKey}_${encodeURIComponent(currentEmail.toLowerCase())}`;
+}
+
+function getSavedTeams() {
+    const key = getUserStorageKey('watchlog_saved_teams');
+
+    if (!key) return [];
+
+    const raw = localStorage.getItem(key);
+
     if (!raw) {
-      const defaultTeams = ["1", "2", "3"];
-      localStorage.setItem('watchlog_saved_teams', JSON.stringify(defaultTeams));
-      return defaultTeams;
+        const defaultTeams = ["1", "2", "3"];
+        localStorage.setItem(key, JSON.stringify(defaultTeams));
+        return defaultTeams;
     }
+
     try {
-      return JSON.parse(raw);
+        return JSON.parse(raw);
     } catch (e) {
-      return ["1", "2", "3"];
+        return ["1", "2", "3"];
     }
-  }
+}
 
-  function setSavedTeams(teamsArr) {
-    localStorage.setItem('watchlog_saved_teams', JSON.stringify(teamsArr));
-  }
+function setSavedTeams(teamsArr) {
+    const key = getUserStorageKey('watchlog_saved_teams');
 
-  function getSavedPokemon() {
-    if (!isUserLoggedIn()) {
-      return [];
+    if (key) {
+        localStorage.setItem(key, JSON.stringify(teamsArr));
     }
-    const raw = localStorage.getItem('watchlog_saved_pokemon');
+}
+
+function getSavedPokemon() {
+    const key = getUserStorageKey('watchlog_saved_pokemon');
+
+    if (!key) return [];
+
+    const raw = localStorage.getItem(key);
+
     if (!raw) {
-      const defaultPokes = ["Garchomp", "Sinistcha", "Incineroar", "Kingambit"];
-      localStorage.setItem('watchlog_saved_pokemon', JSON.stringify(defaultPokes));
-      return defaultPokes;
+        const defaultPokes = ["Garchomp", "Sinistcha", "Incineroar", "Kingambit"];
+        localStorage.setItem(key, JSON.stringify(defaultPokes));
+        return defaultPokes;
     }
+
     try {
-      return JSON.parse(raw);
+        return JSON.parse(raw);
     } catch (e) {
-      return ["Garchomp", "Sinistcha", "Incineroar", "Kingambit"];
+        return ["Garchomp", "Sinistcha", "Incineroar", "Kingambit"];
     }
-  }
+}
 
-  function setSavedPokemon(pokeArr) {
-    localStorage.setItem('watchlog_saved_pokemon', JSON.stringify(pokeArr));
-  }
+function setSavedPokemon(pokeArr) {
+    const key = getUserStorageKey('watchlog_saved_pokemon');
 
+    if (key) {
+        localStorage.setItem(key, JSON.stringify(pokeArr));
+    }
+}
   /* ==========================================================================
      3. SISTEMA DE SALVAR TIMES DO META
      ========================================================================== */
@@ -488,7 +511,15 @@
   /* ==========================================================================
      2. GERENCIADOR DE SESSÃO E AUTENTICAÇÃO (Login / Logout)
      ========================================================================== */
-  function initAuth() {
+    function getRegisteredUsers() {
+        try {
+            return JSON.parse(localStorage.getItem('watchlog_users')) || [];
+        } catch (error) {
+            return [];
+        }
+    }
+
+    function initAuth() {
     const params = new URLSearchParams(window.location.search);
     const isProfile = window.location.pathname.endsWith('perfil.html');
 
@@ -497,7 +528,8 @@
     }
 
     if (params.get('logout') === '1') {
-      localStorage.removeItem('watchlog_logged_in');
+        localStorage.removeItem('watchlog_logged_in');
+        localStorage.removeItem('watchlog_current_user');
     }
 
     const isLoggedIn = isUserLoggedIn();
@@ -522,6 +554,19 @@
       }
     });
 
+    if (isLoggedIn) {
+    const currentEmail = localStorage.getItem('watchlog_current_user');
+    const users = getRegisteredUsers();
+
+    const currentUser = users.find(user => user.email === currentEmail);
+
+    if (currentUser) {
+        document.querySelectorAll('.wl-current-nickname').forEach(el => {
+            el.textContent = currentUser.nickname;
+        });
+    }
+}
+
     document.querySelectorAll('.wl-user-logged-out').forEach(el => {
       if (isLoggedIn) {
         el.classList.add('d-none');
@@ -533,21 +578,95 @@
     });
 
     document.querySelectorAll('.wl-logout-btn').forEach(btn => {
-      btn.onclick = function (e) {
-        e.preventDefault();
-        localStorage.removeItem('watchlog_logged_in');
-        updateSavePokemonButtons();
-        updateSaveTeamButtons();
-        window.location.href = 'login.html';
-      };
+        btn.onclick = function (e) {
+            e.preventDefault();
+
+            localStorage.removeItem('watchlog_logged_in');
+            localStorage.removeItem('watchlog_current_user');
+
+            document.querySelectorAll('.wl-user-logged-in').forEach(el => {
+                el.classList.add('d-none');
+                el.style.display = 'none';
+            });
+
+            document.querySelectorAll('.wl-user-logged-out').forEach(el => {
+                el.classList.remove('d-none');
+                el.style.display = '';
+            });
+
+            window.location.href = 'login.html';
+        };
     });
 
-    // Formulários de Login / Cadastro na página login.html
-    document.querySelectorAll('.wl-auth-panel form').forEach(form => {
-      form.addEventListener('submit', function () {
-        localStorage.setItem('watchlog_logged_in', 'true');
-      });
-    });
+    // Formulário de Login
+    const loginForm = document.getElementById('loginForm');
+
+    if (loginForm) {
+        loginForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            const email = document.getElementById('login-email').value.trim().toLowerCase();
+            const password = document.getElementById('login-pass').value;
+
+            const users = getRegisteredUsers();
+
+            const user = users.find(user =>
+                user.email === email && user.password === password
+            );
+
+            if (user) {
+                localStorage.setItem('watchlog_logged_in', 'true');
+                localStorage.setItem('watchlog_current_user', user.email);
+
+                showToast('Login realizado com sucesso!');
+
+                setTimeout(() => {
+                    window.location.href = 'perfil.html';
+                }, 900);
+
+            } else {
+                showToast('E-mail ou senha incorretos. Verifique seus dados.', false);
+            }
+        });
+    }
+
+    // Formulário de Cadastro
+    const registerForm = document.getElementById('registerForm');
+
+    if (registerForm) {
+        registerForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            const nickname = document.getElementById('reg-nick').value.trim();
+            const email = document.getElementById('reg-email').value.trim().toLowerCase();
+            const password = document.getElementById('reg-pass').value;
+
+            const users = getRegisteredUsers();
+
+            const existingUser = users.find(user => user.email === email);
+
+            if (existingUser) {
+                showToast('Este e-mail já possui uma conta cadastrada.', false);
+                return;
+            }
+
+            users.push({
+                nickname: nickname,
+                email: email,
+                password: password
+            });
+
+            localStorage.setItem('watchlog_users', JSON.stringify(users));
+            localStorage.setItem('watchlog_logged_in', 'true');
+            localStorage.setItem('watchlog_current_user', email);
+
+            showToast('Conta criada com sucesso!');
+
+            setTimeout(() => {
+                window.location.href = 'perfil.html';
+            }, 900);
+        });
+    }
   }
 
   /* ==========================================================================
@@ -672,9 +791,36 @@
   /* ==========================================================================
      INICIALIZAÇÃO GERAL
      ========================================================================== */
-  function initApp() {
+    function loadProfileUser() {
+        const profileNick = document.getElementById('profile-top-nickname');
+
+        // Só executa na página de perfil
+        if (!profileNick) return;
+
+        const currentEmail = localStorage.getItem('watchlog_current_user');
+        const users = getRegisteredUsers();
+
+        const currentUser = users.find(user => user.email === currentEmail);
+
+        if (!currentUser) return;
+
+        profileNick.textContent = currentUser.nickname;
+
+        const mobileNick = document.getElementById('profile-mobile-nickname');
+        const heroNick = document.getElementById('profile-hero-nickname');
+        const setNick = document.getElementById('set-nick');
+        const setEmail = document.getElementById('set-email');
+
+        if (mobileNick) mobileNick.textContent = currentUser.nickname;
+        if (heroNick) heroNick.textContent = currentUser.nickname;
+        if (setNick) setNick.value = currentUser.nickname;
+        if (setEmail) setEmail.value = currentUser.email;
+    }
+
+     function initApp() {
     initMobileDrawer();
     initAuth();
+    loadProfileUser()
     initSaveTeamTriggers();
     initSavePokemonTriggers();
     initPasteModalTriggers();

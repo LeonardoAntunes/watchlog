@@ -31,22 +31,26 @@ Tipagens Oficiais de Batalha (18 Tipos VGC):
 - **Cores utilitárias de alto contraste para badges de tipos:** (Dragão #4F46E5, Terrestre #B45309, Grama #15803D, Fantasma #6B21A8, Água #0284C7, Fogo #EA580C, Aço #475569, Fada #DB2777).
 
 
-
 ### 3. Tipografia
 
 Importada via Google Fonts para criar uma divisão funcional rigorosa entre leitura geral e telemetria numérica:
-- Títulos (H1 a H6), Navegação e Rótulos Gerais: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif (Pesos: 500 Medium, 600 SemiBold, 700 Bold).
-  - _Motivação:_ Proporciona legibilidade cristalina em interfaces escuras densas, com kerning otimizado para telas de alta densidade de pixels.
+- Títulos, Navegação e Textos Gerais: Plus Jakarta Sans, system-ui, sans-serif. Pesos utilizados: 400, 500, 600, 700 e 800.
+  - _Motivação:_ Proporcionar boa legibilidade e uma aparência moderna aos elementos da interface.
 
-- Métricas Numéricas, Rental Codes & Spreads: JetBrains Mono / Roboto Mono, monospace (Pesos: 500 Medium, 700 Bold).
-  - _Motivação:_ Garante alinhamento tabular perfeito para porcentagens (48.05%), somatórios de atributos de Pokémon e limite regulamentar de 66 EVs máximos do Champions.
+- Métricas Numéricas, Rental Codes & Spreads: JetBrains Mono, ui-monospace, monospace. Pesos utilizados: 500, 600 e 700.
+  - _Motivação:_ facilitar a leitura de porcentagens, rankings, estatísticas e identificadores de equipes, mantendo o alinhamento dos caracteres numéricos.
 
 ### 4. Diretrizes de Uso de Componentes
 
 Regras de aplicação dos componentes do Bootstrap dentro da lógica analítica e competitiva do Watchlog:
 
-- **Botões de Ação (.btn):* Ações de alta prioridade de fluxo (Cadastre-se Gratuitamente, Exportar Showdown, Copiar Rental Code) usam .btn.btn-primary com texto escuro invertido (color: #0A0E18; font-weight: 600; border-radius: 8px). Ações analíticas secundárias ou de filtro usam visual outline escuro (.btn.btn-outline-secondary ou custom .btn-outline-cyan) com borda translúcida e hover suave.
-- **Cards Analíticos & Esquadrões (.card):** Cards de equipes e fichas técnicas de Pokémon utilizam background elevado (.card com fundo #171B26), borda translúcida (border-color: rgba(255, 255, 255, 0.08)) e espaçamento padronizado (.card-body.p-3.p-lg-4). Pokémon Rank #1 do metagame (Garchomp) recebe contorno de destaque sutil em tom dourado/âmbar ou ciano com a tag .badge.bg-warning (#1 META LEADER).
-- **Tabelas de Metagame (.table):** Tabelas analíticas utilizam as classes .table.table-dark.table-hover com divisores sutis de borda, alinhamento vertical centralizado (.align-middle) e barras de progresso horizontais (.progress com .progress-bar.bg-primary) para indicar o percentual de uso.
-- **Badges & Tags de Identificação (.badge):** Utilizadas para tipagens elementais, formatos de torneio e posições no ranking. Usam cantos arredondados suaves (.rounded-pill ou rounded-1) com padding equilibrado para exibição compacta.
+- *Botões de Ação (.btn):** Utilizados para ações importantes, como autenticação, exportação de equipes e gerenciamento de favoritos. Os estilos personalizados incluem .wl-btn-cyan, .wl-btn-dark e .wl-btn-ghost.
+- **Cards Analíticos (wl.card):** Utilizados para agrupar informações de Pokémon, equipes e outros conteúdos. Possuem fundo elevado, bordas discretas e cantos arredondados.
+- **Cards de Destaque (.wl-hero-card):** Utilizados para destacar informações importantes, combinando gradientes, bordas em ciano e organização interna dos elementos.
+- **Tabelas de Metagame (wl.table):**  Utilizadas para apresentar informações competitivas em linhas e colunas, com destaque para cabeçalhos, divisores e estados de interação.
+- **Badges & Tags de Identificação (.badge):** Utilizados para identificar tipagens, classificações, posições no ranking e informações complementares.
 - **Spreads de EVs e Regras do Regulamento:** Toda ficha técnica de Pokémon deve respeitar a soma limite de 66 EVs (padrão oficial Champions Reg M-B), destacando o arquétipo de velocidade (+Spe) e dano em fontes monoespaçadas.
+- **Campos de Formulário (.wl-form-control):** Utilizados em campos de busca e formulários, mantendo o fundo escuro e o destaque ciano durante a interação e o foco.
+- **Avatares (.wl-avatar):** Utilizados para exibir imagens de Pokémon e elementos de identificação visual. Os modificadores .wl-avatar-xs, .wl-avatar-sm e .wl-avatar-lg definem diferentes dimensões.
+- **Notificações (.wl-toast):** Utilizadas para apresentar mensagens temporárias de feedback ao usuário, como ações de salvamento.
+- **Botões de Favoritos:** os estados .is-saved indicam visualmente quando um time ou Pokémon está salvo pelo usuário.

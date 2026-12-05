@@ -60,28 +60,11 @@
             type="search"
             list="pokemon-list"
             class="form-control form-control-sm wl-form-control"
-            placeholder="Procurar Pokémon, golpe..."
+            placeholder="Procurar Pokémon"
           />
-          <datalist id="pokemon-list">
-            <option value="Garchomp">
-            <option value="Sinistcha">
-            <option value="Basculegion (M)">
-            <option value="Whimsicott">
-            <option value="Kingambit">
-            <option value="Staraptor">
-            <option value="Incineroar">
-            <option value="Charizard">
-            <option value="Gholdengo">
-            <option value="Annihilape">
-            <option value="Rillaboom">
-            <option value="Farigiraf">
-            <option value="Swampert">
-            <option value="Pelipper">
-            <option value="Archaludon">
-            <option value="Torkoal">
-          </datalist>
         </div>
-                <!-- Estado Visitante (Deslogado) -->
+
+        <!-- Estado Visitante (Deslogado) -->
         <a
           href="login.html"
           class="btn btn-sm bg-cyan-subtle-wl px-3 py-2 fs-xs fw-bold text-nowrap wl-user-logged-out"
@@ -140,98 +123,26 @@
     <div class="wl-card-dark p-2 fs-2xs text-slate-muted">
       Pokémon Champions · Regulation M-B (Season 3) · Sem Terastallization
     </div>
-  </aside>
+ </aside>
 
-  <!-- Conteúdo Principal -->
-  <main class="flex-grow-1 container-xl px-3 px-lg-4 py-3 py-md-4 wl-main-content">
-    <div class="d-flex flex-column gap-4">
-      <section class="wl-card p-3 p-md-4">
-        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
-          <div>
-            <span class="fs-xs fw-bold text-cyan text-uppercase">Regulation M-B · Season 3</span>
-            <h1 class="h4 fw-bold text-white mb-1 mt-1">Torneios e Resultados Oficiais</h1>
-            <p class="fs-xs text-slate-muted mb-0">Classificações completas dos eventos Pokémon Champions com acesso rápido às equipes.</p>
-          </div>
-          <a href="times.html" class="btn btn-sm wl-btn-cyan px-3 py-2 fs-xs align-self-start">Abrir Times no Meta</a>
-        </div>
-      </section>
+  <main class="wl-main-content flex-grow-1">
+      <div class="container-xl px-3 px-lg-4 py-4">
+          <section class="d-flex flex-column gap-3">
+              <!-- Cards dos torneios -->
+              <div
+                  id="wl-tournament-list"
+                  class="row row-cols-1 row-cols-md-2 g-3">
 
-      <div class="row g-4">
-        <div class="col-12 col-xl-8 d-flex flex-column gap-3">
-          <div class="wl-card p-3 p-md-4">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-              <div>
-                <span class="badge bg-cyan-subtle-wl fs-xxs mb-1">Regional · América Latina</span>
-                <h2 class="h6 fw-bold text-white mb-0">Campeonato Regional de São Paulo VGC</h2>
+                  <div class="col">
+                      <div class="wl-card p-3">
+                          <p class="fs-xs text-slate-muted mb-0">
+                              Carregando torneios...
+                          </p>
+                      </div>
+                  </div>
               </div>
-              <span class="fs-2xs text-slate-muted font-mono-num">08 Nov 2026 · 684 jogadores</span>
-            </div>
-            <div class="list-group list-group-flush d-flex flex-column gap-2">
-              <div class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs">
-                <div><span class="badge bg-amber-subtle-wl font-mono-num me-2">1º Lugar</span><strong class="text-white">Lucas Mendes</strong> <span class="text-slate-muted">(BRA) · Sun + Ground Tailwind</span></div>
-                <a href="times.html" class="btn btn-sm wl-btn-dark fs-2xs px-2 py-1">Ver Time (14-1)</a>
-              </div>
-              <div class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs">
-                <div><span class="badge bg-cyan-subtle-wl font-mono-num me-2">2º Lugar</span><strong class="text-white">Mateo Silva</strong> <span class="text-slate-muted">(ARG) · Dual Intimidate Pivot</span></div>
-                <a href="times.html" class="btn btn-sm wl-btn-dark fs-2xs px-2 py-1">Ver Time (12-3)</a>
-              </div>
-              <div class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs">
-                <div><span class="badge bg-emerald-subtle-wl font-mono-num me-2">Top 4</span><strong class="text-white">Sofia Carvalho</strong> <span class="text-slate-muted">(BRA) · TailRoom Adaptability</span></div>
-                <a href="times.html" class="btn btn-sm wl-btn-dark fs-2xs px-2 py-1">Ver Time (11-3)</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="wl-card p-3 p-md-4">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-              <div>
-                <span class="badge bg-amber-subtle-wl fs-xxs mb-1">Internacional · Europa</span>
-                <h2 class="h6 fw-bold text-white mb-0">Internacional da Europa — Frankfurt</h2>
-              </div>
-              <span class="fs-2xs text-slate-muted font-mono-num">25 Out 2026 · 1.420 jogadores</span>
-            </div>
-            <div class="d-flex flex-column gap-2 fs-xs">
-              <div class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center">
-                <div><span class="badge bg-amber-subtle-wl font-mono-num me-2">1º Lugar</span><strong class="text-white">Elena Rostova</strong> <span class="text-slate-muted">(POL) · TailRoom Adaptability</span></div>
-                <a href="times.html" class="btn btn-sm wl-btn-dark fs-2xs px-2 py-1">Ver Time (16-2)</a>
-              </div>
-              <div class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center">
-                <div><span class="badge bg-cyan-subtle-wl font-mono-num me-2">2º Lugar</span><strong class="text-white">Julian Weber</strong> <span class="text-slate-muted">(GER) · Sun + Ground Tailwind</span></div>
-                <a href="times.html" class="btn btn-sm wl-btn-dark fs-2xs px-2 py-1">Ver Time (15-3)</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="wl-card p-3 p-md-4">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-              <div>
-                <span class="badge bg-cyan-subtle-wl fs-xxs mb-1">Regional · Ásia-Pacífico</span>
-                <h2 class="h6 fw-bold text-white mb-0">Champions Cup Tóquio — Master Division</h2>
-              </div>
-              <span class="fs-2xs text-slate-muted font-mono-num">14 Out 2026 · 912 jogadores</span>
-            </div>
-            <div class="d-flex flex-column gap-2 fs-xs">
-              <div class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center">
-                <div><span class="badge bg-amber-subtle-wl font-mono-num me-2">1º Lugar</span><strong class="text-white">Kenji Takahashi</strong> <span class="text-slate-muted">(JPN) · Dual Intimidate Pivot</span></div>
-                <a href="times.html" class="btn btn-sm wl-btn-dark fs-2xs px-2 py-1">Ver Time (13-1)</a>
-              </div>
-              <div class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center">
-                <div><span class="badge bg-emerald-subtle-wl font-mono-num me-2">Top 4</span><strong class="text-white">Haruto Sato</strong> <span class="text-slate-muted">(JPN) · Sun + Ground Tailwind</span></div>
-                <a href="times.html" class="btn btn-sm wl-btn-dark fs-2xs px-2 py-1">Ver Time (11-2)</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-xl-4 d-flex flex-column gap-3">
-          <div class="wl-card p-3">
-            <h3 class="fs-xs fw-bold text-uppercase text-white mb-2">Acesso Watchlog</h3>
-            <p class="fs-xs text-slate-muted mb-3">Entre na sua conta para sincronizar seus times favoritos e Pokémon pesquisados.</p>
-            <a href="login.html" class="btn wl-btn-cyan btn-sm w-100 py-2 fs-xs">Acessar Conta</a>
-          </div>
-        </div>
+          </section>
       </div>
-    </div>
   </main>
 
   <!-- Footer Desktop -->
@@ -247,5 +158,6 @@
 
   <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
   <script src="app.js"></script>
+  <script src="torneio.js"></script>
 </body>
 </html>

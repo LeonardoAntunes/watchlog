@@ -56,26 +56,8 @@
             type="search"
             list="pokemon-list"
             class="form-control form-control-sm wl-form-control"
-            placeholder="Procurar Pokémon, golpe..."
+            placeholder="Procurar Pokémon"
           />
-          <datalist id="pokemon-list">
-            <option value="Garchomp">
-            <option value="Sinistcha">
-            <option value="Basculegion (M)">
-            <option value="Whimsicott">
-            <option value="Kingambit">
-            <option value="Staraptor">
-            <option value="Incineroar">
-            <option value="Charizard">
-            <option value="Gholdengo">
-            <option value="Annihilape">
-            <option value="Rillaboom">
-            <option value="Farigiraf">
-            <option value="Swampert">
-            <option value="Pelipper">
-            <option value="Archaludon">
-            <option value="Torkoal">
-          </datalist>
         </div>
 
         <!-- Pill do Usuário Autenticado -->
@@ -154,28 +136,6 @@
               <p class="fs-xs text-slate-muted mb-0">Competidor de duplas Regulation M-B. Especialista em arquétipos de Sun Offense, Tailwind e pivôs com Garchomp.</p>
             </div>
           </div>
-
-          <!-- Métricas Pessoais do Treinador -->
-          <div class="wl-card-dark p-3 flex-shrink-0">
-            <div class="d-flex gap-4 font-mono-num text-center">
-              <div>
-                <div class="fs-xxs text-slate-muted text-uppercase">ELO RATING</div>
-                <div class="fw-bold text-cyan fs-5">1.784</div>
-              </div>
-              <div>
-                <div class="fs-xxs text-slate-muted text-uppercase">WIN RATE</div>
-                <div class="fw-bold text-emerald fs-5">64.2%</div>
-              </div>
-              <div>
-                <div class="fs-xxs text-slate-muted text-uppercase">PARTIDAS</div>
-                <div class="fw-bold text-white fs-5">142</div>
-              </div>
-              <div>
-                <div class="fs-xxs text-slate-muted text-uppercase">TORNEIOS</div>
-                <div class="fw-bold text-amber fs-5">12</div>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -183,13 +143,11 @@
       <div class="wl-css-tabs">
         <input type="radio" name="profile-tabs" id="tab-profile-teams" class="d-none" checked />
         <input type="radio" name="profile-tabs" id="tab-profile-favs" class="d-none" />
-        <input type="radio" name="profile-tabs" id="tab-profile-tourneys" class="d-none" />
         <input type="radio" name="profile-tabs" id="tab-profile-settings" class="d-none" />
 
         <div class="wl-profile-tabs d-flex flex-wrap gap-2 mb-3">
           <label for="tab-profile-teams" id="wl-profile-teams-count" class="btn btn-sm wl-btn-dark px-3 py-2 fs-xs fw-bold cursor-pointer">Meus Times Salvos (3)</label>
           <label for="tab-profile-favs" id="wl-profile-favs-count" class="btn btn-sm wl-btn-dark px-3 py-2 fs-xs fw-bold cursor-pointer">Pokémon Monitorados (4)</label>
-          <label for="tab-profile-tourneys" class="btn btn-sm wl-btn-dark px-3 py-2 fs-xs fw-bold cursor-pointer">Torneios &amp; Histórico</label>
           <label for="tab-profile-settings" class="btn btn-sm wl-btn-dark px-3 py-2 fs-xs fw-bold cursor-pointer">Configurações da Conta</label>
         </div>
 
@@ -512,69 +470,7 @@
           </div>
         </div>
 
-        <!-- Painel 3: Torneios & Histórico -->
-        <div class="wl-profile-panel wl-profile-panel-tourneys">
-          <div class="d-flex flex-column gap-3">
-            
-            <!-- Inscrição Ativa -->
-            <div class="wl-card p-3 p-md-4 border border-cyan-subtle">
-              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
-                <span class="badge bg-cyan-subtle-wl font-mono-num fs-2xs">PRÓXIMO TORNEIO OFICIAL</span>
-                <span class="badge bg-emerald font-mono-num fs-2xs text-dark fw-bold">INSCRIÇÃO CONFIRMADA</span>
-              </div>
-              <h2 class="h6 fw-bold text-white mb-1">Regional São Paulo 2026 — Pokémon Champions VGC</h2>
-              <div class="fs-xs text-slate-muted mb-2">
-                <span>Data: 28 e 29 de Novembro de 2026</span> · <span>Formato: Regulation M-B (Duplas)</span> · <span>Check-in: 08:30 BRT</span>
-              </div>
-              <div class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs">
-                <div>Time Registrado: <strong class="text-white">Solar Quake Hyper Offense</strong></div>
-                <a href="torneios.html" class="btn btn-sm wl-btn-dark py-1 fs-2xs">Ver Chaveamento →</a>
-              </div>
-            </div>
-
-            <!-- Histórico de Torneios Concluídos -->
-            <div class="wl-card p-3 p-md-4">
-              <h2 class="h6 fw-bold text-white mb-3">Histórico de Resultados Oficiais</h2>
-              <div class="d-flex flex-column gap-2">
-                <div class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs">
-                  <div>
-                    <div class="fw-bold text-white">Champions Premier Challenge S3</div>
-                    <div class="fs-2xs text-slate-muted">7 Rodadas Suíço + Top Cut · 64 Jogadores</div>
-                  </div>
-                  <div class="text-end">
-                    <span class="badge bg-amber-subtle-wl font-mono-num fs-2xs fw-bold">1º LUGAR (CAMPEÃO)</span>
-                    <div class="fs-3xs text-emerald font-mono-num">+45 Championship Points</div>
-                  </div>
-                </div>
-
-                <div class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs">
-                  <div>
-                    <div class="fw-bold text-white">Midseason Showdown Campinas</div>
-                    <div class="fs-2xs text-slate-muted">6 Rodadas Suíço · 48 Jogadores</div>
-                  </div>
-                  <div class="text-end">
-                    <span class="badge bg-cyan-subtle-wl font-mono-num fs-2xs fw-bold">TOP 4 (SEMIFINAL)</span>
-                    <div class="fs-3xs text-emerald font-mono-num">+25 Championship Points</div>
-                  </div>
-                </div>
-
-                <div class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs">
-                  <div>
-                    <div class="fw-bold text-white">Special Event Belo Horizonte</div>
-                    <div class="fs-2xs text-slate-muted">7 Rodadas Suíço · 82 Jogadores</div>
-                  </div>
-                  <div class="text-end">
-                    <span class="badge bg-secondary font-mono-num fs-2xs fw-bold">TOP 8 (QUARTAS)</span>
-                    <div class="fs-3xs text-emerald font-mono-num">+15 Championship Points</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- Painel 4: Configurações da Conta -->
+        <!-- Painel 3: Configurações da Conta -->
         <div class="wl-profile-panel wl-profile-panel-settings">
           <div class="wl-card p-3 p-md-4" style="max-width: 640px;">
             <h2 class="h6 fw-bold text-white mb-3">Configurações do Perfil</h2>

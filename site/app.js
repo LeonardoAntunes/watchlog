@@ -641,6 +641,22 @@ function setSavedPokemon(pokeArr) {
             const email = document.getElementById('reg-email').value.trim().toLowerCase();
             const password = document.getElementById('reg-pass').value;
 
+            // Validação Regex do nickname
+            const nicknameRegex = /^[\p{L}\p{N}_]{3,20}$/u;
+
+            if (!nicknameRegex.test(nickname)) {
+                showToast('Nickname deve conter de 3 a 20 caracteres, usando apenas letras, números ou _.', false);
+                return;
+            }
+
+            // Validação Regex da senha
+            const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d).{6,}$/;
+
+            if (!passwordRegex.test(password)) {
+                showToast('A senha deve conter pelo menos uma letra e um número, com 6 caracteres ou mais.', false);
+                return;
+            }
+
             const users = getRegisteredUsers();
 
             const existingUser = users.find(user => user.email === email);
@@ -667,7 +683,7 @@ function setSavedPokemon(pokeArr) {
             }, 900);
         });
     }
-  }
+  }  
 
   /* ==========================================================================
      5. MODAL INTERATIVO: EXPORTAR PASTE DE TIME (Showdown)
@@ -732,74 +748,174 @@ function setSavedPokemon(pokeArr) {
     });
   }
 
-  function initPasteModalTriggers() {
+  function openPasteModalData(team) {
+    createPasteModal();
+
+    document.getElementById('wlPasteModalLabel').innerText =
+        '📋 Exportar Time: ' + team.name;
+
+    document.getElementById('wlPasteModalSubtitle').innerText =
+        team.format + ' · ' + team.author;
+
+    document.getElementById('wlPasteReplicaId').innerText =
+        'ID: ' + team.replicaId;
+
+    document.getElementById('wlPasteTextarea').value = team.paste;
+
+    document.getElementById('wlPasteAlert').classList.add('d-none');
+
+    const copyBtn = document.getElementById('wlBtnCopyPaste');
+    copyBtn.innerHTML = '📋 Copiar Paste Completo';
+    copyBtn.classList.remove('btn-success');
+    copyBtn.classList.add('wl-btn-cyan');
+
+    const modalEl = document.getElementById('wl-paste-modal');
+
+    if (window.bootstrap && window.bootstrap.Modal) {
+        const bsModal = bootstrap.Modal.getOrCreateInstance(modalEl);
+        bsModal.show();
+    } else {
+        modalEl.classList.add('show', 'd-block');
+    }
+}
+
+// Permite que outros arquivos, como times.js, utilizem a função.
+window.openPasteModalData = openPasteModalData;
+
+function initPasteModalTriggers() {
     createPasteModal();
 
     document.querySelectorAll('.wl-open-paste-modal').forEach(btn => {
-      btn.onclick = function (e) {
-        e.preventDefault();
-        const teamId = this.dataset.teamId || '1';
-        const team = TEAMS_DATA[teamId] || TEAMS_DATA[1];
+        btn.onclick = function (e) {
+            e.preventDefault();
 
-        document.getElementById('wlPasteModalLabel').innerText = '📋 Exportar Time: ' + team.name;
-        document.getElementById('wlPasteModalSubtitle').innerText = team.format + ' · ' + team.author;
-        document.getElementById('wlPasteReplicaId').innerText = 'ID: ' + team.replicaId;
-        document.getElementById('wlPasteTextarea').value = team.paste;
-        document.getElementById('wlPasteAlert').classList.add('d-none');
+            const teamId = this.dataset.teamId || '1';
+            const team = TEAMS_DATA[teamId] || TEAMS_DATA[1];
 
-        const modalEl = document.getElementById('wl-paste-modal');
-        if (window.bootstrap && window.bootstrap.Modal) {
-          const bsModal = bootstrap.Modal.getOrCreateInstance(modalEl);
-          bsModal.show();
-        } else {
-          modalEl.classList.add('show', 'd-block');
-        }
-      };
+            openPasteModalData({
+                name: team.name,
+                format: team.format,
+                author: team.author,
+                replicaId: team.replicaId,
+                paste: team.paste
+            });
+        };
     });
-  }
+}
 
   /* ==========================================================================
      6. BUSCA RÁPIDA DE POKÉMON E FILTRO
      ========================================================================== */
-function initQuickSearch() {
-    const searchInputs = document.querySelectorAll('input[type="search"]');
-    searchInputs.forEach(input => {
-        input.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter') {
-                e.preventDefault();
-                const val = this.value.trim().toLowerCase();
-                const rows = document.querySelectorAll('.wl-table tbody tr');
-                const cards = document.querySelectorAll('.row.g-2.d-md-none > .col-12');
+    async function initQuickSearch() {
+     const searchInputs = document.querySelectorAll('input[type="search"]');
 
-           if (rows.length > 0 && cards.length > 0) {
-                    rows.forEach(row => {
-                        const text = row.innerText.toLowerCase();
-                        row.style.display = text.includes(val) ? '' : 'none';
-                    });
-                    cards.forEach(card => {
-                        const text = card.innerText.toLowerCase();
-                        card.style.display = text.includes(val) ? '' : 'none';
-                    });
-                } else {
-                    if (!val) return;
-                    if (val.includes('garchomp') || val.includes('chomp')) {
-                        window.location.href = 'detalhes.html';
-                    } else {
-                        const otherRows = document.querySelectorAll('tbody tr');
-                        if (otherRows.length > 0) {
-                            otherRows.forEach(row => {
-                                const text = row.innerText.toLowerCase();
-                                row.style.display = text.includes(val) ? '' : 'none';
-                            });
-                        } else {
-                            window.location.href = 'index.html';
-                        }
-                    }
+    if (!searchInputs.length) return;
+
+    try {
+        const pokemonList = await getPokemonIndex();
+
+        searchInputs.forEach(input => {
+            input.removeAttribute("list");
+
+            const wrapper = document.createElement("div");
+            wrapper.className = "wl-search-wrapper";
+
+            input.parentNode.insertBefore(wrapper, input);
+            wrapper.appendChild(input);
+
+            const suggestions = document.createElement("div");
+            suggestions.className = "wl-search-suggestions";
+            wrapper.appendChild(suggestions);
+
+            function openPokemon(pokemon) {
+                if (!pokemon || !pokemon.showdownId) {
+                    console.error("Pokémon sem showdownId:", pokemon);
+                    return;
                 }
+
+                window.location.assign(
+                    `detalhes.html?id=${encodeURIComponent(pokemon.showdownId)}`
+                );
             }
+
+            input.addEventListener("input", function () {
+                const search = normalizePokemonName(this.value);
+
+                suggestions.replaceChildren();
+
+                if (!search) {
+                    suggestions.style.display = "none";
+                    return;
+                }
+
+                const matches = pokemonList.filter(pokemon =>
+                    normalizePokemonName(pokemon.name).includes(search) ||
+                    normalizePokemonName(pokemon.showdownId).includes(search)
+                ).slice(0, 10);
+
+                matches.forEach(pokemon => {
+                    const option = document.createElement("button");
+
+                    option.type = "button";
+                    option.className = "wl-search-option";
+                    option.textContent = pokemon.name;
+
+                    option.addEventListener("click", function () {
+                        openPokemon(pokemon);
+                    });
+
+                    suggestions.appendChild(option);
+                });
+
+                suggestions.style.display =
+                    matches.length ? "block" : "none";
+            });
+
+            input.addEventListener("keydown", function (e) {
+                if (e.key !== "Enter") return;
+
+                e.preventDefault();
+
+                const search = normalizePokemonName(this.value);
+
+                if (!search) return;
+
+                const pokemon = pokemonList.find(p =>
+                    normalizePokemonName(p.name) === search ||
+                    normalizePokemonName(p.showdownId) === search
+                );
+
+                if (pokemon) {
+                    openPokemon(pokemon);
+                    return;
+                }
+
+                const rows = document.querySelectorAll(".wl-table tbody tr");
+                const cards = document.querySelectorAll(".row.g-2.d-md-none > .col-12");
+
+                rows.forEach(row => {
+                    row.style.display =
+                        row.innerText.toLowerCase().includes(this.value.toLowerCase()) ? "" : "none";
+                });
+
+                cards.forEach(card => {
+                    card.style.display =
+                        card.innerText.toLowerCase().includes(this.value.toLowerCase()) ? "" : "none";
+                });
+
+                suggestions.style.display = "none";
+            });
+
+            document.addEventListener("click", function (e) {
+                if (!wrapper.contains(e.target))
+                    suggestions.style.display = "none";
+            });
         });
-    });
-}
+
+    } catch (error) {
+        console.error("Erro ao carregar pesquisa de Pokémon:", error);
+    }
+  }
 
 /* ==========================================================================
    API: DADOS COMPETITIVOS DO POKÉMON

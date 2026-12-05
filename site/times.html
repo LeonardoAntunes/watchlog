@@ -60,28 +60,11 @@
             type="search"
             list="pokemon-list"
             class="form-control form-control-sm wl-form-control"
-            placeholder="Procurar Pokémon, golpe..."
+            placeholder="Procurar Pokémon"
           />
-          <datalist id="pokemon-list">
-            <option value="Garchomp">
-            <option value="Sinistcha">
-            <option value="Basculegion (M)">
-            <option value="Whimsicott">
-            <option value="Kingambit">
-            <option value="Staraptor">
-            <option value="Incineroar">
-            <option value="Charizard">
-            <option value="Gholdengo">
-            <option value="Annihilape">
-            <option value="Rillaboom">
-            <option value="Farigiraf">
-            <option value="Swampert">
-            <option value="Pelipper">
-            <option value="Archaludon">
-            <option value="Torkoal">
-          </datalist>
         </div>
-                <!-- Estado Visitante (Deslogado) -->
+
+        <!-- Estado Visitante (Deslogado) -->
         <a
           href="login.html"
           class="btn btn-sm bg-cyan-subtle-wl px-3 py-2 fs-xs fw-bold text-nowrap wl-user-logged-out"
@@ -143,572 +126,75 @@
   </aside>
 
   <!-- Conteúdo Principal -->
-  <main class="flex-grow-1 container-xl px-3 px-lg-4 py-3 py-md-4 wl-main-content">
+<main class="flex-grow-1 container-xl px-3 px-lg-4 py-3 py-md-4 wl-main-content">
     <div class="d-flex flex-column gap-4">
-      <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2">
-        <div>
-          <h1 class="h4 fw-bold text-white mb-1">Times no Meta</h1>
-          <p class="fs-xs text-slate-muted mb-0">
-            Times que estão populares e sendo usados em diversos torneios.
-          </p>
-        </div>
-        <a href="index.html" class="btn btn-sm wl-btn-dark px-3 py-2 fs-xs align-self-start">← Meta Pokémon</a>
-      </div>
 
-      <div class="wl-css-tabs">
-        <input type="radio" name="team-tabs" id="tab-team-1" class="d-none" checked />
-        <input type="radio" name="team-tabs" id="tab-team-2" class="d-none" />
-        <input type="radio" name="team-tabs" id="tab-team-3" class="d-none" />
-
-        <div class="wl-team-tabs d-flex flex-wrap gap-2 mb-3">
-          <label for="tab-team-1" class="btn btn-sm wl-btn-dark px-3 py-2 fs-xs fw-bold cursor-pointer">Solar Quake (S9H3AEGYV9)</label>
-          <label for="tab-team-2" class="btn btn-sm wl-btn-dark px-3 py-2 fs-xs fw-bold cursor-pointer">Scarf Gambit Balance (K7M2PQRX4L)</label>
-          <label for="tab-team-3" class="btn btn-sm wl-btn-dark px-3 py-2 fs-xs fw-bold cursor-pointer">Dual Mode Speed Control (V4N8TCBW2Y)</label>
-        </div>
-
-      <div class="wl-team-panel wl-team-panel-1">
-        <div class="wl-card p-3 p-md-4 mb-3">
-          <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+        <!-- Cabeçalho -->
+        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2">
             <div>
-              <div class="d-flex align-items-center gap-2 flex-wrap">
-                <h2 class="h5 fw-bold text-white mb-0">Solar Quake Hyper Offense</h2>
-                <span class="badge bg-cyan-subtle-wl fs-xxs fw-bold">Sun + Ground Tailwind</span>
-                <span class="badge bg-amber-subtle-wl fs-xxs fw-bold">1º Lugar · Regional São Paulo</span>
-              </div>
-              <p class="fs-xs text-slate-muted mb-0 mt-1">Pressão imediata turno 1 com Charizard + Garchomp livres para usar Earthquake e Heat Wave sob Sol, com 6 itens únicos legais do Pokémon Champions. — Por <strong class="text-light">Lucas &quot;ChompVGC&quot; Mendes</strong>.</p>
+                <h1 class="h4 fw-bold text-white mb-1">Times de Torneios</h1>
+                <p class="fs-xs text-slate-muted mb-0">
+                    Explore equipes utilizadas nos principais torneios competitivos.
+                </p>
             </div>
-            <div class="d-flex align-items-center gap-3 flex-shrink-0">
-              <div class="text-end">
-                <div class="fs-xxs text-slate-muted text-uppercase fw-bold">Replica Team ID</div>
-                <div class="font-mono-num fs-6 fw-bold text-cyan" style="letter-spacing:.1em;">S9H3AEGYV9</div>
-              </div>
-              <div class="text-end">
-                <div class="fs-xxs text-slate-muted text-uppercase fw-bold">Win Rate</div>
-                <div class="font-mono-num fs-6 fw-bold text-emerald">62.4%</div>
-              </div>
-              <button type="button" class="btn btn-sm wl-btn-dark px-3 py-2 fs-xs fw-semibold wl-save-team-btn" data-team-id="1"><span class="wl-save-icon">☆</span> <span class="wl-save-label">Salvar Time</span></button>
-            </div>
-          </div>
         </div>
 
-        <div class="row g-3 mb-3">
-          <div class="col-12 col-sm-6 col-xl-4">
-            <div class="wl-card-dark p-3 h-100 d-flex flex-column gap-2">
-              <div class="d-flex align-items-center justify-content-between gap-2">
-                <div class="d-flex align-items-center gap-2 min-w-0">
-                  <div class="wl-avatar wl-avatar-xs"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737212/DPArt_445_xjvrgs" alt="Garchomp"></div>
-                  <div class="min-w-0">
-                    <div class="fw-bold text-white fs-xs text-truncate">Garchomp</div>
-                    <div class="fs-2xs text-cyan fw-semibold text-truncate">Clear Amulet</div>
-                  </div>
-                </div>
-                <span class="badge bg-emerald-subtle-wl font-mono-num fs-xxs">66/66 SP</span>
-              </div>
-              <div class="fs-2xs text-slate-muted">Rough Skin · Jolly</div>
-              <div class="wl-card-deep px-2 py-1 font-mono-num fs-2xs text-cyan-light">2 HP / 32 Atk / 32 Spe</div>
-              <div class="fs-2xs text-light pt-1 mt-auto border-top border-secondary-subtle">Earthquake · Dragon Claw · Stomping Tantrum · Protect</div>
-            </div>
-          </div>
-          <div class="col-12 col-sm-6 col-xl-4">
-            <div class="wl-card-dark p-3 h-100 d-flex flex-column gap-2">
-              <div class="d-flex align-items-center justify-content-between gap-2">
-                <div class="d-flex align-items-center gap-2 min-w-0">
-                  <div class="wl-avatar wl-avatar-xs"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737437/006_silyt3.png" alt="Charizard"></div>
-                  <div class="min-w-0">
-                    <div class="fw-bold text-white fs-xs text-truncate">Charizard</div>
-                    <div class="fs-2xs text-cyan fw-semibold text-truncate">Charizardite Y</div>
-                  </div>
-                </div>
-                <span class="badge bg-emerald-subtle-wl font-mono-num fs-xxs">66/66 SP</span>
-              </div>
-              <div class="fs-2xs text-slate-muted">Drought · Timid</div>
-              <div class="wl-card-deep px-2 py-1 font-mono-num fs-2xs text-cyan-light">2 HP / 32 SpA / 32 Spe</div>
-              <div class="fs-2xs text-light pt-1 mt-auto border-top border-secondary-subtle">Heat Wave · Solar Beam · Air Slash · Protect</div>
-            </div>
-          </div>
-          <div class="col-12 col-sm-6 col-xl-4">
-            <div class="wl-card-dark p-3 h-100 d-flex flex-column gap-2">
-              <div class="d-flex align-items-center justify-content-between gap-2">
-                <div class="d-flex align-items-center gap-2 min-w-0">
-                  <div class="wl-avatar wl-avatar-xs"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737334/547_h8g0ua.png" alt="Whimsicott"></div>
-                  <div class="min-w-0">
-                    <div class="fw-bold text-white fs-xs text-truncate">Whimsicott</div>
-                    <div class="fs-2xs text-cyan fw-semibold text-truncate">Focus Sash</div>
-                  </div>
-                </div>
-                <span class="badge bg-emerald-subtle-wl font-mono-num fs-xxs">66/66 SP</span>
-              </div>
-              <div class="fs-2xs text-slate-muted">Prankster · Timid</div>
-              <div class="wl-card-deep px-2 py-1 font-mono-num fs-2xs text-cyan-light">2 HP / 32 SpA / 32 Spe</div>
-              <div class="fs-2xs text-light pt-1 mt-auto border-top border-secondary-subtle">Tailwind · Moonblast · Encore · Protect</div>
-            </div>
-          </div>
-          <div class="col-12 col-sm-6 col-xl-4">
-            <div class="wl-card-dark p-3 h-100 d-flex flex-column gap-2">
-              <div class="d-flex align-items-center justify-content-between gap-2">
-                <div class="d-flex align-items-center gap-2 min-w-0">
-                  <div class="wl-avatar wl-avatar-xs"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737372/983_udn3px.png" alt="Kingambit"></div>
-                  <div class="min-w-0">
-                    <div class="fw-bold text-white fs-xs text-truncate">Kingambit</div>
-                    <div class="fs-2xs text-cyan fw-semibold text-truncate">Black Glasses</div>
-                  </div>
-                </div>
-                <span class="badge bg-emerald-subtle-wl font-mono-num fs-xxs">66/66 SP</span>
-              </div>
-              <div class="fs-2xs text-slate-muted">Defiant · Adamant</div>
-              <div class="wl-card-deep px-2 py-1 font-mono-num fs-2xs text-cyan-light">32 HP / 32 Atk / 2 SpD</div>
-              <div class="fs-2xs text-light pt-1 mt-auto border-top border-secondary-subtle">Kowtow Cleave · Sucker Punch · Iron Head · Protect</div>
-            </div>
-          </div>
-          <div class="col-12 col-sm-6 col-xl-4">
-            <div class="wl-card-dark p-3 h-100 d-flex flex-column gap-2">
-              <div class="d-flex align-items-center justify-content-between gap-2">
-                <div class="d-flex align-items-center gap-2 min-w-0">
-                  <div class="wl-avatar wl-avatar-xs"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737246/pokemon-sinistcha_huyyrg.png" alt="Sinistcha"></div>
-                  <div class="min-w-0">
-                    <div class="fw-bold text-white fs-xs text-truncate">Sinistcha</div>
-                    <div class="fs-2xs text-cyan fw-semibold text-truncate">Sitrus Berry</div>
-                  </div>
-                </div>
-                <span class="badge bg-emerald-subtle-wl font-mono-num fs-xxs">66/66 SP</span>
-              </div>
-              <div class="fs-2xs text-slate-muted">Hospitality · Relaxed</div>
-              <div class="wl-card-deep px-2 py-1 font-mono-num fs-2xs text-cyan-light">32 HP / 24 Def / 10 SpD</div>
-              <div class="fs-2xs text-light pt-1 mt-auto border-top border-secondary-subtle">Matcha Gotcha · Rage Powder · Trick Room · Life Dew</div>
-            </div>
-          </div>
-          <div class="col-12 col-sm-6 col-xl-4">
-            <div class="wl-card-dark p-3 h-100 d-flex flex-column gap-2">
-              <div class="d-flex align-items-center justify-content-between gap-2">
-                <div class="d-flex align-items-center gap-2 min-w-0">
-                  <div class="wl-avatar wl-avatar-xs"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737314/902_dcctlg.png" alt="Basculegion (M)"></div>
-                  <div class="min-w-0">
-                    <div class="fw-bold text-white fs-xs text-truncate">Basculegion (M)</div>
-                    <div class="fs-2xs text-cyan fw-semibold text-truncate">Mystic Water</div>
-                  </div>
-                </div>
-                <span class="badge bg-emerald-subtle-wl font-mono-num fs-xxs">66/66 SP</span>
-              </div>
-              <div class="fs-2xs text-slate-muted">Adaptability · Adamant</div>
-              <div class="wl-card-deep px-2 py-1 font-mono-num fs-2xs text-cyan-light">2 HP / 32 Atk / 32 Spe</div>
-              <div class="fs-2xs text-light pt-1 mt-auto border-top border-secondary-subtle">Wave Crash · Last Respects · Aqua Jet · Flip Turn</div>
-            </div>
-          </div>
-        </div>
-
-        <details class="wl-card p-3">
-          <summary class="fw-bold fs-xs text-cyan cursor-pointer">
-            Exportar para Pokémon Champions (Replica Team ID: S9H3AEGYV9 · 1.980 VP total)
-          </summary>
-          <div class="mt-3">
-            <div class="wl-card-deep p-3 mb-2 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2">
-              <div>
-                <span class="fs-xxs fw-bold text-uppercase text-cyan-light d-block">Battle Teams → Replica Teams → Inserir ID</span>
-                <span class="font-mono-num fs-5 fw-bold text-white" style="letter-spacing:.12em;">S9H3AEGYV9</span>
-              </div>
-              <span class="badge bg-amber-subtle-wl font-mono-num fs-xs">Custo Total: 1.980 VP</span>
-            </div>
-            <pre class="wl-card-deep p-3 mb-0 fs-xs font-mono-num text-light" style="white-space:pre-wrap;user-select:all;">=== Solar Quake Hyper Offense (Pokémon Champions Reg M-B) ===
-
-Replica Team ID: S9H3AEGYV9
-
-
-
-1. Garchomp @ Clear Amulet
-   Hab: Rough Skin | Nature: Jolly
-   SPs: 2 HP / 32 Atk / 32 Spe (66/66 SP · 330 VP)
-   Golpes: Earthquake / Dragon Claw / Stomping Tantrum / Protect
-
-2. Charizard @ Charizardite Y
-   Hab: Drought | Nature: Timid
-   SPs: 2 HP / 32 SpA / 32 Spe (66/66 SP · 330 VP)
-   Golpes: Heat Wave / Solar Beam / Air Slash / Protect
-
-3. Whimsicott @ Focus Sash
-   Hab: Prankster | Nature: Timid
-   SPs: 2 HP / 32 SpA / 32 Spe (66/66 SP · 330 VP)
-   Golpes: Tailwind / Moonblast / Encore / Protect
-
-4. Kingambit @ Black Glasses
-   Hab: Defiant | Nature: Adamant
-   SPs: 32 HP / 32 Atk / 2 SpD (66/66 SP · 330 VP)
-   Golpes: Kowtow Cleave / Sucker Punch / Iron Head / Protect
-
-5. Sinistcha @ Sitrus Berry
-   Hab: Hospitality | Nature: Relaxed
-   SPs: 32 HP / 24 Def / 10 SpD (66/66 SP · 330 VP)
-   Golpes: Matcha Gotcha / Rage Powder / Trick Room / Life Dew
-
-6. Basculegion (M) @ Mystic Water
-   Hab: Adaptability | Nature: Adamant
-   SPs: 2 HP / 32 Atk / 32 Spe (66/66 SP · 330 VP)
-   Golpes: Wave Crash / Last Respects / Aqua Jet / Flip Turn</pre>
-          </div>
-        </details>
-      </div>
-      <div class="wl-team-panel wl-team-panel-2">
-        <div class="wl-card p-3 p-md-4 mb-3">
-          <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+        <!-- 1. Seleção do torneio -->
+        <section id="wl-tournament-selection">
             <div>
-              <div class="d-flex align-items-center gap-2 flex-wrap">
-                <h2 class="h5 fw-bold text-white mb-0">Scarf Gambit Balance</h2>
-                <span class="badge bg-cyan-subtle-wl fs-xxs fw-bold">Dual Intimidate Pivot</span>
-                <span class="badge bg-amber-subtle-wl fs-xxs fw-bold">Top 4 · Regional Tóquio</span>
-              </div>
-              <p class="fs-xs text-slate-muted mb-0 mt-1">Ciclo de dupla intimidação com Staraptor Scarf e Incineroar Sitrus Berry enquanto Garchomp Life Orb abre caminho. — Por <strong class="text-light">Kenji Takahashi</strong>.</p>
+                <h2 class="h6 fw-bold text-white mb-1">Selecione um torneio</h2>
+                <p class="fs-xs text-slate-muted mb-3">
+                    Escolha um evento para consultar as equipes classificadas.
+                </p>
             </div>
-            <div class="d-flex align-items-center gap-3 flex-shrink-0">
-              <div class="text-end">
-                <div class="fs-xxs text-slate-muted text-uppercase fw-bold">Replica Team ID</div>
-                <div class="font-mono-num fs-6 fw-bold text-cyan" style="letter-spacing:.1em;">K7M2PQRX4L</div>
-              </div>
-              <div class="text-end">
-                <div class="fs-xxs text-slate-muted text-uppercase fw-bold">Win Rate</div>
-                <div class="font-mono-num fs-6 fw-bold text-emerald">58.9%</div>
-              </div>
-              <button type="button" class="btn btn-sm wl-btn-dark px-3 py-2 fs-xs fw-semibold wl-save-team-btn" data-team-id="2"><span class="wl-save-icon">☆</span> <span class="wl-save-label">Salvar Time</span></button>
-            </div>
-          </div>
-        </div>
 
-        <div class="row g-3 mb-3">
-          <div class="col-12 col-sm-6 col-xl-4">
-            <div class="wl-card-dark p-3 h-100 d-flex flex-column gap-2">
-              <div class="d-flex align-items-center justify-content-between gap-2">
-                <div class="d-flex align-items-center gap-2 min-w-0">
-                  <div class="wl-avatar wl-avatar-xs"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737212/DPArt_445_xjvrgs" alt="Garchomp"></div>
-                  <div class="min-w-0">
-                    <div class="fw-bold text-white fs-xs text-truncate">Garchomp</div>
-                    <div class="fs-2xs text-cyan fw-semibold text-truncate">Life Orb</div>
-                  </div>
+            <div id="wl-tournament-selection-list" class="row g-3">
+                <div class="col-12">
+                    <div class="wl-card p-3">
+                        <p class="fs-xs text-slate-muted mb-0">
+                            Carregando torneios...
+                        </p>
+                    </div>
                 </div>
-                <span class="badge bg-emerald-subtle-wl font-mono-num fs-xxs">66/66 SP</span>
-              </div>
-              <div class="fs-2xs text-slate-muted">Rough Skin · Jolly</div>
-              <div class="wl-card-deep px-2 py-1 font-mono-num fs-2xs text-cyan-light">2 HP / 32 Atk / 32 Spe</div>
-              <div class="fs-2xs text-light pt-1 mt-auto border-top border-secondary-subtle">Earthquake · Dragon Claw · Rock Slide · Protect</div>
             </div>
-          </div>
-          <div class="col-12 col-sm-6 col-xl-4">
-            <div class="wl-card-dark p-3 h-100 d-flex flex-column gap-2">
-              <div class="d-flex align-items-center justify-content-between gap-2">
-                <div class="d-flex align-items-center gap-2 min-w-0">
-                  <div class="wl-avatar wl-avatar-xs"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737387/398_wunupr.png" alt="Staraptor"></div>
-                  <div class="min-w-0">
-                    <div class="fw-bold text-white fs-xs text-truncate">Staraptor</div>
-                    <div class="fs-2xs text-cyan fw-semibold text-truncate">Choice Scarf</div>
-                  </div>
+        </section>
+
+        <!-- 2. Listagem das equipes -->
+        <section id="wl-tournament-teams" class="d-none">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                <div>
+                    <h2 id="wl-selected-tournament-name" class="h5 fw-bold text-white mb-1"></h2>
+                    <p class="fs-xs text-slate-muted mb-0">
+                        Equipes publicadas pelos jogadores do torneio.
+                    </p>
                 </div>
-                <span class="badge bg-emerald-subtle-wl font-mono-num fs-xxs">66/66 SP</span>
-              </div>
-              <div class="fs-2xs text-slate-muted">Intimidate · Jolly</div>
-              <div class="wl-card-deep px-2 py-1 font-mono-num fs-2xs text-cyan-light">32 HP / 2 Atk / 32 Spe</div>
-              <div class="fs-2xs text-light pt-1 mt-auto border-top border-secondary-subtle">Brave Bird · Close Combat · U-turn · Final Gambit</div>
+
+                <button
+                    type="button"
+                    id="wl-back-to-tournaments"
+                    class="btn btn-sm wl-btn-dark px-3 py-2 fs-xs">
+                    ← Torneios
+                </button>
             </div>
-          </div>
-          <div class="col-12 col-sm-6 col-xl-4">
-            <div class="wl-card-dark p-3 h-100 d-flex flex-column gap-2">
-              <div class="d-flex align-items-center justify-content-between gap-2">
-                <div class="d-flex align-items-center gap-2 min-w-0">
-                  <div class="wl-avatar wl-avatar-xs"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737410/727_veehay.png" alt="Incineroar"></div>
-                  <div class="min-w-0">
-                    <div class="fw-bold text-white fs-xs text-truncate">Incineroar</div>
-                    <div class="fs-2xs text-cyan fw-semibold text-truncate">Sitrus Berry</div>
-                  </div>
+
+            <div id="wl-tournament-team-list" class="d-flex flex-column gap-2">
+                <div class="wl-card p-3">
+                    <p class="fs-xs text-slate-muted mb-0">
+                        Carregando equipes...
+                    </p>
                 </div>
-                <span class="badge bg-emerald-subtle-wl font-mono-num fs-xxs">66/66 SP</span>
-              </div>
-              <div class="fs-2xs text-slate-muted">Intimidate · Careful</div>
-              <div class="wl-card-deep px-2 py-1 font-mono-num fs-2xs text-cyan-light">32 HP / 2 Atk / 14 Def / 18 SpD</div>
-              <div class="fs-2xs text-light pt-1 mt-auto border-top border-secondary-subtle">Fake Out · Parting Shot · Flare Blitz · Knock Off</div>
             </div>
-          </div>
-          <div class="col-12 col-sm-6 col-xl-4">
-            <div class="wl-card-dark p-3 h-100 d-flex flex-column gap-2">
-              <div class="d-flex align-items-center justify-content-between gap-2">
-                <div class="d-flex align-items-center gap-2 min-w-0">
-                  <div class="wl-avatar wl-avatar-xs"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737246/pokemon-sinistcha_huyyrg.png" alt="Sinistcha"></div>
-                  <div class="min-w-0">
-                    <div class="fw-bold text-white fs-xs text-truncate">Sinistcha</div>
-                    <div class="fs-2xs text-cyan fw-semibold text-truncate">Rocky Helmet</div>
-                  </div>
-                </div>
-                <span class="badge bg-emerald-subtle-wl font-mono-num fs-xxs">66/66 SP</span>
-              </div>
-              <div class="fs-2xs text-slate-muted">Hospitality · Bold</div>
-              <div class="wl-card-deep px-2 py-1 font-mono-num fs-2xs text-cyan-light">32 HP / 26 Def / 8 SpD</div>
-              <div class="fs-2xs text-light pt-1 mt-auto border-top border-secondary-subtle">Matcha Gotcha · Rage Powder · Trick Room · Shadow Ball</div>
+        </section>
+
+        <!-- 3. Detalhes da equipe -->
+        <section id="wl-tournament-team" class="d-none">
+            <div class="wl-card p-3 p-md-4">
+                <div id="wl-tournament-team-content"></div>
             </div>
-          </div>
-          <div class="col-12 col-sm-6 col-xl-4">
-            <div class="wl-card-dark p-3 h-100 d-flex flex-column gap-2">
-              <div class="d-flex align-items-center justify-content-between gap-2">
-                <div class="d-flex align-items-center gap-2 min-w-0">
-                  <div class="wl-avatar wl-avatar-xs"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737372/983_udn3px.png" alt="Kingambit"></div>
-                  <div class="min-w-0">
-                    <div class="fw-bold text-white fs-xs text-truncate">Kingambit</div>
-                    <div class="fs-2xs text-cyan fw-semibold text-truncate">Leftovers</div>
-                  </div>
-                </div>
-                <span class="badge bg-emerald-subtle-wl font-mono-num fs-xxs">66/66 SP</span>
-              </div>
-              <div class="fs-2xs text-slate-muted">Defiant · Adamant</div>
-              <div class="wl-card-deep px-2 py-1 font-mono-num fs-2xs text-cyan-light">32 HP / 32 Atk / 2 Def</div>
-              <div class="fs-2xs text-light pt-1 mt-auto border-top border-secondary-subtle">Kowtow Cleave · Sucker Punch · Iron Head · Protect</div>
-            </div>
-          </div>
-          <div class="col-12 col-sm-6 col-xl-4">
-            <div class="wl-card-dark p-3 h-100 d-flex flex-column gap-2">
-              <div class="d-flex align-items-center justify-content-between gap-2">
-                <div class="d-flex align-items-center gap-2 min-w-0">
-                  <div class="wl-avatar wl-avatar-xs"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737334/547_h8g0ua.png" alt="Whimsicott"></div>
-                  <div class="min-w-0">
-                    <div class="fw-bold text-white fs-xs text-truncate">Whimsicott</div>
-                    <div class="fs-2xs text-cyan fw-semibold text-truncate">Focus Sash</div>
-                  </div>
-                </div>
-                <span class="badge bg-emerald-subtle-wl font-mono-num fs-xxs">66/66 SP</span>
-              </div>
-              <div class="fs-2xs text-slate-muted">Prankster · Timid</div>
-              <div class="wl-card-deep px-2 py-1 font-mono-num fs-2xs text-cyan-light">32 HP / 2 SpA / 32 Spe</div>
-              <div class="fs-2xs text-light pt-1 mt-auto border-top border-secondary-subtle">Tailwind · Moonblast · Encore · Helping Hand</div>
-            </div>
-          </div>
-        </div>
+        </section>
 
-        <details class="wl-card p-3">
-          <summary class="fw-bold fs-xs text-cyan cursor-pointer">
-            Exportar para Pokémon Champions (Replica Team ID: K7M2PQRX4L · 1.980 VP total)
-          </summary>
-          <div class="mt-3">
-            <div class="wl-card-deep p-3 mb-2 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2">
-              <div>
-                <span class="fs-xxs fw-bold text-uppercase text-cyan-light d-block">Battle Teams → Replica Teams → Inserir ID</span>
-                <span class="font-mono-num fs-5 fw-bold text-white" style="letter-spacing:.12em;">K7M2PQRX4L</span>
-              </div>
-              <span class="badge bg-amber-subtle-wl font-mono-num fs-xs">Custo Total: 1.980 VP</span>
-            </div>
-            <pre class="wl-card-deep p-3 mb-0 fs-xs font-mono-num text-light" style="white-space:pre-wrap;user-select:all;">=== Scarf Gambit Balance (Pokémon Champions Reg M-B) ===
-
-Replica Team ID: K7M2PQRX4L
-
-
-
-1. Garchomp @ Life Orb
-   Hab: Rough Skin | Nature: Jolly
-   SPs: 2 HP / 32 Atk / 32 Spe (66/66 SP · 330 VP)
-   Golpes: Earthquake / Dragon Claw / Rock Slide / Protect
-
-2. Staraptor @ Choice Scarf
-   Hab: Intimidate | Nature: Jolly
-   SPs: 32 HP / 2 Atk / 32 Spe (66/66 SP · 330 VP)
-   Golpes: Brave Bird / Close Combat / U-turn / Final Gambit
-
-3. Incineroar @ Sitrus Berry
-   Hab: Intimidate | Nature: Careful
-   SPs: 32 HP / 2 Atk / 14 Def / 18 SpD (66/66 SP · 330 VP)
-   Golpes: Fake Out / Parting Shot / Flare Blitz / Knock Off
-
-4. Sinistcha @ Rocky Helmet
-   Hab: Hospitality | Nature: Bold
-   SPs: 32 HP / 26 Def / 8 SpD (66/66 SP · 330 VP)
-   Golpes: Matcha Gotcha / Rage Powder / Trick Room / Shadow Ball
-
-5. Kingambit @ Leftovers
-   Hab: Defiant | Nature: Adamant
-   SPs: 32 HP / 32 Atk / 2 Def (66/66 SP · 330 VP)
-   Golpes: Kowtow Cleave / Sucker Punch / Iron Head / Protect
-
-6. Whimsicott @ Focus Sash
-   Hab: Prankster | Nature: Timid
-   SPs: 32 HP / 2 SpA / 32 Spe (66/66 SP · 330 VP)
-   Golpes: Tailwind / Moonblast / Encore / Helping Hand</pre>
-          </div>
-        </details>
-      </div>
-      <div class="wl-team-panel wl-team-panel-3">
-        <div class="wl-card p-3 p-md-4 mb-3">
-          <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
-            <div>
-              <div class="d-flex align-items-center gap-2 flex-wrap">
-                <h2 class="h5 fw-bold text-white mb-0">Dual Mode Speed Control</h2>
-                <span class="badge bg-cyan-subtle-wl fs-xxs fw-bold">TailRoom Adaptability</span>
-                <span class="badge bg-amber-subtle-wl fs-xxs fw-bold">Finalista · Internacional Europa</span>
-              </div>
-              <p class="fs-xs text-slate-muted mb-0 mt-1">Versatilidade máxima alternando entre Tailwind e Trick Room com Mental Herb em Sinistcha e distribuição otimizada de 66 Stat Points. — Por <strong class="text-light">Elena Rostova</strong>.</p>
-            </div>
-            <div class="d-flex align-items-center gap-3 flex-shrink-0">
-              <div class="text-end">
-                <div class="fs-xxs text-slate-muted text-uppercase fw-bold">Replica Team ID</div>
-                <div class="font-mono-num fs-6 fw-bold text-cyan" style="letter-spacing:.1em;">V4N8TCBW2Y</div>
-              </div>
-              <div class="text-end">
-                <div class="fs-xxs text-slate-muted text-uppercase fw-bold">Win Rate</div>
-                <div class="font-mono-num fs-6 fw-bold text-emerald">57.6%</div>
-              </div>
-              <button type="button" class="btn btn-sm wl-btn-dark px-3 py-2 fs-xs fw-semibold wl-save-team-btn" data-team-id="3"><span class="wl-save-icon">☆</span> <span class="wl-save-label">Salvar Time</span></button>
-            </div>
-          </div>
-        </div>
-
-        <div class="row g-3 mb-3">
-          <div class="col-12 col-sm-6 col-xl-4">
-            <div class="wl-card-dark p-3 h-100 d-flex flex-column gap-2">
-              <div class="d-flex align-items-center justify-content-between gap-2">
-                <div class="d-flex align-items-center gap-2 min-w-0">
-                  <div class="wl-avatar wl-avatar-xs"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737314/902_dcctlg.png" alt="Basculegion (M)"></div>
-                  <div class="min-w-0">
-                    <div class="fw-bold text-white fs-xs text-truncate">Basculegion (M)</div>
-                    <div class="fs-2xs text-cyan fw-semibold text-truncate">Life Orb</div>
-                  </div>
-                </div>
-                <span class="badge bg-emerald-subtle-wl font-mono-num fs-xxs">66/66 SP</span>
-              </div>
-              <div class="fs-2xs text-slate-muted">Adaptability · Adamant</div>
-              <div class="wl-card-deep px-2 py-1 font-mono-num fs-2xs text-cyan-light">16 HP / 32 Atk / 18 Spe</div>
-              <div class="fs-2xs text-light pt-1 mt-auto border-top border-secondary-subtle">Wave Crash · Last Respects · Aqua Jet · Flip Turn</div>
-            </div>
-          </div>
-          <div class="col-12 col-sm-6 col-xl-4">
-            <div class="wl-card-dark p-3 h-100 d-flex flex-column gap-2">
-              <div class="d-flex align-items-center justify-content-between gap-2">
-                <div class="d-flex align-items-center gap-2 min-w-0">
-                  <div class="wl-avatar wl-avatar-xs"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737246/pokemon-sinistcha_huyyrg.png" alt="Sinistcha"></div>
-                  <div class="min-w-0">
-                    <div class="fw-bold text-white fs-xs text-truncate">Sinistcha</div>
-                    <div class="fs-2xs text-cyan fw-semibold text-truncate">Mental Herb</div>
-                  </div>
-                </div>
-                <span class="badge bg-emerald-subtle-wl font-mono-num fs-xxs">66/66 SP</span>
-              </div>
-              <div class="fs-2xs text-slate-muted">Hospitality · Sassy</div>
-              <div class="wl-card-deep px-2 py-1 font-mono-num fs-2xs text-cyan-light">32 HP / 18 Def / 16 SpD</div>
-              <div class="fs-2xs text-light pt-1 mt-auto border-top border-secondary-subtle">Matcha Gotcha · Trick Room · Rage Powder · Life Dew</div>
-            </div>
-          </div>
-          <div class="col-12 col-sm-6 col-xl-4">
-            <div class="wl-card-dark p-3 h-100 d-flex flex-column gap-2">
-              <div class="d-flex align-items-center justify-content-between gap-2">
-                <div class="d-flex align-items-center gap-2 min-w-0">
-                  <div class="wl-avatar wl-avatar-xs"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737437/006_silyt3.png" alt="Charizard"></div>
-                  <div class="min-w-0">
-                    <div class="fw-bold text-white fs-xs text-truncate">Charizard</div>
-                    <div class="fs-2xs text-cyan fw-semibold text-truncate">Charizardite Y</div>
-                  </div>
-                </div>
-                <span class="badge bg-emerald-subtle-wl font-mono-num fs-xxs">66/66 SP</span>
-              </div>
-              <div class="fs-2xs text-slate-muted">Drought · Modest</div>
-              <div class="wl-card-deep px-2 py-1 font-mono-num fs-2xs text-cyan-light">14 HP / 32 SpA / 20 Spe</div>
-              <div class="fs-2xs text-light pt-1 mt-auto border-top border-secondary-subtle">Heat Wave · Solar Beam · Overheat · Protect</div>
-            </div>
-          </div>
-          <div class="col-12 col-sm-6 col-xl-4">
-            <div class="wl-card-dark p-3 h-100 d-flex flex-column gap-2">
-              <div class="d-flex align-items-center justify-content-between gap-2">
-                <div class="d-flex align-items-center gap-2 min-w-0">
-                  <div class="wl-avatar wl-avatar-xs"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737212/DPArt_445_xjvrgs" alt="Garchomp"></div>
-                  <div class="min-w-0">
-                    <div class="fw-bold text-white fs-xs text-truncate">Garchomp</div>
-                    <div class="fs-2xs text-cyan fw-semibold text-truncate">Focus Sash</div>
-                  </div>
-                </div>
-                <span class="badge bg-emerald-subtle-wl font-mono-num fs-xxs">66/66 SP</span>
-              </div>
-              <div class="fs-2xs text-slate-muted">Rough Skin · Jolly</div>
-              <div class="wl-card-deep px-2 py-1 font-mono-num fs-2xs text-cyan-light">2 HP / 32 Atk / 32 Spe</div>
-              <div class="fs-2xs text-light pt-1 mt-auto border-top border-secondary-subtle">Earthquake · Stomping Tantrum · Dragon Claw · Protect</div>
-            </div>
-          </div>
-          <div class="col-12 col-sm-6 col-xl-4">
-            <div class="wl-card-dark p-3 h-100 d-flex flex-column gap-2">
-              <div class="d-flex align-items-center justify-content-between gap-2">
-                <div class="d-flex align-items-center gap-2 min-w-0">
-                  <div class="wl-avatar wl-avatar-xs"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737372/983_udn3px.png" alt="Kingambit"></div>
-                  <div class="min-w-0">
-                    <div class="fw-bold text-white fs-xs text-truncate">Kingambit</div>
-                    <div class="fs-2xs text-cyan fw-semibold text-truncate">Black Glasses</div>
-                  </div>
-                </div>
-                <span class="badge bg-emerald-subtle-wl font-mono-num fs-xxs">66/66 SP</span>
-              </div>
-              <div class="fs-2xs text-slate-muted">Defiant · Brave</div>
-              <div class="wl-card-deep px-2 py-1 font-mono-num fs-2xs text-cyan-light">32 HP / 32 Atk / 2 SpD</div>
-              <div class="fs-2xs text-light pt-1 mt-auto border-top border-secondary-subtle">Kowtow Cleave · Sucker Punch · Iron Head · Protect</div>
-            </div>
-          </div>
-          <div class="col-12 col-sm-6 col-xl-4">
-            <div class="wl-card-dark p-3 h-100 d-flex flex-column gap-2">
-              <div class="d-flex align-items-center justify-content-between gap-2">
-                <div class="d-flex align-items-center gap-2 min-w-0">
-                  <div class="wl-avatar wl-avatar-xs"><img src="https://res.cloudinary.com/dxm27ognc/image/upload/f_webp,q_auto/v1795737410/727_veehay.png" alt="Incineroar"></div>
-                  <div class="min-w-0">
-                    <div class="fw-bold text-white fs-xs text-truncate">Incineroar</div>
-                    <div class="fs-2xs text-cyan fw-semibold text-truncate">Sitrus Berry</div>
-                  </div>
-                </div>
-                <span class="badge bg-emerald-subtle-wl font-mono-num fs-xxs">66/66 SP</span>
-              </div>
-              <div class="fs-2xs text-slate-muted">Intimidate · Impish</div>
-              <div class="wl-card-deep px-2 py-1 font-mono-num fs-2xs text-cyan-light">32 HP / 20 Def / 14 SpD</div>
-              <div class="fs-2xs text-light pt-1 mt-auto border-top border-secondary-subtle">Fake Out · Parting Shot · Flare Blitz · Will-O-Wisp</div>
-            </div>
-          </div>
-        </div>
-
-        <details class="wl-card p-3">
-          <summary class="fw-bold fs-xs text-cyan cursor-pointer">
-            Exportar para Pokémon Champions (Replica Team ID: V4N8TCBW2Y · 1.980 VP total)
-          </summary>
-          <div class="mt-3">
-            <div class="wl-card-deep p-3 mb-2 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2">
-              <div>
-                <span class="fs-xxs fw-bold text-uppercase text-cyan-light d-block">Battle Teams → Replica Teams → Inserir ID</span>
-                <span class="font-mono-num fs-5 fw-bold text-white" style="letter-spacing:.12em;">V4N8TCBW2Y</span>
-              </div>
-              <span class="badge bg-amber-subtle-wl font-mono-num fs-xs">Custo Total: 1.980 VP</span>
-            </div>
-            <pre class="wl-card-deep p-3 mb-0 fs-xs font-mono-num text-light" style="white-space:pre-wrap;user-select:all;">=== Dual Mode Speed Control (Pokémon Champions Reg M-B) ===
-
-Replica Team ID: V4N8TCBW2Y
-
-
-
-1. Basculegion (M) @ Life Orb
-   Hab: Adaptability | Nature: Adamant
-   SPs: 16 HP / 32 Atk / 18 Spe (66/66 SP · 330 VP)
-   Golpes: Wave Crash / Last Respects / Aqua Jet / Flip Turn
-
-2. Sinistcha @ Mental Herb
-   Hab: Hospitality | Nature: Sassy
-   SPs: 32 HP / 18 Def / 16 SpD (66/66 SP · 330 VP)
-   Golpes: Matcha Gotcha / Trick Room / Rage Powder / Life Dew
-
-3. Charizard @ Charizardite Y
-   Hab: Drought | Nature: Modest
-   SPs: 14 HP / 32 SpA / 20 Spe (66/66 SP · 330 VP)
-   Golpes: Heat Wave / Solar Beam / Overheat / Protect
-
-4. Garchomp @ Focus Sash
-   Hab: Rough Skin | Nature: Jolly
-   SPs: 2 HP / 32 Atk / 32 Spe (66/66 SP · 330 VP)
-   Golpes: Earthquake / Stomping Tantrum / Dragon Claw / Protect
-
-5. Kingambit @ Black Glasses
-   Hab: Defiant | Nature: Brave
-   SPs: 32 HP / 32 Atk / 2 SpD (66/66 SP · 330 VP)
-   Golpes: Kowtow Cleave / Sucker Punch / Iron Head / Protect
-
-6. Incineroar @ Sitrus Berry
-   Hab: Intimidate | Nature: Impish
-   SPs: 32 HP / 20 Def / 14 SpD (66/66 SP · 330 VP)
-   Golpes: Fake Out / Parting Shot / Flare Blitz / Will-O-Wisp</pre>
-          </div>
-        </details>
-      </div>
-      </div>
     </div>
-  </main>
+</main>
 
   <!-- Footer Desktop -->
   <footer class="d-none d-md-block w-100 py-3 mt-auto" style="background-color:#0a0e18;border-top:1px solid #282f42;">
@@ -723,5 +209,6 @@ Replica Team ID: V4N8TCBW2Y
 
   <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
   <script src="app.js"></script>
+  <script src="times.js"></script>
 </body>
 </html>

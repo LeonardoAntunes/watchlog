@@ -1198,28 +1198,6 @@ console.table(
 );
         const rows = dados.battleSummary?.rows || [];
 
-        // Tradução dos tipos
-        const tiposPT = {
-            Normal: "Normal",
-            Fire: "Fogo",
-            Water: "Água",
-            Electric: "Elétrico",
-            Grass: "Grama",
-            Ice: "Gelo",
-            Fighting: "Lutador",
-            Poison: "Veneno",
-            Ground: "Terra",
-            Flying: "Voador",
-            Psychic: "Psíquico",
-            Bug: "Inseto",
-            Rock: "Pedra",
-            Ghost: "Fantasma",
-            Dragon: "Dragão",
-            Dark: "Sombrio",
-            Steel: "Aço",
-            Fairy: "Fada"
-        };
-
         const coresTipos = {
             Normal: "#A8A878",
             Fire: "#F08030",
@@ -1722,15 +1700,6 @@ async function initPokemonBattleData() {
           })
           .then(data => {
             const pokemonList = data.pokemon || [];
-console.log("Análise dos dados:", {
-    nome: pokemonList[0].name,
-    tipos: pokemonList[0].summary?.types,
-    golpes: pokemonList[0].learnableMoveNames,
-    camposSummary: Object.keys(pokemonList[0].summary || {}),
-    exemploBattleData: pokemonList[0].battleDataCsvs?.[0],
-    camposBattleData: Object.keys(pokemonList[0].battleDataCsvs?.[0] || {})
-});
-
             pokemonIndexMap = new Map(
               pokemonList.map(pokemon => [
                 pokemon.showdownId,
@@ -2580,17 +2549,29 @@ function getPokemonFilters() {
   })();
 
   const params = new URLSearchParams(window.location.search);
-const pokemonId = params.get("id");
+  const pokemonId = params.get("id");
 
-const filterToggle = document.getElementById("wl-filter-toggle");
-const filterPanel = document.getElementById("wl-navbar-filters");
+  $(function () {
+      const filterToggle = $("#wl-filter-toggle");
+      const filterPanel = $("#wl-navbar-filters");
 
-if (filterToggle && filterPanel) {
-    filterToggle.addEventListener("click", function () {
-        filterPanel.classList.toggle("d-none");
+      if (filterToggle.length && filterPanel.length) {
+          filterToggle.on("click", function () {
+              filterPanel.toggleClass("d-none");
 
-        const isOpen = !filterPanel.classList.contains("d-none");
+              const isOpen = !filterPanel.hasClass("d-none");
 
-        filterToggle.setAttribute("aria-expanded", isOpen);
-    });
-}
+              filterToggle.attr("aria-expanded", String(isOpen));
+          });
+      }
+  });
+
+  if (filterToggle && filterPanel) {
+      filterToggle.addEventListener("click", function () {
+          filterPanel.classList.toggle("d-none");
+
+          const isOpen = !filterPanel.classList.contains("d-none");
+
+          filterToggle.setAttribute("aria-expanded", isOpen);
+      });
+  }

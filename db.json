@@ -1,0 +1,11 @@
+{
+  "users": [
+    {
+      "nickname": "Obstagoon",
+      "email": "obstagoon@gmail.com",
+      "password": "0bst@goon",
+      "id": "KEjALz9OBv4"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

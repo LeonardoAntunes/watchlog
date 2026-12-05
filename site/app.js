@@ -752,12 +752,12 @@ async function renderProfileTeams() {
         }
     }
 
-    function initAuth() {
+function initAuth() {
     const params = new URLSearchParams(window.location.search);
     const isProfile = window.location.pathname.endsWith('perfil.html');
 
     if (params.get('auth') === '1' || params.get('logged') === 'true') {
-      localStorage.setItem('watchlog_logged_in', 'true');
+        localStorage.setItem('watchlog_logged_in', 'true');
     }
 
     if (params.get('logout') === '1') {
@@ -767,52 +767,56 @@ async function renderProfileTeams() {
 
     const isLoggedIn = isUserLoggedIn();
 
-    // Se tentar acessar o perfil sem estar logado, redireciona para a página de login
+    // Impede o acesso ao perfil sem login
     if (isProfile && !isLoggedIn) {
-      window.location.href = 'login.html';
-      return;
+        window.location.href = 'login.html';
+        return;
     }
 
+    // Exibe os elementos destinados a usuários logados
     document.querySelectorAll('.wl-user-logged-in').forEach(el => {
-      if (isLoggedIn) {
-        el.classList.remove('d-none');
-        if (el.classList.contains('wl-auth-pill') || el.dataset.display === 'flex') {
-          el.style.display = 'flex';
+        if (isLoggedIn) {
+            el.classList.remove('d-none');
+
+            if (el.classList.contains('wl-auth-pill') || el.dataset.display === 'flex') {
+                el.style.display = 'flex';
+            } else {
+                el.style.display = '';
+            }
         } else {
-          el.style.display = '';
+            el.classList.add('d-none');
+            el.style.display = 'none';
         }
-      } else {
-        el.classList.add('d-none');
-        el.style.display = 'none';
-      }
     });
 
+    // Recupera o nickname do usuário atual
     if (isLoggedIn) {
-    const currentEmail = localStorage.getItem('watchlog_current_user');
-    const users = getRegisteredUsers();
+        const currentEmail = localStorage.getItem('watchlog_current_user');
+        const users = getRegisteredUsers();
+        const currentUser = users.find(user => user.email === currentEmail);
 
-    const currentUser = users.find(user => user.email === currentEmail);
-
-    if (currentUser) {
-        document.querySelectorAll('.wl-current-nickname').forEach(el => {
-            el.textContent = currentUser.nickname;
-        });
+        if (currentUser) {
+            document.querySelectorAll('.wl-current-nickname').forEach(el => {
+                el.textContent = currentUser.nickname;
+            });
+        }
     }
-}
 
+    // Exibe os elementos destinados a visitantes
     document.querySelectorAll('.wl-user-logged-out').forEach(el => {
-      if (isLoggedIn) {
-        el.classList.add('d-none');
-        el.style.display = 'none';
-      } else {
-        el.classList.remove('d-none');
-        el.style.display = '';
-      }
+        if (isLoggedIn) {
+            el.classList.add('d-none');
+            el.style.display = 'none';
+        } else {
+            el.classList.remove('d-none');
+            el.style.display = '';
+        }
     });
 
+    // Botões de logout
     document.querySelectorAll('.wl-logout-btn').forEach(btn => {
-        btn.onclick = function (e) {
-            e.preventDefault();
+        btn.onclick = function (event) {
+            event.preventDefault();
 
             localStorage.removeItem('watchlog_logged_in');
             localStorage.removeItem('watchlog_current_user');
@@ -856,7 +860,6 @@ async function renderProfileTeams() {
                 setTimeout(() => {
                     window.location.href = 'perfil.html';
                 }, 900);
-
             } else {
                 showToast('E-mail ou senha incorretos. Verifique seus dados.', false);
             }
@@ -867,14 +870,14 @@ async function renderProfileTeams() {
     const registerForm = document.getElementById('registerForm');
 
     if (registerForm) {
-        registerForm.addEventListener('submit', function (event) {
+        registerForm.addEventListener('submit', async function (event) {
             event.preventDefault();
 
             const nickname = document.getElementById('reg-nick').value.trim();
             const email = document.getElementById('reg-email').value.trim().toLowerCase();
             const password = document.getElementById('reg-pass').value;
 
-            // Validação Regex do nickname
+            // Validação do nickname
             const nicknameRegex = /^[\p{L}\p{N}_]{3,20}$/u;
 
             if (!nicknameRegex.test(nickname)) {
@@ -882,7 +885,7 @@ async function renderProfileTeams() {
                 return;
             }
 
-            // Validação Regex da senha
+            // Validação da senha
             const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d).{6,}$/;
 
             if (!passwordRegex.test(password)) {
@@ -890,33 +893,78 @@ async function renderProfileTeams() {
                 return;
             }
 
-            const users = getRegisteredUsers();
+            try {
+                // Consulta os usuários cadastrados na API
+                const usersResponse = await fetch('http://localhost:3000/users');
 
-            const existingUser = users.find(user => user.email === email);
+                if (!usersResponse.ok) {
+                    throw new Error('Não foi possível consultar os usuários.');
+                }
 
-            if (existingUser) {
-                showToast('Este e-mail já possui uma conta cadastrada.', false);
-                return;
+                const users = await usersResponse.json();
+
+                // Verifica se o e-mail já existe
+                const existingUser = users.find(user => user.email === email);
+
+                if (existingUser) {
+                    showToast('Este e-mail já possui uma conta cadastrada.', false);
+                    return;
+                }
+
+                // Dados do novo usuário
+                const newUser = {
+                    nickname: nickname,
+                    email: email,
+                    password: password
+                };
+
+                // Envia o cadastro para o JSON Server
+                const registerResponse = await fetch('http://localhost:3000/users', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(newUser)
+                });
+
+                if (!registerResponse.ok) {
+                    throw new Error('Não foi possível cadastrar a conta.');
+                }
+
+                const savedUser = await registerResponse.json();
+
+                // Mantém uma cópia local para compatibilidade com o perfil atual
+                const localUsers = getRegisteredUsers();
+
+                const localUserIndex = localUsers.findIndex(
+                    user => user.email === savedUser.email
+                );
+
+                if (localUserIndex === -1) {
+                    localUsers.push(savedUser);
+                } else {
+                    localUsers[localUserIndex] = savedUser;
+                }
+
+                localStorage.setItem('watchlog_users', JSON.stringify(localUsers));
+
+                // Inicia a sessão
+                localStorage.setItem('watchlog_logged_in', 'true');
+                localStorage.setItem('watchlog_current_user', savedUser.email);
+
+                showToast('Conta criada com sucesso!');
+
+                setTimeout(() => {
+                    window.location.href = 'perfil.html';
+                }, 900);
+
+            } catch (error) {
+                console.error('Erro ao cadastrar usuário:', error);
+                showToast('Não foi possível realizar o cadastro. Verifique se o servidor está ativo.', false);
             }
-
-            users.push({
-                nickname: nickname,
-                email: email,
-                password: password
-            });
-
-            localStorage.setItem('watchlog_users', JSON.stringify(users));
-            localStorage.setItem('watchlog_logged_in', 'true');
-            localStorage.setItem('watchlog_current_user', email);
-
-            showToast('Conta criada com sucesso!');
-
-            setTimeout(() => {
-                window.location.href = 'perfil.html';
-            }, 900);
         });
     }
-  }  
+}
 
   /* ==========================================================================
      5. MODAL INTERATIVO: EXPORTAR PASTE DE TIME (Showdown)

@@ -7,5 +7,35 @@
       "id": "KEjALz9OBv4"
     }
   ],
+  "tournaments": [
+    {
+      "id": "regional-baltimore-2027",
+      "name": "Baltimore Regional Championships 2027",
+      "shortName": "Baltimore Regional",
+      "standings": "./data/baltimore-standings.json",
+      "sheets": "./data/baltimore-sheets.json"
+    },
+    {
+      "id": "regional-brisbane-2027",
+      "name": "Brisbane Regional 2027",
+      "shortName": "Brisbane Regional",
+      "standings": "./data/brisbane-standings.json",
+      "sheets": "./data/brisbane-sheets.json"
+    },
+    {
+      "id": "regional-louisville-2027",
+      "name": "Louisville Regional 2027",
+      "shortName": "Louisville Regional",
+      "standings": "./data/louisville-standings.json",
+      "sheets": "./data/louisville-sheets.json"
+    },
+    {
+      "id": "regional-stuttgart-2027",
+      "name": "Stuttgart Regional 2027",
+      "shortName": "Stuttgart Regional",
+      "standings": "./data/stutgart-standings.json",
+      "sheets": "./data/stutgart-sheets.json"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }

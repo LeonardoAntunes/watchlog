@@ -16,35 +16,7 @@ const teamContainer = document.getElementById("wl-tournament-team-content");
 const backToTournaments = document.getElementById("wl-back-to-tournaments");
 
 // Arquivos e informações de cada torneio.
-const TOURNAMENT_DATA = {
-    "regional-baltimore-2027": {
-        name: "Baltimore Regional Championships 2027",
-        shortName: "Baltimore Regional",
-        standings: "./data/baltimore-standings.json",
-        sheets: "./data/baltimore-sheets.json"
-    },
-
-    "regional-brisbane-2027": {
-        name: "Brisbane Regional 2027",
-        shortName: "Brisbane Regional",
-        standings: "./data/brisbane-standings.json",
-        sheets: "./data/brisbane-sheets.json"
-    },
-
-    "regional-louisville-2027": {
-        name: "Louisville Regional 2027",
-        shortName: "Louisville Regional",
-        standings: "./data/louisville-standings.json",
-        sheets: "./data/louisville-sheets.json"
-    },
-
-    "regional-stuttgart-2027": {
-        name: "Stuttgart Regional 2027",
-        shortName: "Stuttgart Regional",
-        standings: "./data/stutgart-standings.json",
-        sheets: "./data/stutgart-sheets.json"
-    }
-};
+let TOURNAMENT_DATA = {};
 
 // Evita inserir conteúdo dos JSON diretamente como HTML sem tratamento.
 function escapeTournamentHTML(value) {
@@ -95,6 +67,32 @@ async function loadTournamentData(tournamentId) {
     };
 
     return tournamentCache[tournamentId];
+}
+
+async function loadTournamentList() {
+    try {
+        const response = await fetch("http://localhost:3000/tournaments");
+
+        if (!response.ok)
+            throw new Error("Não foi possível carregar os torneios.");
+
+        const tournaments = await response.json();
+
+        TOURNAMENT_DATA = Object.fromEntries(
+            tournaments.map(tournament => [tournament.id, tournament])
+        );
+
+        renderTournamentSelection();
+
+    } catch (error) {
+        console.error("Erro ao carregar torneios:", error);
+
+        tournamentSelectionList.innerHTML = `
+            <p class="text-danger">
+                Não foi possível carregar os torneios. Verifique se o servidor está ativo.
+            </p>
+        `;
+    }
 }
 
 // Monta os cards de seleção dos torneios.
@@ -521,13 +519,16 @@ backToTournaments.addEventListener("click", () => {
 });
 
 // Inicialização.
-renderTournamentSelection();
+async function initTournamentPage() {
+    await loadTournamentList();
 
-// Compatibilidade com links antigos que já abrem um torneio.
-if (initialTournament && TOURNAMENT_DATA[initialTournament]) {
-    selectTournament(initialTournament).then(() => {
+    // Compatibilidade com links antigos que já abrem um torneio.
+    if (initialTournament && TOURNAMENT_DATA[initialTournament]) {
+        await selectTournament(initialTournament);
         if (initialPlace) {
             openTournamentTeam(initialTournament, initialPlace);
         }
-    });
+    }
 }
+
+initTournamentPage();

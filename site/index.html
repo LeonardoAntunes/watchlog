@@ -54,15 +54,112 @@
       </nav>
 
       <!-- Zone 3: Busca (Desktop) + Botão Entrar -->
-      <div class="d-flex align-items-center gap-2 flex-shrink-0">
-        <div class="d-none d-lg-block" style="width: 220px;">
-          <input
-            type="search"
-            class="form-control form-control-sm wl-form-control"
-            placeholder="Procurar Pokémon"
-          />
-        </div>
-                <!-- Estado Visitante (Deslogado) -->
+<div class="d-none d-lg-flex align-items-center gap-2">
+  <div style="width: 220px;">
+    <input
+      type="search"
+      id="wl-navbar-search"
+      class="form-control form-control-sm wl-form-control"
+      placeholder="Procurar Pokémon"
+    />
+  </div>
+
+  <button
+    type="button"
+    id="wl-filter-toggle"
+    class="btn wl-btn-dark btn-sm text-nowrap"
+    aria-expanded="false"
+    aria-controls="wl-navbar-filters"
+  >
+    ⚙ Filtros
+  </button>
+</div>
+
+<div
+  id="wl-navbar-filters"
+  class="wl-card p-3 position-absolute d-none"
+  style="top: 100%; right: 220px; width: 300px; z-index: 1050;"
+>
+  <h3 class="fs-xs fw-bold text-white mb-3">Filtros de pesquisa</h3>
+
+  <div class="mb-3">
+    <span class="form-label fs-xs text-white d-block">Pesquisar por</span>
+
+    <div class="d-flex gap-3">
+      <div class="form-check">
+        <input
+          class="form-check-input"
+          type="radio"
+          name="modoPesquisa"
+          id="wl-search-name"
+          value="name"
+          checked
+        />
+        <label class="form-check-label fs-xs text-slate-muted" for="wl-search-name">
+          Nome
+        </label>
+      </div>
+
+      <div class="form-check">
+        <input
+          class="form-check-input"
+          type="radio"
+          name="modoPesquisa"
+          id="wl-search-move"
+          value="move"
+        />
+        <label class="form-check-label fs-xs text-slate-muted" for="wl-search-move">
+          Golpe
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label for="wl-filter-type" class="form-label fs-xs text-white">
+      Tipo do Pokémon
+    </label>
+
+    <select id="wl-filter-type" class="form-select wl-form-control">
+      <option value="">Todos os tipos</option>
+      <option value="Normal">Normal</option>
+      <option value="Fire">Fogo</option>
+      <option value="Water">Água</option>
+      <option value="Electric">Elétrico</option>
+      <option value="Grass">Grama</option>
+      <option value="Ice">Gelo</option>
+      <option value="Fighting">Lutador</option>
+      <option value="Poison">Veneno</option>
+      <option value="Ground">Terra</option>
+      <option value="Flying">Voador</option>
+      <option value="Psychic">Psíquico</option>
+      <option value="Bug">Inseto</option>
+      <option value="Rock">Pedra</option>
+      <option value="Ghost">Fantasma</option>
+      <option value="Dragon">Dragão</option>
+      <option value="Dark">Sombrio</option>
+      <option value="Steel">Aço</option>
+      <option value="Fairy">Fada</option>
+    </select>
+  </div>
+
+  <div class="form-check mb-3">
+    <input
+      class="form-check-input"
+      type="checkbox"
+      id="wl-filter-dual-type"
+    />
+    <label class="form-check-label fs-xs text-slate-muted" for="wl-filter-dual-type">
+      Somente Pokémon com dois tipos
+    </label>
+  </div>
+
+  <button type="button" id="wl-filter-apply" class="btn wl-btn-cyan btn-sm w-100">
+    Aplicar filtros
+  </button>
+</div>
+
+        <!-- Estado Visitante (Deslogado) -->
         <a
           href="login.html"
           class="btn btn-sm bg-cyan-subtle-wl px-3 py-2 fs-xs fw-bold text-nowrap wl-user-logged-out"

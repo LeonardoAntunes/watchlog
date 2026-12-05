@@ -1688,6 +1688,7 @@ async function initPokemonBattleData() {
 
     let rankingPage = 0;
     let rankingTotal = 0;
+    let allMetaRankings = null;
 
     let pokemonIndexMap = new Map();
     let pokemonIndexPromise = null;
@@ -1721,6 +1722,14 @@ async function initPokemonBattleData() {
           })
           .then(data => {
             const pokemonList = data.pokemon || [];
+console.log("Análise dos dados:", {
+    nome: pokemonList[0].name,
+    tipos: pokemonList[0].summary?.types,
+    golpes: pokemonList[0].learnableMoveNames,
+    camposSummary: Object.keys(pokemonList[0].summary || {}),
+    exemploBattleData: pokemonList[0].battleDataCsvs?.[0],
+    camposBattleData: Object.keys(pokemonList[0].battleDataCsvs?.[0] || {})
+});
 
             pokemonIndexMap = new Map(
               pokemonList.map(pokemon => [
@@ -2324,63 +2333,184 @@ async function renderTopDuos(pokemonList) {
     `).join("");
   }
 
+// Busca todas as páginas do ranking
+async function getAllMetaRankings() {
+    if (allMetaRankings) return allMetaRankings;
 
-    // Busca e renderiza uma página do ranking
-    async function loadMetaRanking(page = 0) {
+    const firstResponse = await fetch(
+        `${API_BASE}/rankings?format=Doubles&limit=${RANKING_LIMIT}&offset=0`
+    );
+
+    if (!firstResponse.ok)
+        throw new Error("Erro ao buscar ranking.");
+
+    const firstData = await firstResponse.json();
+
+    const rankings = firstData.rankings || [];
+    const total = Number(firstData.total) || rankings.length;
+
+    for (let offset = RANKING_LIMIT; offset < total; offset += RANKING_LIMIT) {
+        const response = await fetch(
+            `${API_BASE}/rankings?format=Doubles&limit=${RANKING_LIMIT}&offset=${offset}`
+        );
+
+        if (!response.ok)
+            throw new Error("Erro ao carregar as páginas do ranking.");
+
+        const data = await response.json();
+
+        rankings.push(...(data.rankings || []));
+    }
+
+    allMetaRankings = rankings;
+
+    return allMetaRankings;
+}
+
+// Reúne os valores selecionados nos controles
+function getPokemonFilters() {
+    return {
+        termo: document.getElementById("wl-navbar-search").value.trim(),
+
+        modoPesquisa: document.querySelector(
+            'input[name="modoPesquisa"]:checked'
+        ).value,
+
+        tipo: document.getElementById("wl-filter-type").value,
+
+        apenasDoisTipos: document.getElementById("wl-filter-dual-type").checked
+    };
+}
+
+  // Aplica os filtros ao ranking
+  function filterPokemonRanking(pokemonList, filtros) {
+      const termo = normalizePokemonName(filtros.termo);
+
+      return pokemonList.filter(pokemon => {
+          const info = pokemonIndexMap.get(pokemon.showdownId);
+          const types = info?.summary?.types || [];
+          const moves = info?.learnableMoveNames || [];
+
+          let matchesTerm = true;
+
+          if (termo) {
+              if (filtros.modoPesquisa === "name") {
+                  matchesTerm =
+                      normalizePokemonName(pokemon.name).includes(termo) ||
+                      normalizePokemonName(pokemon.showdownId).includes(termo);
+              } else {
+                  matchesTerm = moves.some(move =>
+                      normalizePokemonName(move).includes(termo)
+                  );
+              }
+          }
+
+          const matchesType =
+              !filtros.tipo || types.includes(filtros.tipo);
+
+          const matchesDualType =
+              !filtros.apenasDoisTipos || types.length === 2;
+
+          return matchesTerm && matchesType && matchesDualType;
+      });
+  }
+
+  // Busca e renderiza uma página do ranking
+  async function loadMetaRanking(page = 0) {
       const desktop = document.getElementById("wl-ranking-desktop");
 
       if (!desktop) return;
 
       try {
-        await getPokemonIndex();
+          await getPokemonIndex();
 
-        const offset = page * RANKING_LIMIT;
+          const allRankings = await getAllMetaRankings();
+          const filtros = getPokemonFilters();
 
-        const response = await fetch(
-          `${API_BASE}/rankings?format=Doubles&limit=${RANKING_LIMIT}&offset=${offset}`
-        );
+          const filteredRankings = filterPokemonRanking(
+              allRankings,
+              filtros
+          );
 
-        if (!response.ok)
-          throw new Error("Erro ao buscar ranking.");
+          rankingTotal = filteredRankings.length;
 
-        const data = await response.json();
+          const totalPages = Math.ceil(rankingTotal / RANKING_LIMIT);
 
-        rankingPage = page;
-        rankingTotal = data.total || 0;
+          rankingPage = Math.min(page, Math.max(0, totalPages - 1));
 
-        const pokemonList = data.rankings || [];
+          const offset = rankingPage * RANKING_LIMIT;
 
-        await Promise.all([
-          renderDesktopRanking(pokemonList),
-          renderMobileRanking(pokemonList)
-        ]);
+          const pokemonList = filteredRankings.slice(
+              offset,
+              offset + RANKING_LIMIT
+          );
 
-        const totalLabel = document.getElementById("wl-ranking-total");
+          if (pokemonList.length === 0) {
+              desktop.innerHTML = `
+                  <tr>
+                      <td colspan="6" class="text-center text-slate-muted p-4">
+                          Nenhum Pokémon encontrado.
+                      </td>
+                  </tr>
+              `;
 
-        if (totalLabel)
-          totalLabel.textContent = `${rankingTotal} Pokémon disponíveis`;
+              document.getElementById("wl-ranking-mobile").innerHTML = `
+                  <div class="col-12 text-center text-slate-muted p-4">
+                      Nenhum Pokémon encontrado.
+                  </div>
+              `;
+          } else {
+              await Promise.all([
+                  renderDesktopRanking(pokemonList),
+                  renderMobileRanking(pokemonList)
+              ]);
+          }
 
-        // O Spotlight acompanha o primeiro colocado da ladder
-        if (page === 0 && pokemonList.length > 0)
-          renderSpotlight(pokemonList[0]);
+          const totalLabel = document.getElementById("wl-ranking-total");
 
-        renderRankingPagination();
+          if (totalLabel)
+              totalLabel.textContent = `${rankingTotal} Pokémon encontrados`;
 
-        // Conecta novamente os botões que acabaram de ser criados
-        initSavePokemonTriggers();
+          // Spotlight continua mostrando o primeiro colocado original
+          if (page === 0 && allRankings.length > 0)
+              renderSpotlight(allRankings[0]);
+
+          renderRankingPagination();
+
+          initSavePokemonTriggers();
 
       } catch (error) {
-        console.error("Erro ao carregar o ranking:", error);
+          console.error("Erro ao carregar o ranking:", error);
 
-        desktop.innerHTML = `
-          <tr>
-            <td colspan="4" class="text-center text-danger p-4">
-              Não foi possível carregar o ranking.
-            </td>
-          </tr>
-        `;
+          desktop.innerHTML = `
+              <tr>
+                  <td colspan="6" class="text-center text-danger p-4">
+                      Não foi possível carregar o ranking.
+                  </td>
+              </tr>
+          `;
       }
-    }
+  }
+
+  document.getElementById("wl-filter-apply")?.addEventListener("click", function () {
+    const filtros = getPokemonFilters();
+
+    // Guarda os valores selecionados
+    localStorage.setItem(
+        "watchlog_last_pokemon_filters",
+        JSON.stringify(filtros)
+    );
+
+    loadMetaRanking(0);
+
+    // Fecha o painel
+    document.getElementById("wl-navbar-filters").classList.add("d-none");
+
+    document.getElementById("wl-filter-toggle").setAttribute(
+        "aria-expanded",
+        "false"
+    );
+});
 
     function initMetaRanking() {
         const previous = document.getElementById("wl-ranking-prev");
@@ -2451,3 +2581,16 @@ async function renderTopDuos(pokemonList) {
 
   const params = new URLSearchParams(window.location.search);
 const pokemonId = params.get("id");
+
+const filterToggle = document.getElementById("wl-filter-toggle");
+const filterPanel = document.getElementById("wl-navbar-filters");
+
+if (filterToggle && filterPanel) {
+    filterToggle.addEventListener("click", function () {
+        filterPanel.classList.toggle("d-none");
+
+        const isOpen = !filterPanel.classList.contains("d-none");
+
+        filterToggle.setAttribute("aria-expanded", isOpen);
+    });
+}

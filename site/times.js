@@ -278,7 +278,11 @@ async function openTournamentTeam(tournamentId, position) {
                                         class="img-fluid"
                                         style="height:140px; object-fit:contain;"
                                     >
-                                ` : ""}
+                                ` : `
+                                    <span class="text-slate-muted fs-xs">
+                                        Imagem indisponível no momento.
+                                    </span>
+                                `}
                             </div>
 
                             <h3 class="h6 fw-bold text-white mb-3">
@@ -401,7 +405,8 @@ async function getOfficialArtwork(slug) {
             `https://pokeapi.co/api/v2/pokemon/${name}`
         );
 
-        if (!response.ok) return null;
+        if (!response.ok)
+            throw new Error(`Erro HTTP: ${response.status}`);
 
         const data = await response.json();
 
@@ -409,7 +414,13 @@ async function getOfficialArtwork(slug) {
     }
 
     try {
-        let image = await fetchArtwork(slug);
+        let image = null;
+
+        try {
+            image = await fetchArtwork(slug);
+        } catch (error) {
+            console.warn(`Falha ao buscar artwork de ${slug}:`, error);
+        }
 
         const artworkFallbacks = {
             basculegion:
@@ -426,11 +437,7 @@ async function getOfficialArtwork(slug) {
         return image ?? "";
 
     } catch (error) {
-        console.warn(
-            `Não foi possível carregar a artwork de ${slug}:`,
-            error
-        );
-
+        console.warn(`Não foi possível carregar a artwork de ${slug}:`, error);
         return "";
     }
 }

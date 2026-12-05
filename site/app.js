@@ -761,32 +761,543 @@ function setSavedPokemon(pokeArr) {
   /* ==========================================================================
      6. BUSCA RÁPIDA DE POKÉMON E FILTRO
      ========================================================================== */
-  function initQuickSearch() {
+function initQuickSearch() {
     const searchInputs = document.querySelectorAll('input[type="search"]');
     searchInputs.forEach(input => {
-      input.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          const val = this.value.trim().toLowerCase();
-          if (!val) return;
+        input.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const val = this.value.trim().toLowerCase();
+                const rows = document.querySelectorAll('.wl-table tbody tr');
+                const cards = document.querySelectorAll('.row.g-2.d-md-none > .col-12');
 
-          if (val.includes('garchomp') || val.includes('chomp')) {
-            window.location.href = 'detalhes.html';
-          } else {
-            const rows = document.querySelectorAll('tbody tr');
-            if (rows.length > 0) {
-              rows.forEach(r => {
-                const text = r.innerText.toLowerCase();
-                r.style.display = text.includes(val) ? '' : 'none';
-              });
-            } else {
-              window.location.href = 'index.html';
+           if (rows.length > 0 && cards.length > 0) {
+                    rows.forEach(row => {
+                        const text = row.innerText.toLowerCase();
+                        row.style.display = text.includes(val) ? '' : 'none';
+                    });
+                    cards.forEach(card => {
+                        const text = card.innerText.toLowerCase();
+                        card.style.display = text.includes(val) ? '' : 'none';
+                    });
+                } else {
+                    if (!val) return;
+                    if (val.includes('garchomp') || val.includes('chomp')) {
+                        window.location.href = 'detalhes.html';
+                    } else {
+                        const otherRows = document.querySelectorAll('tbody tr');
+                        if (otherRows.length > 0) {
+                            otherRows.forEach(row => {
+                                const text = row.innerText.toLowerCase();
+                                row.style.display = text.includes(val) ? '' : 'none';
+                            });
+                        } else {
+                            window.location.href = 'index.html';
+                        }
+                    }
+                }
             }
-          }
-        }
-      });
+        });
     });
-  }
+}
+
+/* ==========================================================================
+   API: DADOS COMPETITIVOS DO POKÉMON
+   ========================================================================== */
+
+
+async function loadPokemonBattleData(panel) {
+    if (!panel || panel.dataset.apiLoaded === "true") return;
+    if (panel.dataset.apiLoading === "true") return;
+
+    panel.dataset.apiLoading = "true";
+
+    try {
+        const pokemonName = panel.querySelector("h1")?.textContent.trim();
+
+        if (!pokemonName)
+            throw new Error("Nome do Pokémon não encontrado.");
+
+        const pokemonIds = {
+            "Basculegion (M)": "basculegion"
+        };
+
+        const pokemonId = pokemonIds[pokemonName] ||
+            pokemonName.toLowerCase().replace(/[^a-z0-9]+/g, "");
+
+        const resposta = await fetch(
+            `https://championsbattledata.com/api/pokemon/${encodeURIComponent(pokemonId)}?format=Doubles`
+        );
+
+        if (!resposta.ok)
+            throw new Error(`Erro HTTP: ${resposta.status}`);
+
+        const dados = await resposta.json();
+console.table(
+    dados.battleSummary.rows
+        .filter(item => item.category === "stat_points")
+        .map(item => ({
+            rank: item.rank,
+            percentage: item.percentage,
+            HP: item.hp_points,
+            Atk: item.attack_points,
+            Def: item.defense_points,
+            SpA: item.sp_atk_points,
+            SpD: item.sp_def_points,
+            Spe: item.speed_points
+        }))
+);
+        const rows = dados.battleSummary?.rows || [];
+
+        // Tradução dos tipos
+        const tiposPT = {
+            Normal: "Normal",
+            Fire: "Fogo",
+            Water: "Água",
+            Electric: "Elétrico",
+            Grass: "Grama",
+            Ice: "Gelo",
+            Fighting: "Lutador",
+            Poison: "Veneno",
+            Ground: "Terra",
+            Flying: "Voador",
+            Psychic: "Psíquico",
+            Bug: "Inseto",
+            Rock: "Pedra",
+            Ghost: "Fantasma",
+            Dragon: "Dragão",
+            Dark: "Sombrio",
+            Steel: "Aço",
+            Fairy: "Fada"
+        };
+
+        const coresTipos = {
+            Normal: "#A8A878",
+            Fire: "#F08030",
+            Water: "#6890F0",
+            Electric: "#F8D030",
+            Grass: "#78C850",
+            Ice: "#98D8D8",
+            Fighting: "#C03028",
+            Poison: "#A040A0",
+            Ground: "#E0C068",
+            Flying: "#A890F0",
+            Psychic: "#F85888",
+            Bug: "#A8B820",
+            Rock: "#B8A038",
+            Ghost: "#705898",
+            Dragon: "#7038F8",
+            Dark: "#705848",
+            Steel: "#B8B8D0",
+            Fairy: "#EE99AC"
+        };
+
+        // Atualiza os tipos do Pokémon
+        const tipos = dados.summary?.types || [];
+
+        const typeBadges = [
+            panel.querySelector("#wl-detail-type-1"),
+            panel.querySelector("#wl-detail-type-2")
+        ];
+
+        typeBadges.forEach((badge, index) => {
+            if (!badge) return;
+
+            const tipo = tipos[index];
+
+            if (!tipo) {
+                badge.hidden = true;
+                return;
+            }
+
+            const cor = coresTipos[tipo];
+
+            badge.textContent = tipo;
+            badge.hidden = false;
+
+            if (cor) {
+                badge.style.backgroundColor = `${cor}26`;
+                badge.style.border = `1px solid ${cor}66`;
+                badge.style.color = "#f1f5f9";
+            }
+        });
+
+        // Atualiza a identificação do formato
+        const rankBadge = panel.querySelector(
+            ".wl-hero-badges .bg-amber-subtle-wl"
+        );
+
+        if (rankBadge)
+            rankBadge.textContent = "DOUBLES";
+
+        // Atualiza as estatísticas sem reconstruir o HTML
+        const format = panel.querySelector("#wl-detail-format");
+        const season = panel.querySelector("#wl-detail-season");
+
+        if (format)
+            format.textContent = "Doubles";
+
+        if (season)
+            season.textContent = dados.requestedSeason || "N/D";
+
+        // Localiza as listas
+        function findList(title) {
+            const containers = {
+                "Golpes Populares": "wl-detail-moves",
+                "Itens do Frontier Shop": "wl-detail-items",
+                "Habilidades": "wl-detail-abilities",
+                "Principais Parceiros": "wl-detail-teammates"
+            };
+
+            return panel.querySelector(`#${containers[title]}`) || null;
+        }
+
+        // Protege os valores recebidos
+        function escapeHTML(value) {
+            return String(value ?? "").replace(/[&<>"']/g, char => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[char]);
+        }
+
+        // Monta as listas recebidas da API
+        function renderCategory(container, category, limit, color) {
+            if (!container) return;
+
+            const entries = rows
+                .filter(item => item.category === category)
+                .sort((a, b) => a.rank - b.rank)
+                .slice(0, limit);
+
+            if (!entries.length) {
+                container.innerHTML = `
+                    <div class="text-slate-muted fs-xs">
+                        Nenhum dado disponível.
+                    </div>
+                `;
+                return;
+            }
+
+            container.classList.add("wl-api-list");
+
+            container.innerHTML = entries.map(item => {
+                const name = escapeHTML(item.name);
+
+                const value = category === "teammate"
+                    ? `#${item.rank}`
+                    : escapeHTML(item.percentage || `#${item.rank}`);
+
+                return `
+                    <div class="wl-card-dark wl-api-card p-2 px-3 d-flex justify-content-between align-items-center fs-xs">
+                        <span class="text-white fw-semibold">${name}</span>
+                        <span class="font-mono-num fw-bold ${color} wl-api-card-value">
+                            ${value}
+                        </span>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        // Atualiza as quatro seções
+        renderCategory(findList("Golpes Populares"), "move", 8, "text-cyan");
+        renderCategory(findList("Itens do Frontier Shop"), "held_item", 5, "text-cyan");
+        renderCategory(findList("Habilidades"), "ability", 10, "text-emerald");
+        renderCategory(findList("Principais Parceiros"), "teammate", 5, "text-emerald");
+        renderPokemonBuilds(dados, panel);
+
+        console.log("Painel:", pokemonName);
+
+        panel.dataset.apiLoaded = "true";
+
+        console.log(`Dados carregados: ${pokemonName}`, dados);
+
+    } catch (erro) {
+        console.error("Erro ao carregar dados competitivos:", erro);
+
+    } finally {
+        delete panel.dataset.apiLoading;
+    }
+}
+
+function renderPokemonBuilds(dados, panel) {
+    const rows = dados.battleSummary?.rows || [];
+    const baseStats = dados.summary?.baseStats;
+
+    if (!baseStats) {
+        console.error("Atributos-base não encontrados.");
+        return;
+    }
+
+    const natures = rows
+        .filter(item => item.category === "stat_alignment")
+        .sort((a, b) => a.rank - b.rank)
+        .slice(0, 3);
+
+    const distributions = rows
+        .filter(item => item.category === "stat_points")
+        .sort((a, b) => a.rank - b.rank)
+        .slice(0, 3);
+
+    const stats = [
+        {
+            label: "HP",
+            field: "hp",
+            points: "hp_points",
+            nature: null,
+            offset: 75,
+            color: "bg-info"
+        },
+        {
+            label: "ATK",
+            field: "attack",
+            points: "attack_points",
+            nature: "Attack",
+            offset: 20,
+            color: "bg-warning"
+        },
+        {
+            label: "DEF",
+            field: "defense",
+            points: "defense_points",
+            nature: "Defense",
+            offset: 20,
+            color: "bg-secondary"
+        },
+        {
+            label: "SPA",
+            field: "sp_attack",
+            points: "sp_atk_points",
+            nature: "Sp. Atk",
+            offset: 20,
+            color: "bg-warning"
+        },
+        {
+            label: "SPD",
+            field: "sp_defense",
+            points: "sp_def_points",
+            nature: "Sp. Def",
+            offset: 20,
+            color: "bg-secondary"
+        },
+        {
+            label: "SPE",
+            field: "speed",
+            points: "speed_points",
+            nature: "Speed",
+            offset: 20,
+            color: "bg-info"
+        }
+    ];
+
+    const statNames = {
+        "Attack": "Atk",
+        "Defense": "Def",
+        "Sp. Atk": "Sp. Atk",
+        "Sp. Def": "Sp. Def",
+        "Speed": "Spe"
+    };
+
+    function formatStat(stat) {
+        return statNames[stat] || stat;
+    }
+
+    function formatDistribution(item) {
+        return [
+            `${item.hp_points || 0} HP`,
+            `${item.attack_points || 0} Atk`,
+            `${item.defense_points || 0} Def`,
+            `${item.sp_atk_points || 0} SpA`,
+            `${item.sp_def_points || 0} SpD`,
+            `${item.speed_points || 0} Spe`
+        ].join(" / ");
+    }
+
+    for (let i = 0; i < 3; i++) {
+        const nature = natures[i];
+        const distribution = distributions[i];
+
+        const tab = panel.querySelector(
+            `.wl-build-tabs label[for="p1-b${i + 1}"]`
+        );
+
+        const buildPanel = panel.querySelector(
+            `.wl-build-panel-${i + 1}`
+        );
+
+        if (!tab || !buildPanel) continue;
+
+        // Atualiza o nome e a porcentagem da aba
+        tab.textContent = nature
+            ? `${nature.name} (${nature.percentage})`
+            : `Build ${i + 1}`;
+
+        // Cria a estrutura do painel
+        buildPanel.innerHTML = `
+            <div class="d-flex justify-content-between align-items-center mb-2 px-1">
+                <span class="fs-2xs text-cyan fw-bold" data-role="nature-title"></span>
+                <span class="fs-2xs font-mono-num text-slate-muted" data-role="distribution"></span>
+            </div>
+
+            <div class="row g-2 fs-xxs text-slate-muted fw-bold text-uppercase mb-2 m-0">
+                <span class="col-2 p-0 text-start">Stat</span>
+                <span class="col-2 p-0 text-center">Base</span>
+                <span class="col-2 p-0 text-center">Final</span>
+                <span class="col-6 ps-3 text-start">Escala</span>
+            </div>
+
+            <div class="d-flex flex-column gap-2 fs-xs" data-role="stat-rows"></div>
+        `;
+
+        // Atualiza o cabeçalho da natureza
+        const natureTitle = buildPanel.querySelector(
+            '[data-role="nature-title"]'
+        );
+
+        if (natureTitle && nature) {
+            const up = nature.stat_up
+                ? `+${formatStat(nature.stat_up)}`
+                : "";
+
+            const down = nature.stat_down
+                ? `-${formatStat(nature.stat_down)}`
+                : "";
+
+            const effects = [up, down].filter(Boolean).join(", ");
+
+            natureTitle.textContent = effects
+                ? `${nature.name} (${effects})`
+                : nature.name;
+        }
+
+        // Atualiza o resumo da distribuição
+        const distributionText = buildPanel.querySelector(
+            '[data-role="distribution"]'
+        );
+
+        if (distributionText && distribution) {
+            distributionText.textContent =
+                `${distribution.percentage} · ${formatDistribution(distribution)}`;
+        }
+
+        // Monta as linhas dos atributos
+        const statContainer = buildPanel.querySelector(
+            '[data-role="stat-rows"]'
+        );
+
+        stats.forEach(stat => {
+            const baseValue = Number(baseStats[stat.field]);
+
+            if (!Number.isFinite(baseValue)) return;
+
+            const points = Number(
+                distribution?.[stat.points] || 0
+            );
+
+            // Verifica o efeito da natureza
+            let multiplier = 1;
+
+            if (stat.nature && nature) {
+                if (nature.stat_up === stat.nature)
+                    multiplier = 1.1;
+
+                if (nature.stat_down === stat.nature)
+                    multiplier = 0.9;
+            }
+
+            // Calcula os valores
+            const base = baseValue - stat.offset;
+
+            const finalValue = stat.label === "HP"
+                ? baseValue + points
+                : Math.floor((baseValue + points) * multiplier);
+
+            // Calcula a escala
+            const percentage = Math.min(
+                (finalValue / 230) * 100,
+                100
+            );
+
+            const row = document.createElement("div");
+
+            row.className = "row g-2 align-items-center m-0";
+
+            row.innerHTML = `
+                <span class="col-2 p-0 text-slate-muted fw-bold text-start"></span>
+                <span class="col-2 p-0 text-center font-mono-num text-slate-muted"></span>
+                <span class="col-2 p-0 text-center font-mono-num fw-bold text-white"></span>
+                <div class="col-6 ps-3">
+                    <div class="progress wl-progress">
+                        <div class="progress-bar ${stat.color}"></div>
+                    </div>
+                </div>
+            `;
+
+            const columns = row.querySelectorAll("span");
+
+            columns[0].textContent = stat.label;
+            columns[1].textContent = base;
+            columns[2].textContent = finalValue;
+
+            row.querySelector(".progress-bar").style.width =
+                `${percentage}%`;
+
+            statContainer.appendChild(row);
+        });
+    }
+}
+
+async function initPokemonBattleData() {
+    const params = new URLSearchParams(window.location.search);
+    const pokemonId = params.get("id");
+
+    const panel = document.getElementById("wl-pokemon-panel");
+    const emptyState = document.getElementById("wl-no-pokemon");
+
+    if (!panel) return;
+
+    if (!pokemonId) {
+        panel.hidden = true;
+        emptyState.hidden = false;
+        return;
+    }
+
+    emptyState.hidden = true;
+    panel.hidden = false;
+
+    try {
+        await getPokemonIndex();
+
+        const info = pokemonIndexMap.get(pokemonId);
+
+        if (!info)
+            throw new Error(`Pokémon não encontrado: ${pokemonId}`);
+
+        const pokemonName = info.name || pokemonId;
+
+        const title = panel.querySelector("#wl-detail-name");
+
+        if (title)
+            title.textContent = pokemonName;
+
+        const image = panel.querySelector("#wl-detail-image");
+
+        if (image) {
+            image.src = getPokemonImage(info, pokemonName);
+            image.alt = pokemonName;
+        }
+
+        delete panel.dataset.apiLoaded;
+        delete panel.dataset.apiLoading;
+
+        await loadPokemonBattleData(panel);
+
+    } catch (erro) {
+        console.error("Erro ao inicializar os dados do Pokémon:", erro);
+    }
+}
 
   /* ==========================================================================
      INICIALIZAÇÃO GERAL
@@ -817,6 +1328,747 @@ function setSavedPokemon(pokeArr) {
         if (setEmail) setEmail.value = currentUser.email;
     }
 
+    /* =========================================================
+      RANKING DINÂMICO — POKÉMON CHAMPIONS
+      ========================================================= */
+
+    const API_BASE = "https://championsbattledata.com/api";
+    const API_SITE = "https://championsbattledata.com";
+
+    const RANKING_LIMIT = 20;
+
+    let rankingPage = 0;
+    let rankingTotal = 0;
+
+    let pokemonIndexMap = new Map();
+    let pokemonIndexPromise = null;
+
+        // Inicialização da página de detalhes
+    if (document.getElementById("wl-pokemon-panel")) {
+        initPokemonBattleData();
+    }
+
+    // Escapa textos recebidos da API antes de inserir no HTML
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[char]);
+    }
+
+
+    // Carrega o índice de Pokémon uma única vez
+    async function getPokemonIndex() {
+      if (!pokemonIndexPromise) {
+        pokemonIndexPromise = fetch(`${API_BASE}/index`)
+          .then(response => {
+            if (!response.ok)
+              throw new Error("Não foi possível carregar o índice.");
+
+            return response.json();
+          })
+          .then(data => {
+            const pokemonList = data.pokemon || [];
+
+            pokemonIndexMap = new Map(
+              pokemonList.map(pokemon => [
+                pokemon.showdownId,
+                pokemon
+              ])
+            );
+            return pokemonList;
+          });
+      }
+
+      return pokemonIndexPromise;
+    }
+
+
+    // Procura os tipos do Pokémon no índice
+    function getPokemonTypes(info) {
+      let types = info?.summary?.types ?? info?.types ?? [];
+
+      if (typeof types === "string")
+        types = types.split(/[\/,]/);
+
+      return Array.isArray(types) ? types : [];
+    }
+
+
+    // Procura uma imagem disponível no índice
+    function getPokemonImage(info, pokemonName) {
+      const image =
+        info?.image_path ||
+        info?.imagePath ||
+        info?.sprite ||
+        info?.image ||
+        info?.summary?.sprite ||
+        POKEMON_DATA[pokemonName]?.img;
+
+      if (!image)
+        return "";
+
+      if (image.startsWith("http"))
+        return image;
+
+      return `${API_SITE}/${image.replace(/^\/+/, "")}`;
+    }
+
+
+    // Cria os badges de tipos
+    function renderTypeBadges(types) {
+      if (!types.length)
+        return '<span class="badge bg-secondary">Tipo indisponível</span>';
+
+      const typeColors = {
+        dragon: "#4F46E5",
+        ground: "#D97706",
+        grass: "#4ADE80",
+        ghost: "#818CF8",
+        water: "#38BDF8",
+        fairy: "#F472B6",
+        dark: "#334155",
+        steel: "#64748B",
+        normal: "#94A3B8",
+        flying: "#818CF8",
+        fire: "#F97316",
+        fighting: "#DC2626",
+        psychic: "#EC4899",
+        electric: "#FACC15",
+        poison: "#A855F7",
+        bug: "#84CC16",
+        ice: "#67E8F9",
+        rock: "#A8A29E"
+      };
+
+      return types.map(type => {
+        const color = typeColors[String(type).toLowerCase().trim()] || "#64748B";
+
+        return `
+          <span class="badge d-inline-flex align-items-center justify-content-center text-uppercase fw-bold text-nowrap"
+            style="
+              height: 20px;
+              padding: 0 6px;
+              font-size: .625rem;
+              letter-spacing: .05em;
+              background-color: ${color}26;
+              border: 1px solid ${color}66;
+              color: #f1f5f9;
+            ">
+            ${escapeHTML(type)}
+          </span>
+        `;
+      }).join("");
+    }
+
+
+    // Cria o avatar do Pokémon
+    function renderPokemonAvatar(info, pokemon) {
+      const image = getPokemonImage(info, pokemon.name);
+
+      if (image) {
+        return `
+          <img
+            src="${escapeHTML(image)}"
+            alt="${escapeHTML(pokemon.name)}"
+            loading="lazy"
+          >
+        `;
+      }
+
+      return `
+        <span class="font-mono-num fw-bold text-cyan">
+          ${escapeHTML(pokemon.name.substring(0, 3).toUpperCase())}
+        </span>
+      `;
+    }
+
+      // Atualiza o Spotlight com o primeiro colocado
+    async function renderSpotlight(pokemon) {
+      if (!pokemon) return;
+
+      const info = pokemonIndexMap.get(pokemon.showdownId);
+      const types = getPokemonTypes(info);
+      const image = getPokemonImage(info, pokemon.name);
+
+      // Busca os dados complementares
+      const [moves, items] = await Promise.all([
+        getPokemonMoves(pokemon.showdownId),
+        getPokemonItems(pokemon.showdownId)
+      ]);
+
+      const rank = document.getElementById("wl-spotlight-rank");
+      const name = document.getElementById("wl-spotlight-name");
+      const typeContainer = document.getElementById("wl-spotlight-types");
+      const avatar = document.getElementById("wl-spotlight-avatar");
+      const description = document.getElementById("wl-spotlight-info");
+      const movesContainer = document.getElementById("wl-spotlight-moves");
+      const detailsLink = document.getElementById("wl-spotlight-details");
+
+      if (detailsLink)
+          detailsLink.href = `detalhes.html?id=${encodeURIComponent(pokemon.showdownId)}`;
+
+      // Posição no ranking
+      if (rank)
+        rank.textContent = `#${pokemon.position} NO META`;
+
+      // Nome
+      if (name)
+        name.textContent = pokemon.name;
+
+      // Tipos
+      if (typeContainer)
+        typeContainer.innerHTML = renderTypeBadges(types);
+
+      // Imagem
+      if (avatar) {
+        avatar.innerHTML = image
+          ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(pokemon.name)}">`
+          : `<span class="font-mono-num fw-bold text-cyan">
+              ${escapeHTML(pokemon.name.substring(0, 3).toUpperCase())}
+            </span>`;
+      }
+
+      // Informações complementares
+      if (description) {
+        description.innerHTML = `
+          <div class="d-flex align-items-center flex-wrap gap-1">
+            <span class="fs-2xs text-slate-muted me-1">
+              Itens:
+            </span>
+
+            ${items.length
+              ? items.map(item => `
+                  <span class="wl-move-badge">
+                    ${escapeHTML(item.name)}
+                  </span>
+                `).join("")
+              : '<span class="fs-2xs text-slate-muted">Sem dados disponíveis</span>'}
+          </div>
+        `;
+      }
+
+      // Principais golpes
+      if (movesContainer) {
+        movesContainer.innerHTML = `
+          <span class="fs-2xs text-slate-muted me-1">
+            Principais Golpes:
+          </span>
+
+          ${moves.length
+            ? moves.map(move => `
+                <span class="wl-move-badge">
+                  ${escapeHTML(move.name)}
+                </span>
+              `).join("")
+            : '<span class="fs-2xs text-slate-muted">Sem dados disponíveis</span>'}
+        `;
+      }
+    }
+
+
+    // Renderiza a tabela desktop
+    async function renderDesktopRanking(pokemonList) {
+      const container = document.getElementById("wl-ranking-desktop");
+
+      if (!container) return;
+
+      const rows = await Promise.all(pokemonList.map(async pokemon => {
+        const info = pokemonIndexMap.get(pokemon.showdownId);
+        const types = getPokemonTypes(info);
+        const moves = await getPokemonMoves(pokemon.showdownId);
+        const items = await getPokemonItems(pokemon.showdownId);
+
+        return `
+          <tr class="${pokemon.position === 1 ? "wl-row-top" : ""}">
+            <td class="font-mono-num fw-bold fs-xs">
+              <span class="${pokemon.position === 1 ? "text-amber" : "text-slate-muted"}">
+                ${String(pokemon.position).padStart(2, "0")}
+              </span>
+            </td>
+
+            <td>
+              <a
+                href="detalhes.html?id=${encodeURIComponent(pokemon.showdownId)}"
+                class="d-flex align-items-center gap-3 text-decoration-none"
+              >
+                <div class="wl-avatar wl-avatar-sm">
+                  ${renderPokemonAvatar(info, pokemon)}
+                </div>
+
+                <span class="fw-bold text-white fs-xs">
+                  ${escapeHTML(pokemon.name)}
+                </span>
+              </a>
+            </td>
+
+            <td>
+              <div class="d-flex gap-1 flex-wrap">
+                ${renderTypeBadges(types)}
+              </div>
+            </td>
+
+            <td class="fs-xs">
+              ${moves.length
+                ? moves.map(move => `
+                    <span class="wl-move-badge">
+                      ${escapeHTML(move.name)}
+                    </span>
+                  `).join("")
+                : "—"}
+            </td>
+
+            <td class="fs-xs">
+              <div class="d-flex flex-column align-items-start gap-1">
+                <span class="text-slate-muted">Itens:</span>
+
+                ${items.length
+                  ? items.map(item => `
+                      <span class="wl-move-badge">
+                        ${escapeHTML(item.name)}
+                      </span>
+                    `).join("")
+                  : "—"}
+              </div>
+            </td>
+
+            <td class="text-center">
+              <button
+                type="button"
+                class="btn btn-sm btn-link text-decoration-none p-0 text-slate-muted wl-save-poke-btn"
+                data-poke-name="${escapeHTML(pokemon.name)}"
+                title="Monitorar ${escapeHTML(pokemon.name)}"
+              >
+                <span class="wl-save-icon fs-6">☆</span>
+              </button>
+            </td>
+          </tr>
+        `;
+      }));
+
+      container.innerHTML = rows.join("");
+
+      initSavePokemonTriggers();
+    }
+
+    const pokemonMovesCache = new Map();
+
+    async function getPokemonMoves(showdownId) {
+      if (!showdownId) return [];
+
+      if (pokemonMovesCache.has(showdownId))
+        return pokemonMovesCache.get(showdownId);
+
+      try {
+        const response = await fetch(
+          `${API_BASE}/battle/Doubles/${encodeURIComponent(showdownId)}`
+        );
+
+        if (!response.ok) return [];
+
+        const data = await response.json();
+
+        const moves = (data.rows || [])
+          .filter(row => row.category === "move")
+          .sort((a, b) => Number(a.rank) - Number(b.rank))
+          .slice(0, 4);
+
+        pokemonMovesCache.set(showdownId, moves);
+
+        return moves;
+      } catch (error) {
+        console.error("Erro ao buscar movimentos:", error);
+        return [];
+      }
+    }
+
+    const pokemonItemsCache = new Map();
+
+    async function getPokemonItems(showdownId) {
+      if (!showdownId) return [];
+
+      if (pokemonItemsCache.has(showdownId))
+        return pokemonItemsCache.get(showdownId);
+
+      try {
+        const response = await fetch(
+          `${API_BASE}/battle/Doubles/${encodeURIComponent(showdownId)}`
+        );
+
+        if (!response.ok) return [];
+
+        const data = await response.json();
+
+        const items = (data.rows || [])
+          .filter(row => row.category === "held_item")
+          .sort((a, b) => Number(a.rank) - Number(b.rank))
+          .slice(0, 2);
+
+        pokemonItemsCache.set(showdownId, items);
+
+        return items;
+      } catch (error) {
+        console.error("Erro ao buscar itens:", error);
+        return [];
+      }
+    }
+
+    const pokemonTeammatesCache = new Map();
+
+    async function getPokemonTeammates(showdownId) {
+    if (!showdownId) return [];
+
+    if (pokemonTeammatesCache.has(showdownId))
+        return pokemonTeammatesCache.get(showdownId);
+
+    try {
+        const response = await fetch(
+            `${API_BASE}/battle/Doubles/${encodeURIComponent(showdownId)}`
+        );
+
+        if (!response.ok) return [];
+
+        const data = await response.json();
+
+        const teammates = (data.rows || [])
+            .filter(row => row.category === "teammate")
+            .sort((a, b) => Number(a.rank) - Number(b.rank));
+
+        pokemonTeammatesCache.set(showdownId, teammates);
+
+        return teammates;
+
+    } catch (error) {
+        console.error("Erro ao buscar companheiros:", error);
+        return [];
+    }
+}
+
+function normalizePokemonName(name) {
+    return String(name).toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+
+async function renderTopDuos(pokemonList) {
+    const container = document.getElementById("wl-top-duos");
+
+    if (!container) return;
+
+    const pairScores = new Map();
+    const namesById = new Map();
+
+    pokemonList.forEach(pokemon => {
+        namesById.set(
+            normalizePokemonName(pokemon.showdownId),
+            pokemon.name
+        );
+
+        namesById.set(
+            normalizePokemonName(pokemon.name),
+            pokemon.name
+        );
+    });
+
+    // Consultar os Pokémon em grupos de 10
+    for (let i = 0; i < pokemonList.length; i += 10) {
+        const batch = pokemonList.slice(i, i + 10);
+
+        const results = await Promise.all(
+            batch.map(pokemon =>
+                getPokemonTeammates(pokemon.showdownId)
+            )
+        );
+
+        results.forEach((teammates, index) => {
+            const pokemon = batch[index];
+
+            teammates.forEach(teammate => {
+                const pokemonId = normalizePokemonName(pokemon.showdownId);
+                const teammateId = normalizePokemonName(teammate.name);
+
+                if (!teammateId || pokemonId === teammateId) return;
+
+                const rank = Number(teammate.rank);
+
+                if (!Number.isFinite(rank) || rank < 1 || rank > 10)
+                    return;
+
+                // Duplas recebem a mesma chave, independentemente da ordem
+                const pairIds = [pokemonId, teammateId].sort();
+                const pairKey = pairIds.join("|");
+
+                const points = 11 - rank;
+
+                if (!pairScores.has(pairKey)) {
+                    pairScores.set(pairKey, {
+                        pokemon1: namesById.get(pairIds[0]) || teammate.name,
+                        pokemon2: namesById.get(pairIds[1]) || pokemon.name,
+                        score: 0
+                    });
+                }
+
+                pairScores.get(pairKey).score += points;
+            });
+        });
+    }
+
+    const topDuos = [...pairScores.values()]
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 10);
+
+    container.innerHTML = topDuos.length
+        ? topDuos.map((duo, index) => `
+            <div class="wl-card-dark p-2 px-3">
+                <span class="font-mono-num fw-bold text-cyan me-2">
+                    ${String(index + 1).padStart(2, "0")}
+                </span>
+
+                <span class="fw-bold text-white">
+                    ${escapeHTML(duo.pokemon1)} + ${escapeHTML(duo.pokemon2)}
+                </span>
+            </div>
+        `).join("")
+        : '<span class="text-slate-muted">Nenhuma dupla encontrada.</span>';
+}
+
+
+    // Renderiza os cartões mobile
+    async function renderMobileRanking(pokemonList) {
+      const container = document.getElementById("wl-ranking-mobile");
+
+      if (!container) return;
+
+        const cards = await Promise.all(pokemonList.map(async pokemon => {
+        const info = pokemonIndexMap.get(pokemon.showdownId);
+        const types = getPokemonTypes(info);
+        const moves = await getPokemonMoves(pokemon.showdownId);
+        const items = await getPokemonItems(pokemon.showdownId);
+
+        return `
+          <div class="col-12">
+            <div class="wl-card p-3">
+              <div class="d-flex align-items-center justify-content-between gap-2">
+
+                <a
+                  href="detalhes.html?id=${encodeURIComponent(pokemon.showdownId)}"
+                  class="d-flex align-items-center gap-2 min-w-0 text-decoration-none"
+                >
+                  <span class="font-mono-num fw-bold text-amber fs-xs">
+                    ${String(pokemon.position).padStart(2, "0")}
+                  </span>
+
+                  <div class="wl-avatar wl-avatar-sm">
+                    ${renderPokemonAvatar(info, pokemon)}
+                  </div>
+
+                  <span class="fw-bold text-white fs-sm text-truncate">
+                    ${escapeHTML(pokemon.name)}
+                  </span>
+                </a>
+
+                <button
+                  type="button"
+                  class="btn btn-sm btn-link text-decoration-none p-0 text-slate-muted wl-save-poke-btn"
+                  data-poke-name="${escapeHTML(pokemon.name)}"
+                  title="Monitorar ${escapeHTML(pokemon.name)}"
+                >
+                  <span class="wl-save-icon fs-6">☆</span>
+                </button>
+
+              </div>
+
+              <div class="d-flex gap-1 flex-wrap mt-2 pt-2 border-top border-secondary-subtle">
+                ${renderTypeBadges(types)}
+              </div>
+
+              <div class="mt-2">
+                <span class="text-slate-muted fs-xs">Golpes Principais:</span>
+
+                <div class="d-flex gap-1 flex-wrap mt-1">
+                  ${moves.length
+                    ? moves.map(move => `
+                        <span class="wl-move-badge">
+                          ${escapeHTML(move.name)}
+                        </span>
+                      `).join("")
+                    : "—"}
+                </div>
+              </div>
+
+              <div class="mt-2">
+                <span class="text-slate-muted fs-xs">Itens:</span>
+
+                <div class="d-flex flex-column align-items-start gap-1 mt-1">
+                  ${items.length
+                    ? items.map(item => `
+                        <span class="wl-move-badge">
+                          ${escapeHTML(item.name)}
+                        </span>
+                      `).join("")
+                    : "—"}
+                </div>
+              </div>
+
+            </div>
+          </div>
+        `;
+      }));
+
+      container.innerHTML = cards.join("");
+
+      initSavePokemonTriggers();
+    }
+
+
+    // Atualiza os controles de paginação
+    function renderRankingPagination() {
+      const totalPages = Math.ceil(rankingTotal / RANKING_LIMIT);
+
+      const pageLabel = document.getElementById("wl-ranking-page");
+      const previous = document.getElementById("wl-ranking-prev");
+      const next = document.getElementById("wl-ranking-next");
+
+      if (pageLabel)
+        pageLabel.textContent = `Página ${rankingPage + 1} de ${totalPages}`;
+
+      if (previous)
+        previous.disabled = rankingPage === 0;
+
+      if (next)
+        next.disabled = rankingPage + 1 >= totalPages;
+    }
+
+    // Ranking de Speed
+    function renderSpeedTiers(pokemonList) {
+    const container = document.getElementById("wl-speed-tiers");
+
+    if (!container) return;
+
+    const fastestPokemon = pokemonList
+      .filter(pokemon =>
+        Number.isFinite(Number(pokemon.summary?.baseStats?.speed))
+      )
+      .sort((a, b) =>
+        Number(b.summary.baseStats.speed) -
+        Number(a.summary.baseStats.speed)
+      )
+      .slice(0, 10);
+
+    container.innerHTML = fastestPokemon.map((pokemon, index) => `
+      <div class="wl-card-dark p-2 px-3 d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-2">
+          <span class="font-mono-num fw-bold text-cyan">
+            ${String(index + 1).padStart(2, "0")}
+          </span>
+          <span class="text-light">
+            ${escapeHTML(pokemon.name)}
+          </span>
+        </div>
+
+        <span class="font-mono-num fw-bold text-cyan">
+          ${pokemon.summary.baseStats.speed}
+        </span>
+      </div>
+    `).join("");
+  }
+
+
+    // Busca e renderiza uma página do ranking
+    async function loadMetaRanking(page = 0) {
+      const desktop = document.getElementById("wl-ranking-desktop");
+
+      if (!desktop) return;
+
+      try {
+        await getPokemonIndex();
+
+        const offset = page * RANKING_LIMIT;
+
+        const response = await fetch(
+          `${API_BASE}/rankings?format=Doubles&limit=${RANKING_LIMIT}&offset=${offset}`
+        );
+
+        if (!response.ok)
+          throw new Error("Erro ao buscar ranking.");
+
+        const data = await response.json();
+
+        rankingPage = page;
+        rankingTotal = data.total || 0;
+
+        const pokemonList = data.rankings || [];
+
+        await Promise.all([
+          renderDesktopRanking(pokemonList),
+          renderMobileRanking(pokemonList)
+        ]);
+
+        const totalLabel = document.getElementById("wl-ranking-total");
+
+        if (totalLabel)
+          totalLabel.textContent = `${rankingTotal} Pokémon disponíveis`;
+
+        // O Spotlight acompanha o primeiro colocado da ladder
+        if (page === 0 && pokemonList.length > 0)
+          renderSpotlight(pokemonList[0]);
+
+        renderRankingPagination();
+
+        // Conecta novamente os botões que acabaram de ser criados
+        initSavePokemonTriggers();
+
+      } catch (error) {
+        console.error("Erro ao carregar o ranking:", error);
+
+        desktop.innerHTML = `
+          <tr>
+            <td colspan="4" class="text-center text-danger p-4">
+              Não foi possível carregar o ranking.
+            </td>
+          </tr>
+        `;
+      }
+    }
+
+    function initMetaRanking() {
+        const previous = document.getElementById("wl-ranking-prev");
+        const next = document.getElementById("wl-ranking-next");
+
+        if (previous) {
+            previous.addEventListener("click", () => {
+                if (rankingPage > 0)
+                    loadMetaRanking(rankingPage - 1);
+            });
+        }
+
+        if (next) {
+            next.addEventListener("click", () => {
+                const totalPages = Math.ceil(rankingTotal / RANKING_LIMIT);
+
+                if (rankingPage + 1 < totalPages)
+                    loadMetaRanking(rankingPage + 1);
+            });
+        }
+
+        getPokemonIndex().then(pokemonList => {
+            renderSpeedTiers(pokemonList);
+        }).catch(error => {
+            console.error("Erro ao carregar Speed Tiers:", error);
+        });
+
+        getPokemonIndex().then(pokemonList => {
+            renderSpeedTiers(pokemonList);
+            renderTopDuos(pokemonList);
+        }).catch(error => {
+            console.error("Erro ao carregar dados do índice:", error);
+        });
+
+        loadMetaRanking(0);
+    }
+
      function initApp() {
     initMobileDrawer();
     initAuth();
@@ -825,13 +2077,18 @@ function setSavedPokemon(pokeArr) {
     initSavePokemonTriggers();
     initPasteModalTriggers();
     initQuickSearch();
+    initMetaRanking();
     renderProfileTeams();
     renderProfilePokemon();
-  }
+    initPokemonBattleData();
+    }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initApp);
-  } else {
-    initApp();
-  }
-})();
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  })();
+
+  const params = new URLSearchParams(window.location.search);
+const pokemonId = params.get("id");

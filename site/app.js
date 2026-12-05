@@ -1039,13 +1039,51 @@ function initPasteModalTriggers() {
   /* ==========================================================================
      6. BUSCA RÁPIDA DE POKÉMON E FILTRO
      ========================================================================== */
-    async function initQuickSearch() {
-     const searchInputs = document.querySelectorAll('input[type="search"]');
+async function initQuickSearch() {
+    const searchInputs = document.querySelectorAll('input[type="search"]');
 
     if (!searchInputs.length) return;
 
     try {
         const pokemonList = await getPokemonIndex();
+
+        if (typeof Fuse === "undefined")
+            throw new Error("Fuse.js não foi carregado.");
+
+        // Índice de pesquisa dos Pokémon
+        const pokemonSearchIndex = pokemonList.map(pokemon => ({
+            pokemon,
+            name: normalizePokemonName(pokemon.name),
+            showdownId: normalizePokemonName(pokemon.showdownId)
+        }));
+
+        const pokemonFuse = new Fuse(pokemonSearchIndex, {
+            keys: ["name", "showdownId"],
+            threshold: 0.35,
+            ignoreLocation: true,
+            minMatchCharLength: 2
+        });
+
+        // Índice de pesquisa dos golpes
+        const moveNames = [
+            ...new Set(
+                pokemonList.flatMap(pokemon =>
+                    pokemon.learnableMoveNames || []
+                )
+            )
+        ];
+
+        const moveSearchIndex = moveNames.map(name => ({
+            name,
+            normalizedName: normalizePokemonName(name)
+        }));
+
+        const moveFuse = new Fuse(moveSearchIndex, {
+            keys: ["normalizedName"],
+            threshold: 0.35,
+            ignoreLocation: true,
+            minMatchCharLength: 2
+        });
 
         searchInputs.forEach(input => {
             input.removeAttribute("list");
@@ -1081,27 +1119,50 @@ function initPasteModalTriggers() {
                     return;
                 }
 
-                const matches = pokemonList.filter(pokemon =>
-                    normalizePokemonName(pokemon.name).includes(search) ||
-                    normalizePokemonName(pokemon.showdownId).includes(search)
-                ).slice(0, 10);
+                const mode = document.querySelector(
+                    'input[name="modoPesquisa"]:checked'
+                )?.value || "name";
 
-                matches.forEach(pokemon => {
+                const matches = mode === "move"
+                    ? moveFuse.search(search).slice(0, 10)
+                    : pokemonFuse.search(search).slice(0, 10);
+
+                if (!matches.length) {
+                    const message = document.createElement("div");
+                    message.className = "wl-search-option text-slate-muted";
+                    message.textContent = mode === "move"
+                        ? "Nenhum golpe encontrado."
+                        : "Nenhum Pokémon encontrado.";
+
+                    suggestions.appendChild(message);
+                }
+
+                matches.forEach(result => {
                     const option = document.createElement("button");
 
                     option.type = "button";
                     option.className = "wl-search-option";
-                    option.textContent = pokemon.name;
 
-                    option.addEventListener("click", function () {
-                        openPokemon(pokemon);
-                    });
+                    if (mode === "move") {
+                        option.textContent = result.item.name;
+
+                        option.addEventListener("click", function () {
+                            input.value = result.item.name;
+                            suggestions.style.display = "none";
+                            input.focus();
+                        });
+                    } else {
+                        option.textContent = result.item.pokemon.name;
+
+                        option.addEventListener("click", function () {
+                            openPokemon(result.item.pokemon);
+                        });
+                    }
 
                     suggestions.appendChild(option);
                 });
 
-                suggestions.style.display =
-                    matches.length ? "block" : "none";
+                suggestions.style.display = "block";
             });
 
             input.addEventListener("keydown", function (e) {
@@ -1113,31 +1174,37 @@ function initPasteModalTriggers() {
 
                 if (!search) return;
 
-                const pokemon = pokemonList.find(p =>
-                    normalizePokemonName(p.name) === search ||
-                    normalizePokemonName(p.showdownId) === search
-                );
+                const mode = document.querySelector(
+                    'input[name="modoPesquisa"]:checked'
+                )?.value || "name";
 
-                if (pokemon) {
-                    openPokemon(pokemon);
-                    return;
+                if (mode === "name") {
+                    const result = pokemonFuse.search(search)[0];
+
+                    if (result) {
+                        openPokemon(result.item.pokemon);
+                        return;
+                    }
                 }
 
-                const rows = document.querySelectorAll(".wl-table tbody tr");
-                const cards = document.querySelectorAll(".row.g-2.d-md-none > .col-12");
+                if (mode === "move") {
+                    const result = moveFuse.search(search)[0];
 
-                rows.forEach(row => {
-                    row.style.display =
-                        row.innerText.toLowerCase().includes(this.value.toLowerCase()) ? "" : "none";
-                });
+                    if (result)
+                        this.value = result.item.name;
+                }
 
-                cards.forEach(card => {
-                    card.style.display =
-                        card.innerText.toLowerCase().includes(this.value.toLowerCase()) ? "" : "none";
-                });
+                document.getElementById("wl-filter-apply")?.click();
 
                 suggestions.style.display = "none";
             });
+
+            document.querySelectorAll('input[name="modoPesquisa"]')
+                .forEach(radio => {
+                    radio.addEventListener("change", () => {
+                        input.dispatchEvent(new Event("input"));
+                    });
+                });
 
             document.addEventListener("click", function (e) {
                 if (!wrapper.contains(e.target))
@@ -1148,7 +1215,7 @@ function initPasteModalTriggers() {
     } catch (error) {
         console.error("Erro ao carregar pesquisa de Pokémon:", error);
     }
-  }
+}
 
 /* ==========================================================================
    API: DADOS COMPETITIVOS DO POKÉMON
@@ -2352,37 +2419,57 @@ function getPokemonFilters() {
 }
 
   // Aplica os filtros ao ranking
-  function filterPokemonRanking(pokemonList, filtros) {
-      const termo = normalizePokemonName(filtros.termo);
+function filterPokemonRanking(pokemonList, filtros) {
+    const termo = normalizePokemonName(filtros.termo);
 
-      return pokemonList.filter(pokemon => {
-          const info = pokemonIndexMap.get(pokemon.showdownId);
-          const types = info?.summary?.types || [];
-          const moves = info?.learnableMoveNames || [];
+    let matchedPokemon = null;
 
-          let matchesTerm = true;
+    if (termo) {
+        const searchIndex = pokemonList.map(pokemon => {
+            const info = pokemonIndexMap.get(pokemon.showdownId);
 
-          if (termo) {
-              if (filtros.modoPesquisa === "name") {
-                  matchesTerm =
-                      normalizePokemonName(pokemon.name).includes(termo) ||
-                      normalizePokemonName(pokemon.showdownId).includes(termo);
-              } else {
-                  matchesTerm = moves.some(move =>
-                      normalizePokemonName(move).includes(termo)
-                  );
-              }
-          }
+            return {
+                pokemon,
+                name: normalizePokemonName(pokemon.name),
+                showdownId: normalizePokemonName(pokemon.showdownId),
+                moves: (info?.learnableMoveNames || [])
+                    .map(move => normalizePokemonName(move))
+            };
+        });
 
-          const matchesType =
-              !filtros.tipo || types.includes(filtros.tipo);
+        const fuse = new Fuse(searchIndex, {
+            keys: filtros.modoPesquisa === "name"
+                ? ["name", "showdownId"]
+                : ["moves"],
+            threshold: 0.35,
+            ignoreLocation: true,
+            minMatchCharLength: 2
+        });
 
-          const matchesDualType =
-              !filtros.apenasDoisTipos || types.length === 2;
+        matchedPokemon = new Set(
+            fuse.search(termo).map(result =>
+                result.item.pokemon.showdownId
+            )
+        );
+    }
 
-          return matchesTerm && matchesType && matchesDualType;
-      });
-  }
+    return pokemonList.filter(pokemon => {
+        const info = pokemonIndexMap.get(pokemon.showdownId);
+        const types = info?.summary?.types || [];
+
+        const matchesTerm =
+            !matchedPokemon ||
+            matchedPokemon.has(pokemon.showdownId);
+
+        const matchesType =
+            !filtros.tipo || types.includes(filtros.tipo);
+
+        const matchesDualType =
+            !filtros.apenasDoisTipos || types.length === 2;
+
+        return matchesTerm && matchesType && matchesDualType;
+    });
+}
 
   // Busca e renderiza uma página do ranking
   async function loadMetaRanking(page = 0) {
@@ -2565,13 +2652,3 @@ function getPokemonFilters() {
           });
       }
   });
-
-  if (filterToggle && filterPanel) {
-      filterToggle.addEventListener("click", function () {
-          filterPanel.classList.toggle("d-none");
-
-          const isOpen = !filterPanel.classList.contains("d-none");
-
-          filterToggle.setAttribute("aria-expanded", isOpen);
-      });
-  }

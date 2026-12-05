@@ -201,13 +201,13 @@ async function selectTournament(tournamentId) {
 
                         <div class="d-flex align-items-center gap-2 flex-shrink-0">
 
-                            <button
-                                type="button"
-                                class="btn btn-sm wl-btn-dark px-3 py-2 fs-xs"
-                                data-save-tournament-team="${position}"
-                                data-tournament-id="${tournamentId}">
-                                ☆ Salvar
-                            </button>
+                        <button
+                            type="button"
+                            class="btn btn-sm wl-btn-dark px-3 py-2 fs-xs wl-save-team-btn"
+                            data-team-id="${tournamentId}-${position}">
+                            <span class="wl-save-icon">☆</span>
+                            <span class="wl-save-label">Salvar Time</span>
+                        </button>
 
                             <span class="text-cyan fs-5">→</span>
 
@@ -217,6 +217,8 @@ async function selectTournament(tournamentId) {
                 </article>
             `;
         }).join("");
+
+        window.watchlogFavorites.updateSaveTeamButtons();
 
     } catch (error) {
         console.error("Erro ao carregar torneio:", error);
@@ -473,11 +475,15 @@ tournamentSelectionList.addEventListener("click", event => {
 
 // Eventos da listagem de equipes.
 tournamentTeamList.addEventListener("click", event => {
-    const saveButton = event.target.closest("[data-save-tournament-team]");
+    const saveButton = event.target.closest(".wl-save-team-btn");
 
     if (saveButton) {
-        // A integração com os favoritos existentes será conectada
-        // depois de conferir o funcionamento no app.js.
+        event.stopPropagation();
+
+        window.watchlogFavorites.toggleSaveTeam(
+            saveButton.dataset.teamId
+        );
+
         return;
     }
 

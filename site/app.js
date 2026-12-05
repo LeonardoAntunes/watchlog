@@ -140,15 +140,14 @@ function getSavedTeams() {
     const raw = localStorage.getItem(key);
 
     if (!raw) {
-        const defaultTeams = ["1", "2", "3"];
-        localStorage.setItem(key, JSON.stringify(defaultTeams));
-        return defaultTeams;
+        localStorage.setItem(key, JSON.stringify([]));
+        return [];
     }
 
     try {
         return JSON.parse(raw);
     } catch (e) {
-        return ["1", "2", "3"];
+        return [];
     }
 }
 
@@ -168,15 +167,14 @@ function getSavedPokemon() {
     const raw = localStorage.getItem(key);
 
     if (!raw) {
-        const defaultPokes = ["Garchomp", "Sinistcha", "Incineroar", "Kingambit"];
-        localStorage.setItem(key, JSON.stringify(defaultPokes));
-        return defaultPokes;
+        localStorage.setItem(key, JSON.stringify([]));
+        return [];
     }
 
     try {
         return JSON.parse(raw);
     } catch (e) {
-        return ["Garchomp", "Sinistcha", "Incineroar", "Kingambit"];
+        return [];
     }
 }
 
@@ -187,6 +185,104 @@ function setSavedPokemon(pokeArr) {
         localStorage.setItem(key, JSON.stringify(pokeArr));
     }
 }
+
+async function renderProfilePokemon() {
+    const container = document.getElementById('wl-profile-favs-container');
+
+    if (!container) return;
+
+    const saved = getSavedPokemon();
+    const countBadge = document.getElementById('wl-profile-favs-count');
+
+    if (countBadge) {
+        countBadge.innerText = `Pokémon Monitorados (${saved.length})`;
+    }
+
+    if (saved.length === 0) {
+        container.innerHTML = `
+            <div class="col-12">
+                <div class="wl-card p-4 text-center">
+                    <div class="fs-4 mb-2 text-slate-muted">☆</div>
+                    <h3 class="fs-sm fw-bold text-white mb-1">
+                        Nenhum Pokémon monitorado
+                    </h3>
+                    <p class="fs-xs text-slate-muted mb-3">
+                        Explore o meta e adicione Pokémon aos seus favoritos.
+                    </p>
+                    <a href="index.html" class="btn btn-sm wl-btn-cyan px-3 py-2 fs-xs fw-semibold">
+                        Explorar Pokémon →
+                    </a>
+                </div>
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = saved.map(name => `
+        <div class="col-12 col-md-6">
+            <div class="wl-card p-3 p-md-4 h-100 d-flex flex-column justify-content-between">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <h3 class="fs-sm fw-bold text-white mb-0">
+                        ${name}
+                    </h3>
+
+                    <span class="badge bg-cyan-subtle-wl fs-2xs">
+                        Monitorado
+                    </span>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <a href="#" class="btn btn-sm wl-btn-dark flex-grow-1 py-1 fs-xs wl-btn-details-pokemon"
+                       data-pokemon="${name}">
+                        Ver detalhes →
+                    </a>
+
+                    <button
+                        type="button"
+                        class="btn btn-sm btn-outline-danger fs-xs wl-btn-remove-pokemon"
+                        data-pokemon="${name}">
+                        Remover
+                    </button>
+                </div>
+            </div>
+        </div>
+    `).join('');
+
+    container.querySelectorAll('.wl-btn-details-pokemon').forEach(button => {
+        button.addEventListener('click', async function (event) {
+            event.preventDefault();
+
+            const pokemonName = this.dataset.pokemon;
+
+            try {
+                const pokemonList = await getPokemonIndex();
+
+                const pokemon = pokemonList.find(
+                    item => item.name.toLowerCase() === pokemonName.toLowerCase()
+                );
+
+                if (!pokemon) {
+                    showToast("Pokémon não encontrado.", false);
+                    return;
+                }
+
+                window.location.href =
+                    `detalhes.html?id=${encodeURIComponent(pokemon.showdownId)}`;
+
+            } catch (erro) {
+                console.error(erro);
+                showToast("Não foi possível carregar os dados do Pokémon.", false);
+            }
+        });
+    });
+
+    container.querySelectorAll('.wl-btn-remove-pokemon').forEach(button => {
+        button.addEventListener('click', function () {
+            toggleSavePokemon(this.dataset.pokemon);
+        });
+    });
+}
+
   /* ==========================================================================
      3. SISTEMA DE SALVAR TIMES DO META
      ========================================================================== */
@@ -321,148 +417,285 @@ function setSavedPokemon(pokeArr) {
     updateSavePokemonButtons();
   }
 
+  async function loadProfileTournamentData(tournamentId) {
+    const cache = window.WATCHLOG_TOURNAMENT_CACHE;
+
+    if (cache[tournamentId]) {
+        return cache[tournamentId];
+    }
+
+    const tournament = window.WATCHLOG_TOURNAMENT_DATA[tournamentId];
+
+    if (!tournament) {
+        throw new Error("Torneio não encontrado.");
+    }
+
+    const [standingsResponse, sheetsResponse] = await Promise.all([
+        fetch(tournament.standings),
+        fetch(tournament.sheets)
+    ]);
+
+    if (!standingsResponse.ok || !sheetsResponse.ok) {
+        throw new Error("Não foi possível carregar os dados.");
+    }
+
+    const standingsData = await standingsResponse.json();
+    const sheets = await sheetsResponse.json();
+
+    const rows = Array.isArray(standingsData)
+        ? standingsData
+        : standingsData.rows || [];
+
+    cache[tournamentId] = {
+        tournament,
+        rows,
+        sheets
+    };
+
+    return cache[tournamentId];
+}
+
+  // Dados dos torneios utilizados no perfil e na página de equipes.
+  window.WATCHLOG_TOURNAMENT_DATA = {
+      "regional-baltimore-2027": {
+          name: "Baltimore Regional Championships 2027",
+          shortName: "Baltimore Regional",
+          standings: "./data/baltimore-standings.json",
+          sheets: "./data/baltimore-sheets.json"
+      },
+
+      "regional-brisbane-2027": {
+          name: "Brisbane Regional 2027",
+          shortName: "Brisbane Regional",
+          standings: "./data/brisbane-standings.json",
+          sheets: "./data/brisbane-sheets.json"
+      },
+
+      "regional-louisville-2027": {
+          name: "Louisville Regional 2027",
+          shortName: "Louisville Regional",
+          standings: "./data/louisville-standings.json",
+          sheets: "./data/louisville-sheets.json"
+      },
+
+      "regional-stuttgart-2027": {
+          name: "Stuttgart Regional 2027",
+          shortName: "Stuttgart Regional",
+          standings: "./data/stutgart-standings.json",
+          sheets: "./data/stutgart-sheets.json"
+      }
+  };
+
+  window.WATCHLOG_TOURNAMENT_CACHE = {};
+
   /* ==========================================================================
      SINCRONIZAÇÃO DINÂMICA DA PÁGINA PERFIL.HTML
      ========================================================================== */
-  function renderProfileTeams() {
+async function renderProfileTeams() {
     const container = document.getElementById('wl-profile-teams-container');
     if (!container) return;
 
     const saved = getSavedTeams();
     const countBadge = document.getElementById('wl-profile-teams-count');
-    if (countBadge) countBadge.innerText = `Meus Times Salvos (${saved.length})`;
 
-    if (saved.length === 0) {
-      container.innerHTML = `
-        <div class="wl-card p-4 text-center">
-          <div class="fs-4 mb-2 text-slate-muted">☆</div>
-          <h3 class="fs-sm fw-bold text-white mb-1">Nenhum time salvo ainda</h3>
-          <p class="fs-xs text-slate-muted mb-3">Você pode explorar os times populares do meta e salvá-los no seu painel.</p>
-          <a href="times.html" class="btn btn-sm wl-btn-cyan px-3 py-2 fs-xs fw-semibold">Explorar Times no Meta →</a>
-        </div>
-      `;
-      return;
+    if (countBadge) {
+        countBadge.innerText = `Meus Times Salvos (${saved.length})`;
     }
 
-    let html = '';
-    saved.forEach(tid => {
-      const team = TEAMS_DATA[tid];
-      if (!team) return;
-
-      let pokeCards = '';
-      team.pokemon.forEach(p => {
-        pokeCards += `
-          <div class="col-6 col-md-4 col-lg-2">
-            <div class="wl-card-dark p-2 text-center h-100 d-flex flex-column justify-content-between">
-              <div class="wl-avatar wl-avatar-xs mx-auto mb-1">${p.img ? `<img src="${p.img}" alt="${p.name}">` : `<span class="font-mono-num fw-bold fs-3xs" style="color:${p.color};">${p.abbr}</span>`}</div>
-              <div class="fw-bold text-white fs-2xs text-truncate">${p.name}</div>
-              <div class="fs-3xs text-cyan fw-semibold text-truncate">${p.item}</div>
-              <div class="fs-3xs text-slate-muted text-truncate">${p.role}</div>
+    if (saved.length === 0) {
+        container.innerHTML = `
+            <div class="wl-card p-4 text-center">
+                <div class="fs-4 mb-2 text-slate-muted">☆</div>
+                <h3 class="fs-sm fw-bold text-white mb-1">Nenhum time salvo ainda</h3>
+                <p class="fs-xs text-slate-muted mb-3">
+                    Você pode explorar os times populares e salvá-los no seu painel.
+                </p>
+                <a href="times.html" class="btn btn-sm wl-btn-cyan px-3 py-2 fs-xs fw-semibold">
+                    Explorar Times →
+                </a>
             </div>
-          </div>
         `;
-      });
-
-      html += `
-        <div class="wl-card p-3 p-md-4 mb-3" id="profile-team-${tid}">
-          <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mb-3 pb-3 border-bottom border-secondary-subtle">
-            <div>
-              <div class="d-flex align-items-center gap-2 flex-wrap">
-                <h2 class="h6 fw-bold text-white mb-0">${team.name}</h2>
-                <span class="badge bg-cyan-subtle-wl font-mono-num fs-2xs">TIME #${tid}</span>
-                <span class="badge bg-emerald-subtle-wl font-mono-num fs-2xs">${team.winRate}</span>
-              </div>
-              <p class="fs-xs text-slate-muted mb-0 mt-1">${team.desc}</p>
-            </div>
-            <div class="d-flex align-items-center gap-2 flex-wrap">
-              <span class="font-mono-num fs-2xs text-cyan">ID: ${team.replicaId}</span>
-              <button type="button" class="btn btn-sm wl-btn-cyan px-2 py-1 fs-2xs fw-bold wl-open-paste-modal" data-team-id="${tid}">📋 Paste</button>
-              <button type="button" class="btn btn-sm btn-outline-danger px-2 py-1 fs-2xs wl-btn-remove-team" data-team-id="${tid}" title="Remover dos salvos">✕</button>
-            </div>
-          </div>
-          <div class="row g-2">
-            ${pokeCards}
-          </div>
-        </div>
-      `;
-    });
-
-    container.innerHTML = html;
-
-    // Conecta botões de remover e paste
-    container.querySelectorAll('.wl-btn-remove-team').forEach(b => {
-      b.onclick = function () {
-        toggleSaveTeam(this.dataset.teamId);
-      };
-    });
-    initPasteModalTriggers();
-  }
-
-  function renderProfilePokemon() {
-    const container = document.getElementById('wl-profile-favs-container');
-    if (!container) return;
-
-    const saved = getSavedPokemon();
-    const countBadge = document.getElementById('wl-profile-favs-count');
-    if (countBadge) countBadge.innerText = `Pokémon Monitorados (${saved.length})`;
-
-    if (saved.length === 0) {
-      container.innerHTML = `
-        <div class="col-12">
-          <div class="wl-card p-4 text-center">
-            <div class="fs-4 mb-2 text-slate-muted">☆</div>
-            <h3 class="fs-sm fw-bold text-white mb-1">Nenhum Pokémon monitorado</h3>
-            <p class="fs-xs text-slate-muted mb-3">Favorite qualquer Pokémon no Meta ou nos Detalhes para acompanhar estatísticas aqui.</p>
-            <a href="index.html" class="btn btn-sm wl-btn-cyan px-3 py-2 fs-xs fw-semibold">Ver Meta Pokémon →</a>
-          </div>
-        </div>
-      `;
-      return;
+        return;
     }
 
     let html = '';
-    saved.forEach(pName => {
-      const p = POKEMON_DATA[pName] || {
-        rank: "#--", use: "Meta", item: "Item Meta", build: "Build Competitiva", wr: "60.0%",
-        abbr: pName.substring(0, 3).toUpperCase(), bg: "linear-gradient(135deg,#1e1b4b,#0f172a)", color: "#22d3ee"
-      };
 
-      html += `
-        <div class="col-12 col-md-6" id="profile-poke-${pName}">
-          <div class="wl-card p-3 p-md-4 h-100 d-flex flex-column justify-content-between">
-            <div>
-              <div class="d-flex align-items-center justify-content-between mb-2">
-                <div class="d-flex align-items-center gap-2">
-                  <div class="wl-avatar wl-avatar-sm">${p.img ? `<img src="${p.img}" alt="${pName}">` : `<span class="font-mono-num fw-bold fs-xs" style="color:${p.color};">${p.abbr}</span>`}</div>
-                  <div>
-                    <h3 class="fs-sm fw-bold text-white mb-0">${pName}</h3>
-                    <span class="fs-3xs text-slate-muted">${p.rank} no Meta · ${p.use} Uso</span>
-                  </div>
+    for (const tid of saved) {
+
+        // 1. Verifica se é um time normal do meta.
+        const team = TEAMS_DATA[tid];
+
+        if (team) {
+            let pokeCards = '';
+
+            team.pokemon.forEach(p => {
+                pokeCards += `
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="wl-card-dark p-2 text-center h-100 d-flex flex-column justify-content-between">
+                            <div class="wl-avatar wl-avatar-xs mx-auto mb-1">
+                                ${p.img
+                                    ? `<img src="${p.img}" alt="${p.name}">`
+                                    : `<span class="font-mono-num fw-bold fs-3xs" style="color:${p.color};">${p.abbr}</span>`
+                                }
+                            </div>
+                            <div class="fw-bold text-white fs-2xs text-truncate">${p.name}</div>
+                            <div class="fs-3xs text-cyan fw-semibold text-truncate">${p.item}</div>
+                            <div class="fs-3xs text-slate-muted text-truncate">${p.role}</div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `
+                <div class="wl-card p-3 p-md-4 mb-3" id="profile-team-${tid}">
+                    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mb-3 pb-3 border-bottom border-secondary-subtle">
+                        <div>
+                            <div class="d-flex align-items-center gap-2 flex-wrap">
+                                <h2 class="h6 fw-bold text-white mb-0">${team.name}</h2>
+                                <span class="badge bg-cyan-subtle-wl font-mono-num fs-2xs">TIME #${tid}</span>
+                                <span class="badge bg-emerald-subtle-wl font-mono-num fs-2xs">${team.winRate}</span>
+                            </div>
+                            <p class="fs-xs text-slate-muted mb-0 mt-1">${team.desc}</p>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                            <span class="font-mono-num fs-2xs text-cyan">ID: ${team.replicaId}</span>
+                            <button type="button" class="btn btn-sm wl-btn-cyan px-2 py-1 fs-2xs fw-bold wl-open-paste-modal" data-team-id="${tid}">
+                                📋 Paste
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-danger px-2 py-1 fs-2xs wl-btn-remove-team" data-team-id="${tid}" title="Remover dos salvos">
+                                ✕
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="row g-2">
+                        ${pokeCards}
+                    </div>
                 </div>
-                <div class="d-flex align-items-center gap-1">
-                  <span class="badge bg-emerald-subtle-wl font-mono-num fs-2xs">${p.wr} WR</span>
-                  <button type="button" class="btn btn-sm btn-link text-danger text-decoration-none p-0 px-1 wl-btn-remove-poke" data-poke-name="${pName}" title="Parar de monitorar">✕</button>
+            `;
+
+            continue;
+        }
+
+        // 2. Se não for um time normal, verifica se pertence a um torneio.
+        const tournamentId = Object.keys(window.WATCHLOG_TOURNAMENT_DATA)
+            .find(id => tid.startsWith(`${id}-`));
+
+        if (!tournamentId) continue;
+
+        const position = Number(tid.slice(tournamentId.length + 1));
+
+        if (!Number.isInteger(position) || position <= 0) continue;
+
+        try {
+            const data = await loadProfileTournamentData(tournamentId);
+
+            const player = data.rows.find(row => Number(row[0]) === position);
+            const pokemon = data.sheets[String(position)];
+
+            if (!player || !Array.isArray(pokemon)) continue;
+
+            let pokeCards = '';
+
+            pokemon.forEach(p => {
+                const pokemonName = String(p.s || '')
+                    .replace(/-/g, ' ')
+                    .replace(/\b\w/g, letter => letter.toUpperCase());
+
+                const moves = Array.isArray(p.moves) ? p.moves : [];
+
+                pokeCards += `
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="wl-card-dark p-3 h-100">
+                            <h3 class="fs-sm fw-bold text-white mb-2">
+                                ${pokemonName}
+                            </h3>
+
+                            <p class="fs-xs text-cyan mb-1">
+                                Item: ${p.item || 'Não informado'}
+                            </p>
+
+                            <p class="fs-xs text-slate-muted mb-1">
+                                Habilidade: ${p.ab || 'Não informada'}
+                            </p>
+
+                            <p class="fs-xs text-slate-muted mb-2">
+                                Natureza: ${p.nature || 'Não informada'}
+                            </p>
+
+                            <div class="fs-xs text-slate-muted">
+                                <strong class="text-white">Golpes:</strong>
+                                ${moves.join(' · ')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `
+                <div class="wl-card p-3 p-md-4 mb-3" id="profile-team-${tid}">
+                    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mb-3 pb-3 border-bottom border-secondary-subtle">
+                        <div>
+                            <div class="d-flex align-items-center gap-2 flex-wrap">
+                                <h2 class="h6 fw-bold text-white mb-0">
+                                    ${position}º — ${player[2]}
+                                </h2>
+
+                                <span class="badge bg-cyan-subtle-wl fs-2xs">
+                                    ${data.tournament.shortName}
+                                </span>
+                            </div>
+
+                            <p class="fs-xs text-slate-muted mb-0 mt-2">
+                                Record: ${player[4]}
+                            </p>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                            <a href="times.html?tournament=${encodeURIComponent(tournamentId)}&place=${position}"
+                               class="btn btn-sm wl-btn-cyan px-2 py-1 fs-2xs fw-bold">
+                                Ver equipe
+                            </a>
+
+                            <button type="button"
+                                class="btn btn-sm btn-outline-danger px-2 py-1 fs-2xs wl-btn-remove-team"
+                                data-team-id="${tid}"
+                                title="Remover dos salvos">
+                                ✕
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="row g-2">
+                        ${pokeCards}
+                    </div>
                 </div>
-              </div>
-              <div class="wl-card-dark p-2 fs-xs mb-2">
-                <div class="d-flex justify-content-between"><span class="text-slate-muted">Item Frequente:</span><span class="text-cyan fw-bold">${p.item}</span></div>
-                <div class="d-flex justify-content-between"><span class="text-slate-muted">Build Favorita:</span><span class="text-white text-truncate ms-2">${p.build}</span></div>
-              </div>
-            </div>
-            <a href="detalhes.html" class="btn btn-sm wl-btn-dark w-100 py-1 fs-xs">Ver Telemetria Completa →</a>
-          </div>
+            `;
+
+        } catch (error) {
+            console.error(`Erro ao carregar equipe ${tid}:`, error);
+        }
+    }
+
+    container.innerHTML = html || `
+        <div class="wl-card p-4 text-center">
+            <p class="fs-xs text-slate-muted mb-0">
+                Não foi possível carregar as equipes salvas.
+            </p>
         </div>
-      `;
+    `;
+
+    // Conecta os botões de remover.
+    container.querySelectorAll('.wl-btn-remove-team').forEach(button => {
+        button.onclick = function () {
+            toggleSaveTeam(this.dataset.teamId);
+        };
     });
 
-    container.innerHTML = html;
-
-    container.querySelectorAll('.wl-btn-remove-poke').forEach(b => {
-      b.onclick = function () {
-        toggleSavePokemon(this.dataset.pokeName);
-      };
-    });
-  }
+    // Conecta os botões Paste dos times normais.
+    initPasteModalTriggers();
+}
 
   /* ==========================================================================
      1. MENU LATERAL MOBILE/TABLET (DRAWER VIA JAVASCRIPT)
@@ -2185,6 +2418,13 @@ async function renderTopDuos(pokemonList) {
         loadMetaRanking(0);
     }
 
+    window.watchlogFavorites = {
+    toggleSaveTeam,
+    getSavedTeams,
+    updateSaveTeamButtons,
+    renderProfileTeams
+};
+
      function initApp() {
     initMobileDrawer();
     initAuth();
@@ -2195,7 +2435,10 @@ async function renderTopDuos(pokemonList) {
     initQuickSearch();
     initMetaRanking();
     renderProfileTeams();
-    renderProfilePokemon();
+
+    if (typeof renderProfilePokemon === "function")
+        renderProfilePokemon();
+
     initPokemonBattleData();
     }
 

@@ -1,313 +1,578 @@
 <!doctype html>
 <html lang="pt-BR" data-bs-theme="dark">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Detalhes: Garchomp — Watchlog VGC</title>
-  <link
-    href="../node_modules/bootstrap/dist/css/bootstrap.min.css"
-    rel="stylesheet"
-  />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detalhes: Garchomp — Watchlog VGC</title>
+    <link
+      href="../node_modules/bootstrap/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <input type="checkbox" id="wl-drawer-toggle" class="d-none" />
 
-  <input type="checkbox" id="wl-drawer-toggle" class="d-none" />
-
-  <!-- Navbar idêntica ao Watchlog VGC -->
-  <header class="sticky-top wl-navbar">
-    <div class="container-xl px-3 px-lg-4 d-flex align-items-center justify-content-between gap-2 gap-lg-3" style="min-height: 60px;">
-      <!-- Zone 1: Hambúrguer (<992px) + Marca -->
-      <div class="d-flex align-items-center gap-2 flex-shrink-0">
-        <label
-          for="wl-drawer-toggle"
-          class="btn wl-btn-dark d-lg-none d-flex align-items-center justify-content-center p-0 cursor-pointer mb-0"
-          style="width: 40px; height: 40px;"
-          title="Abrir menu lateral"
-        >
-          ☰
-        </label>
-        <a href="index.html" class="d-flex align-items-center gap-2 text-decoration-none">
-          <div
-            class="rounded-3 d-flex align-items-center justify-content-center fw-bold font-mono-num"
-            style="width: 32px; height: 32px; background-color: #111827; border: 1px solid rgba(6,182,212,0.4); color: #22d3ee;"
+    <!-- Navbar idêntica ao Watchlog VGC -->
+    <header class="sticky-top wl-navbar">
+      <div
+        class="container-xl px-3 px-lg-4 d-flex align-items-center justify-content-between gap-2 gap-lg-3"
+        style="min-height: 60px"
+      >
+        <!-- Zone 1: Hambúrguer (<992px) + Marca -->
+        <div class="d-flex align-items-center gap-2 flex-shrink-0">
+          <label
+            for="wl-drawer-toggle"
+            class="btn wl-btn-dark d-lg-none d-flex align-items-center justify-content-center p-0 cursor-pointer mb-0"
+            style="width: 40px; height: 40px"
+            title="Abrir menu lateral"
           >
-            W
-          </div>
-          <span class="fs-6 fw-bold text-white text-uppercase" style="letter-spacing: -0.02em;">WATCHLOG</span>
-        </a>
-      </div>
-
-      <!-- Zone 2: Abas Desktop/Tablet -->
-      <nav class="d-none d-md-flex flex-grow-1 align-items-center justify-content-center gap-3 gap-lg-4 min-w-0">
-          <a href="index.html" class="wl-nav-tab ">Meta Pokémon</a>
-          <a href="times.html" class="wl-nav-tab ">Times no Meta</a>
-          <a href="torneios.html" class="wl-nav-tab ">Torneios</a>
-          <a href="detalhes.html" class="wl-nav-tab active">Detalhes</a>
-          <a href="perfil.html" class="wl-nav-tab wl-user-logged-in d-none">Meu Painel</a>
-      </nav>
-
-      <!-- Zone 3: Busca (Desktop) + Botão Entrar -->
-      <div class="d-flex align-items-center gap-2 flex-shrink-0">
-        <div class="d-none d-lg-block" style="width: 220px;">
-          <input
-            type="search"
-            list="pokemon-list"
-            class="form-control form-control-sm wl-form-control"
-            placeholder="Procurar Pokémon"
-          />
+            ☰
+          </label>
+          <a
+            href="index.html"
+            class="d-flex align-items-center gap-2 text-decoration-none"
+          >
+            <div
+              class="rounded-3 d-flex align-items-center justify-content-center fw-bold font-mono-num"
+              style="
+                width: 32px;
+                height: 32px;
+                background-color: #111827;
+                border: 1px solid rgba(6, 182, 212, 0.4);
+                color: #22d3ee;
+              "
+            >
+              W
+            </div>
+            <span
+              class="fs-6 fw-bold text-white text-uppercase"
+              style="letter-spacing: -0.02em"
+              >WATCHLOG</span
+            >
+          </a>
         </div>
-                <!-- Estado Visitante (Deslogado) -->
-        <a
-          href="login.html"
-          class="btn btn-sm bg-cyan-subtle-wl px-3 py-2 fs-xs fw-bold text-nowrap wl-user-logged-out"
-        >
-          Entrar
-        </a>
 
-        <!-- Estado Autenticado (Logado) -->
-        <div class="d-none align-items-center gap-2 p-1 ps-2 pe-1 rounded-3 wl-card-dark border border-secondary-subtle wl-user-logged-in wl-auth-pill">
-          <a href="perfil.html" class="d-flex align-items-center gap-2 text-decoration-none">
-            <div class="wl-avatar wl-avatar-xs" style="background:linear-gradient(135deg,#06b6d4 0%,#3b82f6 100%);">
-              <span class="font-mono-num fw-bold fs-3xs text-white">LUC</span>
+        <!-- Zone 2: Abas Desktop/Tablet -->
+        <nav
+          class="d-none d-md-flex flex-grow-1 align-items-center justify-content-center gap-3 gap-lg-4 min-w-0"
+        >
+          <a href="index.html" class="wl-nav-tab">Meta Pokémon</a>
+          <a href="times.html" class="wl-nav-tab">Times no Meta</a>
+          <a href="torneios.html" class="wl-nav-tab">Torneios</a>
+          <a href="detalhes.html" class="wl-nav-tab active">Detalhes</a>
+          <a href="perfil.html" class="wl-nav-tab wl-user-logged-in d-none"
+            >Meu Painel</a
+          >
+        </nav>
+
+        <!-- Zone 3: Busca (Desktop) + Botão Entrar -->
+        <div class="d-flex align-items-center gap-2 flex-shrink-0">
+          <div class="d-none d-lg-block" style="width: 220px">
+            <input
+              type="search"
+              list="pokemon-list"
+              class="form-control form-control-sm wl-form-control"
+              placeholder="Procurar Pokémon"
+            />
+          </div>
+          <!-- Estado Visitante (Deslogado) -->
+          <a
+            href="login.html"
+            class="btn btn-sm bg-cyan-subtle-wl px-3 py-2 fs-xs fw-bold text-nowrap wl-user-logged-out"
+          >
+            Entrar
+          </a>
+
+          <!-- Estado Autenticado (Logado) -->
+          <div
+            class="d-none align-items-center gap-2 p-1 ps-2 pe-1 rounded-3 wl-card-dark border border-secondary-subtle wl-user-logged-in wl-auth-pill"
+          >
+            <a
+              href="perfil.html"
+              class="d-flex align-items-center gap-2 text-decoration-none"
+            >
+              <div
+                class="wl-avatar wl-avatar-xs"
+                style="
+                  background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+                "
+              >
+                <span class="font-mono-num fw-bold fs-3xs text-white">LUC</span>
+              </div>
+              <div class="d-none d-sm-block text-start lh-1 pe-1">
+                <div class="fs-xs fw-bold text-white wl-current-nickname"></div>
+                <div class="fs-3xs text-emerald fw-semibold">● Online</div>
+              </div>
+            </a>
+            <a
+              href="login.html"
+              class="btn btn-sm wl-btn-dark px-2 py-1 fs-3xs text-danger fw-semibold wl-logout-btn"
+              title="Encerrar Sessão"
+            >
+              Sair
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Menu Lateral Mobile/Tablet (CSS puro) -->
+    <div id="wl-drawer-backdrop" class="wl-css-backdrop d-lg-none"></div>
+    <aside
+      id="wl-mobile-drawer"
+      class="wl-css-drawer d-lg-none p-3 d-flex flex-column justify-content-between"
+    >
+      <div>
+        <div
+          class="d-flex align-items-center justify-content-between pb-3 mb-3 border-bottom border-secondary-subtle"
+        >
+          <div>
+            <div class="fs-6 fw-bold text-white text-uppercase">
+              WATCHLOG VGC
             </div>
-            <div class="d-none d-sm-block text-start lh-1 pe-1">
-              <div class="fs-xs fw-bold text-white wl-current-nickname"></div>
-              <div class="fs-3xs text-emerald fw-semibold">● Online</div>
+            <div class="fs-2xs text-cyan fw-semibold">
+              Champions · Reg M-B S3
             </div>
+          </div>
+          <button
+            type="button"
+            id="wl-drawer-close-btn"
+            class="btn wl-btn-dark btn-sm cursor-pointer mb-0"
+            aria-label="Fechar menu"
+          >
+            ✕
+          </button>
+        </div>
+        <div class="d-flex flex-column gap-2">
+          <span class="px-1 fs-xxs fw-bold text-uppercase text-slate-dim"
+            >Abas da Plataforma</span
+          >
+          <a
+            href="index.html"
+            class="btn wl-card text-light text-start p-2 px-3 fs-xs fw-bold"
+            >Meta Pokémon</a
+          >
+          <a
+            href="times.html"
+            class="btn wl-card text-light text-start p-2 px-3 fs-xs fw-bold"
+            >Times no Meta</a
+          >
+          <a
+            href="torneios.html"
+            class="btn wl-card text-light text-start p-2 px-3 fs-xs fw-bold"
+            >Torneios</a
+          >
+          <a
+            href="detalhes.html"
+            class="btn bg-cyan-subtle-wl text-start p-2 px-3 fs-xs fw-bold"
+            >Detalhes</a
+          >
+          <a
+            href="perfil.html"
+            class="btn wl-card text-light text-start p-2 px-3 fs-xs fw-bold wl-user-logged-in d-none"
+          >
+            Meu Painel / Perfil
           </a>
           <a
             href="login.html"
-            class="btn btn-sm wl-btn-dark px-2 py-1 fs-3xs text-danger fw-semibold wl-logout-btn"
-            title="Encerrar Sessão"
+            class="btn wl-card text-light text-start p-2 px-3 fs-xs fw-bold wl-user-logged-out"
           >
-            Sair
+            Login / Acesso Watchlog
           </a>
         </div>
       </div>
-    </div>
-  </header>
-
-  <!-- Menu Lateral Mobile/Tablet (CSS puro) -->
-  <div id="wl-drawer-backdrop" class="wl-css-backdrop d-lg-none"></div>
-  <aside id="wl-mobile-drawer" class="wl-css-drawer d-lg-none p-3 d-flex flex-column justify-content-between">
-    <div>
-      <div class="d-flex align-items-center justify-content-between pb-3 mb-3 border-bottom border-secondary-subtle">
-        <div>
-          <div class="fs-6 fw-bold text-white text-uppercase">WATCHLOG VGC</div>
-          <div class="fs-2xs text-cyan fw-semibold">Champions · Reg M-B S3</div>
-        </div>
-        <button type="button" id="wl-drawer-close-btn" class="btn wl-btn-dark btn-sm cursor-pointer mb-0" aria-label="Fechar menu">✕</button>
+      <div class="wl-card-dark p-2 fs-2xs text-slate-muted">
+        Pokémon Champions · Regulation M-B (Season 3) · Sem Terastallization
       </div>
-      <div class="d-flex flex-column gap-2">
-        <span class="px-1 fs-xxs fw-bold text-uppercase text-slate-dim">Abas da Plataforma</span>
-        <a href="index.html" class="btn wl-card text-light text-start p-2 px-3 fs-xs fw-bold">Meta Pokémon</a>
-        <a href="times.html" class="btn wl-card text-light text-start p-2 px-3 fs-xs fw-bold">Times no Meta</a>
-        <a href="torneios.html" class="btn wl-card text-light text-start p-2 px-3 fs-xs fw-bold">Torneios</a>
-        <a href="detalhes.html" class="btn bg-cyan-subtle-wl text-start p-2 px-3 fs-xs fw-bold">Detalhes</a>
-        <a href="perfil.html" class="btn wl-card text-light text-start p-2 px-3 fs-xs fw-bold wl-user-logged-in d-none">
-          Meu Painel / Perfil
-        </a>
-        <a href="login.html" class="btn wl-card text-light text-start p-2 px-3 fs-xs fw-bold wl-user-logged-out">
-          Login / Acesso Watchlog
-        </a>
-      </div>
-    </div>
-    <div class="wl-card-dark p-2 fs-2xs text-slate-muted">
-      Pokémon Champions · Regulation M-B (Season 3) · Sem Terastallization
-    </div>
-  </aside>
+    </aside>
 
-  <!-- Conteúdo Principal -->
-  <main class="flex-grow-1 container-xl px-3 px-lg-4 py-3 py-md-4 wl-main-content">
-    <div class="d-flex flex-column gap-3">
+    <!-- Conteúdo Principal -->
+    <main
+      class="flex-grow-1 container-xl px-3 px-lg-4 py-3 py-md-4 wl-main-content"
+    >
+      <div class="d-flex flex-column gap-3">
         <div class="d-flex align-items-center justify-content-between gap-2">
-            <a href="index.html" class="btn btn-sm wl-btn-dark px-3 py-1 fs-xs">
-                ← Voltar ao Meta
-            </a>
+          <a href="index.html" class="btn btn-sm wl-btn-dark px-3 py-1 fs-xs">
+            ← Voltar ao Meta
+          </a>
         </div>
 
-      <div id="wl-no-pokemon" class="text-center py-5" hidden>
+        <div id="wl-no-pokemon" class="text-center py-5" hidden>
           <h3 class="text-white mb-2">Nenhum Pokémon selecionado</h3>
           <p class="text-slate-muted">
-              Escolha um Pokémon para visualizar suas estatísticas competitivas.
+            Escolha um Pokémon para visualizar suas estatísticas competitivas.
           </p>
-          <a href="index.html" class="btn btn-primary">
-              Escolher Pokémon
-          </a>
-      </div>
-      
-      <div class="wl-poke-panel" id="wl-pokemon-panel">
-        <div class="wl-hero-card p-3 p-md-4 mb-4">
-          <!-- ID 03: Layout Autoral Flexbox — wl-hero-layout substitui d-flex flex-column flex-lg-row do Bootstrap -->
-          <div class="wl-hero-layout">
-            <div class="wl-hero-info">
-              <div class="wl-avatar wl-avatar-lg">
-                  <img id="wl-detail-image" src="" alt="" loading="lazy">
-              </div>
-              <div class="wl-hero-text">
-                <div class="wl-hero-badges">
-                  <span class="badge bg-amber-subtle-wl font-mono-num fs-xxs">#1 NO META</span>
-                  <span id="wl-detail-type-1" class="badge text-uppercase fw-bold text-nowrap">
-                      Dragão
-                  </span>
+          <a href="index.html" class="btn btn-primary"> Escolher Pokémon </a>
+        </div>
 
-                  <span id="wl-detail-type-2" class="badge text-uppercase fw-bold text-nowrap">
-                      Terra
-                  </span>
+        <div class="wl-poke-panel" id="wl-pokemon-panel">
+          <div class="wl-hero-card p-3 p-md-4 mb-4">
+            <!-- ID 03: Layout Autoral Flexbox — wl-hero-layout substitui d-flex flex-column flex-lg-row do Bootstrap -->
+            <div class="wl-hero-layout">
+              <div class="wl-hero-info">
+                <div class="wl-avatar wl-avatar-lg">
+                  <img id="wl-detail-image" src="" alt="" loading="lazy" />
                 </div>
-                <h1 id="wl-detail-name" class="h4 fw-bold text-white mb-1">Garchomp</h1>
+                <div class="wl-hero-text">
+                  <div class="wl-hero-badges">
+                    <span class="badge bg-amber-subtle-wl font-mono-num fs-xxs"
+                      >#1 NO META</span
+                    >
+                    <span
+                      id="wl-detail-type-1"
+                      class="badge text-uppercase fw-bold text-nowrap"
+                    >
+                      Dragão
+                    </span>
+
+                    <span
+                      id="wl-detail-type-2"
+                      class="badge text-uppercase fw-bold text-nowrap"
+                    >
+                      Terra
+                    </span>
+                  </div>
+                  <h1 id="wl-detail-name" class="h4 fw-bold text-white mb-1">
+                    Garchomp
+                  </h1>
+                </div>
               </div>
-            </div>
-            <div class="wl-card-dark p-3 wl-hero-stats">
+              <div class="wl-card-dark p-3 wl-hero-stats">
                 <div class="wl-hero-stats-row font-mono-num">
                   <div>
                     <div class="fs-xxs text-slate-muted">FORMATO</div>
-                    <div id="wl-detail-format" class="fw-bold text-cyan">Doubles</div>
+                    <div id="wl-detail-format" class="fw-bold text-cyan">
+                      Doubles
+                    </div>
                   </div>
                   <div>
                     <div class="fs-xxs text-slate-muted">TEMPORADA</div>
-                    <div id="wl-detail-season" class="fw-bold text-emerald">Current</div>
+                    <div id="wl-detail-season" class="fw-bold text-emerald">
+                      Current
+                    </div>
                   </div>
                 </div>
-              <button type="button" class="btn btn-sm wl-btn-dark px-3 py-1 fs-xs fw-semibold w-100 wl-save-poke-btn" data-poke-name="Garchomp"><span class="wl-save-icon">☆</span> <span class="wl-save-label">Monitorar no Perfil</span></button>
-            </div>
-          </div>
-        </div>
-
-        <div class="row g-4">
-          <!-- Card 1: Atributos Base com Seletor Interativo de Builds -->
-          <div class="col-12 col-lg-6">
-            <div class="wl-card p-3 p-md-4 h-100">
-              <div class="wl-css-tabs">
-                <input type="radio" name="p1-build" id="p1-b1" class="wl-bt-1 d-none" checked />
-                <input type="radio" name="p1-build" id="p1-b2" class="wl-bt-2 d-none"  />
-                <input type="radio" name="p1-build" id="p1-b3" class="wl-bt-3 d-none"  />
-
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                  <h2 class="h6 fw-bold text-white mb-0">Atributos Base</h2>
-                  <span class="fs-2xs text-slate-muted">Selecione uma Build:</span>
-                </div>
-
-                <!-- Seletor das builds -->
-                <div class="wl-build-tabs d-flex gap-2 mb-3">
-                    <label for="p1-b1" class="wl-bl-1 btn btn-sm wl-btn-dark flex-fill text-center py-1 fs-xs fw-semibold cursor-pointer">Build 1</label>
-                    <label for="p1-b2" class="wl-bl-2 btn btn-sm wl-btn-dark flex-fill text-center py-1 fs-xs fw-semibold cursor-pointer">Build 2</label>
-                    <label for="p1-b3" class="wl-bl-3 btn btn-sm wl-btn-dark flex-fill text-center py-1 fs-xs fw-semibold cursor-pointer">Build 3</label>
-                </div>
-
-                <!-- Painel 1 -->
-                <div class="wl-build-panel wl-build-panel-1"></div>
-
-                <!-- Painel 2 -->
-                <div class="wl-build-panel wl-build-panel-2"></div>
-
-                <!-- Painel 3 -->
-                <div class="wl-build-panel wl-build-panel-3"></div>
-
+                <button
+                  type="button"
+                  class="btn btn-sm wl-btn-dark px-3 py-1 fs-xs fw-semibold w-100 wl-save-poke-btn"
+                  data-poke-name="Garchomp"
+                >
+                  <span class="wl-save-icon">☆</span>
+                  <span class="wl-save-label">Monitorar no Perfil</span>
+                </button>
               </div>
             </div>
           </div>
 
-          <!-- Card 2: Golpes Populares -->
-          <div class="col-12 col-lg-6">
-            <div class="wl-card p-3 p-md-4 h-100">
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <h2 class="h6 fw-bold text-white mb-0">Golpes Populares</h2>
-                <span class="fs-2xs text-slate-muted">Top 8 Movimentos</span>
-              </div>
-              <div id="wl-detail-moves" class="d-flex flex-column gap-2">
-                <div class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs">
-                  <span class="text-white fw-semibold">Earthquake</span>
-                  <span class="font-mono-num fw-bold text-cyan">96.2%</span>
-                </div>
-                <div class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs">
-                  <span class="text-white fw-semibold">Protect</span>
-                  <span class="font-mono-num fw-bold text-cyan">91.4%</span>
-                </div>
-                <div class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs">
-                  <span class="text-white fw-semibold">Dragon Claw</span>
-                  <span class="font-mono-num fw-bold text-cyan">68.0%</span>
-                </div>
-                <div class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs">
-                  <span class="text-white fw-semibold">Stomping Tantrum</span>
-                  <span class="font-mono-num fw-bold text-cyan">34.5%</span>
-                </div>
-                <div class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs">
-                  <span class="text-white fw-semibold">Swords Dance</span>
-                  <span class="font-mono-num fw-bold text-cyan">18.7%</span>
-                </div>
-                <div class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs">
-                  <span class="text-white fw-semibold">Rock Slide</span>
-                  <span class="font-mono-num fw-bold text-cyan">14.2%</span>
-                </div>
-                <div class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs">
-                  <span class="text-white fw-semibold">Poison Jab</span>
-                  <span class="font-mono-num fw-bold text-cyan">8.5%</span>
-                </div>
-                <div class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs">
-                  <span class="text-white fw-semibold">Iron Head</span>
-                  <span class="font-mono-num fw-bold text-cyan">4.8%</span>
+          <div class="row g-4">
+            <!-- Card 1: Atributos Base com Seletor Interativo de Builds -->
+            <div class="col-12 col-lg-6">
+              <div class="wl-card p-3 p-md-4 h-100">
+                <div class="wl-css-tabs">
+                  <input
+                    type="radio"
+                    name="p1-build"
+                    id="p1-b1"
+                    class="wl-bt-1 d-none"
+                    checked
+                  />
+                  <input
+                    type="radio"
+                    name="p1-build"
+                    id="p1-b2"
+                    class="wl-bt-2 d-none"
+                  />
+                  <input
+                    type="radio"
+                    name="p1-build"
+                    id="p1-b3"
+                    class="wl-bt-3 d-none"
+                  />
+
+                  <div
+                    class="d-flex justify-content-between align-items-center mb-3"
+                  >
+                    <h2 class="h6 fw-bold text-white mb-0">Atributos Base</h2>
+                    <span class="fs-2xs text-slate-muted"
+                      >Selecione uma Build:</span
+                    >
+                  </div>
+
+                  <!-- Seletor das builds -->
+                  <div class="wl-build-tabs d-flex gap-2 mb-3">
+                    <label
+                      for="p1-b1"
+                      class="wl-bl-1 btn btn-sm wl-btn-dark flex-fill text-center py-1 fs-xs fw-semibold cursor-pointer"
+                      >Build 1</label
+                    >
+                    <label
+                      for="p1-b2"
+                      class="wl-bl-2 btn btn-sm wl-btn-dark flex-fill text-center py-1 fs-xs fw-semibold cursor-pointer"
+                      >Build 2</label
+                    >
+                    <label
+                      for="p1-b3"
+                      class="wl-bl-3 btn btn-sm wl-btn-dark flex-fill text-center py-1 fs-xs fw-semibold cursor-pointer"
+                      >Build 3</label
+                    >
+                  </div>
+
+                  <!-- Painel 1 -->
+                  <div class="wl-build-panel wl-build-panel-1"></div>
+
+                  <!-- Painel 2 -->
+                  <div class="wl-build-panel wl-build-panel-2"></div>
+
+                  <!-- Painel 3 -->
+                  <div class="wl-build-panel wl-build-panel-3"></div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- Card 3: Itens e Habilidades -->
-          <div class="col-12 col-lg-6">
-            <div class="wl-card p-3 p-md-4 h-100 d-flex flex-column gap-3">
-              <div>
-                <h3 class="fs-xs fw-bold text-uppercase text-white mb-2">Itens do Frontier Shop</h3>
-                <div id="wl-detail-items" class="d-flex flex-column gap-2">          
-              <div class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs"><div><div class="fw-bold text-white">Life Orb</div><div class="fs-2xs text-slate-muted">+30% Dano imediato (Frontier Shop)</div></div><span class="font-mono-num fw-bold text-cyan">46.8%</span></div>
-              <div class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs"><div><div class="fw-bold text-white">Clear Amulet</div><div class="fs-2xs text-slate-muted">Imune a Intimidate</div></div><span class="font-mono-num fw-bold text-cyan">32.4%</span></div>
-              <div class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs"><div><div class="fw-bold text-white">Focus Sash</div><div class="fs-2xs text-slate-muted">Segura 1HKO de Gelo/Fada</div></div><span class="font-mono-num fw-bold text-cyan">13.5%</span></div>
-              <div class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs"><div><div class="fw-bold text-white">Yache Berry</div><div class="fs-2xs text-slate-muted">Reduz 50% de golpes de Gelo</div></div><span class="font-mono-num fw-bold text-cyan">7.3%</span></div></div>
-              </div>
-              <div>
-                <h3 class="fs-xs fw-bold text-uppercase text-white mb-2">Habilidades</h3>
-                <div id="wl-detail-abilities" class="d-flex flex-column gap-2">              
-                <div class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs"><div><div class="fw-bold text-white">Rough Skin</div><div class="fs-2xs text-slate-muted">Pune Fake Out e ataques físicos</div></div><span class="font-mono-num fw-bold text-emerald">98.4%</span></div>
-              <div class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs"><div><div class="fw-bold text-white">Sand Veil</div><div class="fs-2xs text-slate-muted">Clima de Areia</div></div><span class="font-mono-num fw-bold text-emerald">1.6%</span></div></div>
+            <!-- Card 2: Golpes Populares -->
+            <div class="col-12 col-lg-6">
+              <div class="wl-card p-3 p-md-4 h-100">
+                <div
+                  class="d-flex justify-content-between align-items-center mb-3"
+                >
+                  <h2 class="h6 fw-bold text-white mb-0">Golpes Populares</h2>
+                  <span class="fs-2xs text-slate-muted">Top 8 Movimentos</span>
+                </div>
+                <div id="wl-detail-moves" class="d-flex flex-column gap-2">
+                  <div
+                    class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs"
+                  >
+                    <span class="text-white fw-semibold">Earthquake</span>
+                    <span class="font-mono-num fw-bold text-cyan">96.2%</span>
+                  </div>
+                  <div
+                    class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs"
+                  >
+                    <span class="text-white fw-semibold">Protect</span>
+                    <span class="font-mono-num fw-bold text-cyan">91.4%</span>
+                  </div>
+                  <div
+                    class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs"
+                  >
+                    <span class="text-white fw-semibold">Dragon Claw</span>
+                    <span class="font-mono-num fw-bold text-cyan">68.0%</span>
+                  </div>
+                  <div
+                    class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs"
+                  >
+                    <span class="text-white fw-semibold">Stomping Tantrum</span>
+                    <span class="font-mono-num fw-bold text-cyan">34.5%</span>
+                  </div>
+                  <div
+                    class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs"
+                  >
+                    <span class="text-white fw-semibold">Swords Dance</span>
+                    <span class="font-mono-num fw-bold text-cyan">18.7%</span>
+                  </div>
+                  <div
+                    class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs"
+                  >
+                    <span class="text-white fw-semibold">Rock Slide</span>
+                    <span class="font-mono-num fw-bold text-cyan">14.2%</span>
+                  </div>
+                  <div
+                    class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs"
+                  >
+                    <span class="text-white fw-semibold">Poison Jab</span>
+                    <span class="font-mono-num fw-bold text-cyan">8.5%</span>
+                  </div>
+                  <div
+                    class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs"
+                  >
+                    <span class="text-white fw-semibold">Iron Head</span>
+                    <span class="font-mono-num fw-bold text-cyan">4.8%</span>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
 
-          <!-- Card 4: Parceiros e Matchups -->
-          <div class="col-12 col-lg-6">
-            <div class="wl-card p-3 p-md-4 h-100 d-flex flex-column gap-3">
-              <div>
-                <h2 class="h6 fw-bold text-white mb-2">Principais Parceiros</h2>
-                <div id="wl-detail-teammates" class="d-flex flex-column gap-2">           
-              <div class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs"><div><div class="fw-bold text-white">Charizard</div><div class="fs-2xs text-slate-muted">Imune a Earthquake + Drought pune tipos Gelo</div></div><span class="font-mono-num fw-bold text-emerald">57.2% WR</span></div>
-              <div class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs"><div><div class="fw-bold text-white">Whimsicott</div><div class="fs-2xs text-slate-muted">Tailwind prioritário coloca Garchomp em 338 Spe</div></div><span class="font-mono-num fw-bold text-emerald">54.9% WR</span></div>
-              <div class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs"><div><div class="fw-bold text-white">Kingambit</div><div class="fs-2xs text-slate-muted">Pune ciclos de Intimidate com Defiant</div></div><span class="font-mono-num fw-bold text-emerald">56.0% WR</span></div></div>
+            <!-- Card 3: Itens e Habilidades -->
+            <div class="col-12 col-lg-6">
+              <div class="wl-card p-3 p-md-4 h-100 d-flex flex-column gap-3">
+                <div>
+                  <h3 class="fs-xs fw-bold text-uppercase text-white mb-2">
+                    Itens do Frontier Shop
+                  </h3>
+                  <div id="wl-detail-items" class="d-flex flex-column gap-2">
+                    <div
+                      class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs"
+                    >
+                      <div>
+                        <div class="fw-bold text-white">Life Orb</div>
+                        <div class="fs-2xs text-slate-muted">
+                          +30% Dano imediato (Frontier Shop)
+                        </div>
+                      </div>
+                      <span class="font-mono-num fw-bold text-cyan">46.8%</span>
+                    </div>
+                    <div
+                      class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs"
+                    >
+                      <div>
+                        <div class="fw-bold text-white">Clear Amulet</div>
+                        <div class="fs-2xs text-slate-muted">
+                          Imune a Intimidate
+                        </div>
+                      </div>
+                      <span class="font-mono-num fw-bold text-cyan">32.4%</span>
+                    </div>
+                    <div
+                      class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs"
+                    >
+                      <div>
+                        <div class="fw-bold text-white">Focus Sash</div>
+                        <div class="fs-2xs text-slate-muted">
+                          Segura 1HKO de Gelo/Fada
+                        </div>
+                      </div>
+                      <span class="font-mono-num fw-bold text-cyan">13.5%</span>
+                    </div>
+                    <div
+                      class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs"
+                    >
+                      <div>
+                        <div class="fw-bold text-white">Yache Berry</div>
+                        <div class="fs-2xs text-slate-muted">
+                          Reduz 50% de golpes de Gelo
+                        </div>
+                      </div>
+                      <span class="font-mono-num fw-bold text-cyan">7.3%</span>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <h3 class="fs-xs fw-bold text-uppercase text-white mb-2">
+                    Habilidades
+                  </h3>
+                  <div
+                    id="wl-detail-abilities"
+                    class="d-flex flex-column gap-2"
+                  >
+                    <div
+                      class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs"
+                    >
+                      <div>
+                        <div class="fw-bold text-white">Rough Skin</div>
+                        <div class="fs-2xs text-slate-muted">
+                          Pune Fake Out e ataques físicos
+                        </div>
+                      </div>
+                      <span class="font-mono-num fw-bold text-emerald"
+                        >98.4%</span
+                      >
+                    </div>
+                    <div
+                      class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs"
+                    >
+                      <div>
+                        <div class="fw-bold text-white">Sand Veil</div>
+                        <div class="fs-2xs text-slate-muted">
+                          Clima de Areia
+                        </div>
+                      </div>
+                      <span class="font-mono-num fw-bold text-emerald"
+                        >1.6%</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 4: Parceiros e Matchups -->
+            <div class="col-12 col-lg-6">
+              <div class="wl-card p-3 p-md-4 h-100 d-flex flex-column gap-3">
+                <div>
+                  <h2 class="h6 fw-bold text-white mb-2">
+                    Principais Parceiros
+                  </h2>
+                  <div
+                    id="wl-detail-teammates"
+                    class="d-flex flex-column gap-2"
+                  >
+                    <div
+                      class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs"
+                    >
+                      <div>
+                        <div class="fw-bold text-white">Charizard</div>
+                        <div class="fs-2xs text-slate-muted">
+                          Imune a Earthquake + Drought pune tipos Gelo
+                        </div>
+                      </div>
+                      <span class="font-mono-num fw-bold text-emerald"
+                        >57.2% WR</span
+                      >
+                    </div>
+                    <div
+                      class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs"
+                    >
+                      <div>
+                        <div class="fw-bold text-white">Whimsicott</div>
+                        <div class="fs-2xs text-slate-muted">
+                          Tailwind prioritário coloca Garchomp em 338 Spe
+                        </div>
+                      </div>
+                      <span class="font-mono-num fw-bold text-emerald"
+                        >54.9% WR</span
+                      >
+                    </div>
+                    <div
+                      class="wl-card-dark p-2 px-3 d-flex justify-content-between align-items-center fs-xs"
+                    >
+                      <div>
+                        <div class="fw-bold text-white">Kingambit</div>
+                        <div class="fs-2xs text-slate-muted">
+                          Pune ciclos de Intimidate com Defiant
+                        </div>
+                      </div>
+                      <span class="font-mono-num fw-bold text-emerald"
+                        >56.0% WR</span
+                      >
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-      </main>
+    </main>
 
-  <!-- Footer Desktop -->
-  <footer class="d-none d-md-block w-100 py-3 mt-auto" style="background-color:#0a0e18;border-top:1px solid #282f42;">
-    <div class="container-xl px-4 d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2">
-      <div class="wl-hero-info">
-        <span class="fs-xs fw-bold text-uppercase text-white">Watchlog VGC</span>
-        <span class="fs-xs text-slate-muted">Telemetria e Análise Competitiva de Pokémon Champions Doubles</span>
+    <!-- Footer Desktop -->
+    <footer
+      class="d-none d-md-block w-100 py-3 mt-auto"
+      style="background-color: #0a0e18; border-top: 1px solid #282f42"
+    >
+      <div
+        class="container-xl px-4 d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2"
+      >
+        <div class="wl-hero-info">
+          <span class="fs-xs fw-bold text-uppercase text-white"
+            >Watchlog VGC</span
+          >
+          <span class="fs-xs text-slate-muted"
+            >Telemetria e Análise Competitiva de Pokémon Champions Doubles</span
+          >
+        </div>
+        <div class="fs-xs text-slate-muted">
+          © 2026 Watchlog · Dados regulamentares VGC Champions Reg M-B
+        </div>
       </div>
-      <div class="fs-xs text-slate-muted">© 2026 Watchlog · Dados regulamentares VGC Champions Reg M-B</div>
-    </div>
-  </footer>
+    </footer>
 
-  <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="app.js"></script>
-</body>
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+  </body>
 </html>

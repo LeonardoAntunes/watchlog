@@ -1,1 +1,5887 @@
-[[1,"kiran-singh","Kiran Singh","AU","14-1",["archaludon","pelipper","grimmsnarl","charizard-mega-y","garchomp-mega-z","venusaur"],1,0,{"h":"Mev Lad"}],[2,"haruki-sato","Haruki Sato","JP","12-3",["floette-mega","kingambit","basculegion","rillaboom","salamence-mega","sneasler"],1,0,{"h":"Newcon"}],[3,"jude-gerard-lee-wei-cong","Jude Gerard Lee Wei Cong","SG","11-3",["garchomp-mega","sneasler","floette-mega","incineroar","rillaboom","kingambit"],1,0,{"h":"マギカウラ"}],[4,"joshua-sutherland-smith","Joshua Sutherland-Smith","AU","11-3",["sneasler","basculegion","floette-mega","archaludon","pelipper","incineroar"],1,0,{"h":"Lleff"}],[5,"matthew-henry","Matthew Henry","AU","11-2",["rillaboom","gengar-mega","incineroar","kingambit","sneasler","floette-mega"],1,0,{"h":"Matthew"}],[6,"daniel-walker","Daniel walker","AU","10-3",["salamence-mega","armarouge","sneasler","indeedee-f","politoed","archaludon"],1,0,{"h":"pDaniel","cn":"Daniel Walker"}],[7,"keigo-tanizawa","Keigo Tanizawa","JP","10-3",["kingambit","sneasler","garchomp-mega-z","floette-mega","rillaboom","volcarona"],1,0,{"h":"たきあ"}],[8,"daniel-quek","Daniel Quek","AU","10-3",["archaludon","grimmsnarl","venusaur","pelipper","swampert-mega","charizard-mega-y"],1,0,{"h":"Daniel"}],[9,"scott-kennedy","Scott Kennedy","AU","9-3",["sinistcha","mawile-mega","sableye","pelipper","swampert-mega","archaludon"],1,0,{"h":"RoyKeen"}],[10,"alfredo-chang-gonzalez","Alfredo Chang-Gonzalez","AU","9-3",["delphox-mega","sneasler","kingambit","floette-mega","sinistcha","incineroar"],1,0,{"h":"Chino"}],[11,"aristo-wibowanto","Aristo Wibowanto","AU","9-3",["indeedee","tyranitar-mega","excadrill","salamence-mega","corviknight","sneasler"],1,0,{"h":"Ari"}],[12,"diego-ferreira","Diego Ferreira","AU","8-3",["armarouge","kingambit","torkoal","staraptor-mega","indeedee-f","glimmora-mega"],1,0,{"h":"Diego"}],[13,"yuya-tada","Yuya Tada","JP","8-3",["basculegion","rillaboom","politoed","incineroar","gengar-mega","archaludon"],1,0,{"h":"ノノミ"}],[14,"william-pye","William Pye","AU","8-3",["garchomp","kingambit","gengar-mega","incineroar","milotic","rillaboom"],1,0,{"h":"William"}],[15,"jeremy-cote","Jérémy Côté","CA","8-3",["salamence-mega","sneasler","arcanine-hisui","milotic","metagross-mega","indeedee"],1,0,{"h":"Kangourou"}],[16,"elio-stone","Elio Stone","AU","8-3",["basculegion","charizard-mega-y","kommo-o","glimmora-mega","whimsicott","indeedee"],1,0,{"h":"Elio"}],[17,"timothy-nurse","Timothy Nurse","AU","8-3",["maushold","blastoise-mega","sinistcha","sneasler","delphox-mega","incineroar"],1,0,{"h":"Comedier"}],[18,"jamie-borenstein","Jamie Borenstein","AU","8-3",["farigiraf","sylveon","whimsicott","garchomp","kingambit","charizard-mega-y"],1,0,{"h":"Slim"}],[19,"amelia-sedgman","Amelia Sedgman","AU","8-3",["pelipper","archaludon","staraptor-mega","gholdengo","raichu-mega-y","rillaboom"],1,0,{"h":"Zyroaria"}],[20,"victor-iannelli","Victor Iannelli","AU","8-3",["raichu-mega-y","gholdengo","rillaboom","staraptor-mega","ceruledge","milotic"],1,0,{"h":"Victor"}],[21,"christopher-gibson","Christopher Gibson","AU","8-3",["ceruledge","baxcalibur-mega","rillaboom","volcarona","sneasler","kingambit"],1,0,{"h":"Chris"}],[22,"drew-bliss","Drew Bliss","AU","8-3",["gengar-mega","pelipper","indeedee-f","starmie-mega","sneasler","archaludon"],1,0,{"h":"Drew"}],[23,"dylan-mak","Dylan Mak","AU","8-3",["raichu-mega-y","ceruledge","gholdengo","rillaboom","milotic","staraptor-mega"],1,0,{"h":"Mimi"}],[24,"christian-mossati","Christian Mossati","AU","8-3",["incineroar","floette-mega","sinistcha","sneasler","kingambit","delphox-mega"],1,0,{"h":"KingOfYee"}],[25,"lewis-tan","Lewis Tan","AU","8-3",["pelipper","garchomp-mega-z","charizard-mega-y","archaludon","venusaur","grimmsnarl"],1,0,{"h":"Multi"}],[26,"marco-tziavas","Marco Tziavas","AU","8-3",["sneasler","salamence-mega","basculegion","kingambit","rillaboom","delphox-mega"],1,0,{"h":"Marco"}],[27,"liam-clarkson","Liam Clarkson","AU","8-3",["archaludon","politoed","salamence-mega","scovillain-mega","espathra","incineroar"],1,0,{"h":"Liam Clarkson"}],[28,"jason-franks","Jason Franks","AU","8-3",["sneasler","incineroar","delphox-mega","kingambit","floette-mega","sinistcha"],1,0,{"h":"Gaeming"}],[29,"caleb-wijesinha","Caleb Wijesinha","AU","8-3",["kingambit","sinistcha","incineroar","sneasler","delphox-mega","floette-mega"],1,0,{"h":"Wiji"}],[30,"layla-montgomerie","Layla Montgomerie","AU","7-4",["sneasler","kingambit","floette-mega","delphox-mega","sinistcha","incineroar"],1,0,{"h":"Layla"}],[31,"nicholas-mclean","Nicholas McLean","AU","7-4",["rillaboom","metagross-mega","pelipper","incineroar","garchomp","lucario-mega-z"],1,0,{"h":"TheSubSpace"}],[32,"jivan-bhana","Jivan Bhana","NZ","7-4",["lycanroc-dusk","kingambit","froslass-mega","rillaboom","blaziken-mega","baxcalibur"],1,0,{"h":"LetherOCE"}],[33,"keegan-wilson","Keegan Wilson","AU","7-4",["metagross-mega","dragapult","milotic","altaria","arcanine-hisui","indeedee-f"],1,0,{"h":"Keegan"}],[34,"bailey-grist","Bailey Grist","AU","7-4",["raichu-mega-y","gholdengo","staraptor-mega","ceruledge","rillaboom","milotic"],1,0,{"h":"YuiGoggles"}],[35,"balyn-wales-lewis","Balyn Wales-Lewis","AU","7-4",["salamence-mega","arcanine-hisui","rillaboom","gholdengo","raichu-mega-y","milotic"],1,0,{"h":"Defiant"}],[36,"aiden-jamieson","Aiden Jamieson","AU","7-4",["raichu-mega-y","kingambit","arcanine-hisui","sneasler","froslass-mega","rillaboom"],1,0,{"h":"Long Legs"}],[37,"nicholas-kan","Nicholas Kan","AU","7-4",["incineroar","sneasler","kingambit","sinistcha","floette-mega","delphox-mega"],1,0,{"h":"Nick"}],[38,"mathew-trapp","Mathew Trapp","AU","7-4",["arcanine-hisui","milotic","metagross-mega","sneasler","indeedee","salamence-mega"],1,0,{"h":"Mat"}],[39,"jonathan-clarke","Jonathan Clarke","AU","7-4",["sylveon","rillaboom","gholdengo","arcanine-hisui","staraptor-mega","raichu-mega-y"],1,0,{"h":"Jontino"}],[40,"ashton-halvey","Ashton Halvey","AU","7-4",["ceruledge","staraptor-mega","raichu-mega-y","gholdengo","milotic","rillaboom"],1,0,{"h":"asht9nn"}],[41,"joel-fink","Joel Fink","AU","7-4",["kingambit","garchomp","farigiraf","whimsicott","sylveon","charizard-mega-y"],1,0,{"h":"Biggles"}],[42,"matthew-robinson","Matthew Robinson","AU","7-4",["sneasler","floette-mega","delphox-mega","incineroar","sinistcha","kingambit"],1,0,{"h":"Chevski"}],[43,"emery-joseph","Emery Joseph","AU","6-5",["incineroar","lucario-mega-z","rillaboom","blastoise","gengar-mega","weavile"],1,0,{"h":"Parrotboy"}],[44,"alex-driml","Alex Driml","AU","6-5",["empoleon","tsareena","garchomp","charizard-mega-y","wyrdeer","aerodactyl"],1,0,{"h":"Busalonium"}],[45,"douglas-mathrick","Douglas Mathrick","AU","6-5",["lucario-mega-z","infernape","rillaboom","archaludon","baxcalibur-mega","politoed"],1,0,{"h":"Ayame"}],[46,"riley-hackwill","Riley Hackwill","AU","6-5",["ceruledge","rillaboom","kommo-o","froslass-mega","excadrill","milotic"],1,0,{"h":"Okayish Fish"}],[47,"liam-shorter","Liam Shorter","AU","6-4",["gholdengo","arcanine-hisui","sneasler","rillaboom","salamence-mega","kingambit"],1,0,{"h":"Liam"}],[48,"dimitri-koziaris","Dimitri Koziaris","AU","5-3",["archaludon","politoed","garchomp-mega-z","rillaboom","farigiraf","golisopod-mega"],1,0,{"h":"DimtheSim"}],[49,"jade-hyde","jade hyde","AU","5-3",["sneasler","salamence-mega","gholdengo","rillaboom","kingambit","arcanine-hisui"],1,0,{"h":"jade"}],[50,"zhuoran-liu","Zhuoran Liu","AU","5-3",["floette-mega","gholdengo","rillaboom","salamence-mega","basculegion","incineroar"],1,0,{"h":"比企谷海玲"}],[51,"ben-madigan","Ben Madigan","AU","5-3",["meowstic-mega","kingambit","kommo-o","charizard-mega-y","indeedee","sneasler"],1,0,{"h":"Maddo"}],[52,"samuel-moore","Samuel Moore","US","5-3",["sneasler","froslass-mega","gliscor","archaludon","swampert-mega","pelipper"],1,0,{"h":"Patrat Soup"}],[53,"dicky-nicholas","Dicky Nicholas","ID","5-3",["dragapult","milotic","gengar-mega","staraptor-mega","armarouge","indeedee-f"],1,0,{"h":"Nicholas"}],[54,"bangyu-tao","Bangyu Tao","CN","5-3",["salamence-mega","sneasler","tyranitar-mega","indeedee","excadrill","corviknight"],1,0,{"h":"爱管侍管爱我"}],[55,"yuan-ming-chiu","Yuan Ming Chiu","TW","5-3",["incineroar","sneasler","blastoise-mega","maushold","delphox-mega","sinistcha"],1,0,{"h":"circle"},[55,55],{"3":"maushold-four"}],[56,"yoav-reuven","Yoav Reuven","AU","5-3",["rillaboom","floette-mega","garchomp","raichu-mega-y","incineroar","gholdengo"],1,0,{"h":"Cloud"}],[57,"sam-grifa","Sam Grifa","AU","5-3",["volcarona","rillaboom","kingambit","raichu-mega-y","glimmora-mega","dragapult"],1,0,{"h":"Sam"}],[58,"william-mcclelland","William McClelland","AU","5-3",["vivillon","archaludon","rillaboom","incineroar","gengar-mega","politoed"],1,0,{"h":"WillManiac"}],[59,"darcy-smith","Darcy Smith","AU","5-3",["indeedee-f","arcanine-hisui","raichu-mega-y","gholdengo","altaria","staraptor-mega"],1,0,{"h":"Darcy"}],[60,"joji-kaieda","Joji Kaieda","AU","5-3",["salamence-mega","kingambit","rillaboom","floette-mega","sneasler","basculegion"],1,0,{"h":"S"}],[61,"karlos-aquino","Karlos Aquino","PH","5-3",["milotic","excadrill","gholdengo","rillaboom","salamence-mega","tyranitar-mega"],1,0,{"h":"kr11y"}],[62,"andy-brophy","Andy Brophy","AU","5-3",["farigiraf","politoed","rillaboom","archaludon","garchomp-mega-z","golisopod-mega"],1,0,{"h":"a b"}],[63,"timothy-lee","Timothy Lee","AU","5-3",["farigiraf","politoed","golisopod-mega","archaludon","grimmsnarl","charizard-mega-y"],1,0,{"h":"tztimlee"}],[64,"marshall-trinkler","Marshall Trinkler","AU","5-3",["arcanine-hisui","raichu-mega-y","rillaboom","gholdengo","staraptor-mega","sylveon"],1,0,{"h":"Marshy"}],[65,"sam-aitken","Sam Aitken","US","5-3",["rillaboom","gholdengo","salamence-mega","arcanine-hisui","raichu-mega-y","sneasler"],1,0,{"h":"Shrub"}],[66,"rielly-chambers","Rielly Chambers","AU","5-3",["arcanine-hisui","kingambit","sneasler","rillaboom","basculegion","salamence-mega"],1,0,{"h":"Cursiffe"}],[67,"david-gillett","David Gillett","AU","5-3",["kingambit","sneasler","basculegion","rillaboom","salamence-mega","charizard-mega-y"],1,0,{"h":"Asuka"}],[68,"jackson-bell","Jackson Bell","AU","5-3",["milotic","incineroar","sneasler","raichu-mega-y","delphox-mega","rillaboom"],1,0,{"h":"Sulu"}],[69,"sam-pandelis","Sam Pandelis","AU","5-3",["indeedee","salamence-mega","excadrill","tyranitar-mega","sneasler","corviknight"],1,0,{"h":"Misaka"}],[70,"chloe-bourke","Chloe Bourke","AU","5-3",["kleavor","dragonite-mega","delphox-mega","whimsicott","kingambit","garchomp"],1,0,{"h":"Chloe"}],[71,"matthew-mitchell","Matthew Mitchell","AU","5-3",["clefable","gholdengo","floette-mega","garchomp-mega-z","incineroar","rillaboom"],1,0,{"h":"Bahamate"}],[72,"lily-dellow","Lily Dellow","NZ","5-3",["golisopod-mega","rillaboom","pelipper","raichu-mega-y","dragapult","archaludon"],1,0,{"h":"Lily"}],[73,"thomas-marshall","Thomas Marshall","NZ","5-3",["hydreigon","raichu-mega-y","metagross-mega","rillaboom","blaziken","indeedee"],1,0,{"h":"Thomas"}],[74,"aakash-gopidi","Aakash Gopidi","AU","5-3",["sneasler","indeedee","corviknight","salamence-mega","tyranitar-mega","excadrill"],1,0,{"h":"Madchips"}],[75,"owen-morrison","Owen Morrison","AU","5-3",["arcanine-hisui","gholdengo","raichu-mega-y","sylveon","rillaboom","staraptor-mega"],1,0,{"h":"weno"}],[76,"toby-kongmun","Toby Kongmun","AU","5-3",["staraptor-mega","sylveon","rillaboom","gholdengo","arcanine-hisui","raichu-mega-y"],1,0,{"h":"tibba"}],[77,"iestyn-rush","Iestyn Rush","AU","5-3",["ceruledge","rillaboom","staraptor-mega","hydreigon","raichu-mega-y","milotic"],1,0,{"h":"DirtyLaundry"}],[78,"simon-chan","Simon Chan","AU","5-3",["torkoal","kingambit","staraptor-mega","indeedee-f","annihilape","armarouge"],1,0,{"h":"Slaymin"}],[79,"ziyue-xiong-cn","Ziyue Xiong","CN","5-3",["archaludon","politoed","swampert-mega","gengar-mega","rillaboom","incineroar"],1,0,{"h":"w仔兽"}],[80,"mike-barnes","Mike Barnes","AU","5-3",["golisopod-mega","archaludon","charizard-mega-y","grimmsnarl","farigiraf","politoed"],1,0,{"h":"Tauntastic"}],[81,"lewis-o-malley","Lewis O’Malley","AU","5-3",["gholdengo","pelipper","swampert-mega","pawmot","archaludon","salamence-mega"],1,0,{"h":"Lewis"}],[82,"pahul-singh","Pahul Singh","AU","5-3",["gholdengo","staraptor-mega","rillaboom","arcanine-hisui","sylveon","raichu-mega-y"],1,0,{"h":"miku snow"}],[83,"jim-sullivan","Jim Sullivan","AU","5-3",["overqwil","swampert-mega","archaludon","zoroark-hisui","charizard-mega-y","pelipper"],1,0,{"h":"Jim Sullivan"}],[84,"kynan-campbell","Kynan Campbell","AU","5-3",["indeedee-f","pawmot","delphox-mega","sinistcha","incineroar","floette-mega"],1,0,{"h":"Kcric"}],[85,"aidan-siertsema","Aidan Siertsema","AU","5-3",["arcanine-hisui","sylveon","hydreigon","gholdengo","staraptor-mega","raichu-mega-y"],1,0,{"h":"Sayamama"}],[86,"william-kewley","William Kewley","AU","5-3",["staraptor-mega","gholdengo","rillaboom","raichu-mega-y","sylveon","arcanine-hisui"],1,0,{"h":"will"}],[87,"ned-nosek","Ned Nosek","AU","5-3",["kommo-o","salamence-mega","metagross","charizard-mega-y","sneasler","tyranitar"],1,0,{"h":"Zman"}],[88,"jake-murray","Jake Murray","AU","5-3",["tyranitar-mega","dragapult","steelix-mega","indeedee-f","sneasler","sinistcha"],1,0,{"h":"Mettlem"}],[89,"maya-pararajasingham","Maya Pararajasingham","AU","5-3",["arcanine-hisui","kingambit","farigiraf","meganium-mega","sneasler","salamence-mega"],1,0,{"h":"Maya"}],[90,"nicholas-oswald","Nicholas Oswald","AU","5-3",["kleavor","whimsicott","metagross-mega","kingambit","basculegion","raichu-mega-y"],1,0,{"h":"kyoko"}],[91,"jakob-margetts","Jakob Margetts","AU","5-3",["basculegion","pelipper","golisopod-mega","archaludon","farigiraf","dragapult"],1,0,{"h":"Lidorkork"}],[92,"joshua-hoitink","Joshua Hoitink","AU","5-3",["blaziken-mega","farigiraf","kingambit","primarina","rillaboom","torkoal"],1,0,{"h":"Dark Slayer"}],[93,"joseph-basso","Joseph Basso","AU","5-3",["staraptor-mega","arcanine-hisui","gholdengo","rillaboom","sylveon","raichu-mega-y"],1,0,{"h":"Joe"}],[94,"jessica-bradley","Jessica Bradley","AU","5-3",["grimmsnarl","archaludon","golisopod-mega","farigiraf","politoed","charizard-mega-y"],1,0,{"h":"JessdittaTTV"}],[95,"billy-stanley","Billy Stanley","AU","5-3",["ceruledge","staraptor-mega","raichu-mega-y","milotic","rillaboom","gholdengo"],1,0,{"h":"Chilbo"}],[96,"jack-pallas","Jack Pallas","AU","5-3",["raichu-mega-y","gholdengo","rillaboom","salamence-mega","sylveon","arcanine-hisui"],1,0,{"h":"Jack"}],[97,"blake-bollen","Blake Bollen","AU","5-3",["camerupt-mega","farigiraf","indeedee-f","hatterene","incineroar","kingambit"],1,0,{"h":"Balake"}],[98,"cameron-mcheyzer","Cameron McHeyzer","AU","5-3",["raichu-mega-y","incineroar","vanilluxe","corviknight","tyranitar","garchomp-mega"],1,0,{"h":"Sachi"}],[99,"jesse-beard","Jesse Beard","AU","5-3",["farigiraf","archaludon","grimmsnarl","politoed","salamence-mega","golisopod-mega"],1,0,{"h":"Jesso"}],[100,"patrick-blainey","Patrick Blainey","AU","5-3",["salamence-mega","milotic","arcanine-hisui","sneasler","rillaboom","gholdengo"],1,0,{"h":"Pat"}],[101,"sofia-grcic","sofia grcic","AU","5-3",["salamence-mega","delphox-mega","rillaboom","kingambit","sneasler","farigiraf"],1,0,{"h":"sosadog"}],[102,"lydia-bone","LYDIA BONE","NZ","5-3",["indeedee","sneasler","tyranitar-mega","corviknight","excadrill","salamence-mega"],1,0,{"h":"Red"}],[103,"jarvis-eayrs","Jarvis Eayrs","AU","5-3",["pelipper","swampert-mega","gengar-mega","archaludon","incineroar","rillaboom"],1,0,{"h":"Yak"}],[104,"ryan-miller","Ryan Miller","AU","5-3",["camerupt-mega","indeedee-f","incineroar","farigiraf","kingambit","hatterene"],1,0,{"h":"Dimplewisker"}],[105,"brendan-wright","Brendan Wright","AU","5-3",["garchomp","sneasler","venusaur-mega","rotom-wash","charizard-mega-y","gyarados"],1,0,{"h":"ButtonBash"}],[106,"darcy-mccarthy","Darcy McCarthy","AU","5-3",["rillaboom","arcanine-hisui","raichu-mega-y","sneasler","salamence-mega","gholdengo"],1,0,{"h":"Darcy"}],[107,"benjamin-greenup","Benjamin Greenup","AU","5-3",["rillaboom","milotic","sneasler","baxcalibur-mega","volcarona","absol-mega-z"],1,0,{"h":"Zard"}],[108,"kensuke-sakata","Kensuke Sakata","JP","5-3",["aerodactyl-mega","sylveon","garchomp","charizard-mega-y","farigiraf","kingambit"],1,0,{"h":"アネモネ"}],[109,"nicholas-franklin","Nicholas Franklin","AU","5-3",["salamence-mega","sneasler","indeedee","excadrill","tyranitar-mega","gholdengo"],1,0,{"h":"Icarus"}],[110,"joshua-fitzhardy","Joshua Fitzhardy","AU","5-3",["incineroar","basculegion","sneasler","salamence-mega","floette-mega","rillaboom"],1,0,{"h":"enigma"}],[111,"tasman-permezel","Tasman Permezel","AU","5-3",["mawile-mega","rillaboom","pelipper","basculegion","archaludon","sneasler"],1,0,{"h":"Taz"}],[112,"david-shutlar","David Shutlar","AU","5-3",["archaludon","politoed","gengar-mega","rillaboom","vivillon","incineroar"],1,0,{"h":"Mr.Shu"}],[113,"jayden-onion","Jayden Onion","AU","5-3",["whimsicott","lopunny-mega","basculegion","floette-mega","incineroar","gholdengo"],1,0,{"h":"Ocean"}],[114,"cameron-calvert","Cameron Calvert","AU","5-3",["salamence-mega","raichu-mega-y","gholdengo","arcanine-hisui","rillaboom","sneasler"],1,0,{"h":"Aberforth"}],[115,"guilherme-schilling","Guilherme Schilling","NZ","5-3",["kommo-o","gengar-mega","rillaboom","ninetales-alola","incineroar","kingambit"],1,0,{"h":"Gspm02"}],[116,"ethan-page","Ethan Page","AU","5-3",["vivillon","rillaboom","incineroar","politoed","archaludon","gengar-mega"],1,0,{"h":"Ethanos"}],[117,"jackson-loone","Jackson Loone","AU","5-3",["staraptor-mega","ceruledge","gholdengo","raichu-mega-y","milotic","rillaboom"],1,0,{"h":"Jackson Loone"}],[118,"sky-konsti","Sky Konsti","AU","4-4",["rillaboom","gholdengo","salamence-mega","excadrill","milotic","tyranitar-mega"],1,0,{"h":"0riginal"}],[119,"jeremy-hollas","Jeremy Hollas","AU","4-4",["rillaboom","incineroar","swampert-mega","gengar-mega","pelipper","archaludon"],1,0,{"h":"Jeremy"}],[120,"wil-size","Wil Size","AU","4-4",["indeedee-f","torkoal","gardevoir-mega","incineroar","sneasler","armarouge"],1,0,{"h":"Statless"}],[121,"ryan-chessum","Ryan Chessum","AU","4-4",["gholdengo","raichu-mega-y","milotic","staraptor-mega","rillaboom","arcanine-hisui"],1,0,{"h":"Chessnuts"}],[122,"aris-katsikis","Aris Katsikis","AU","4-4",["indeedee","excadrill","tyranitar-mega","sneasler","salamence-mega","corviknight"],1,0,{"h":"Gurt","cn":"Aris katsikis"}],[123,"jack-presland","Jack Presland","AU","4-4",["sylveon","charizard-mega-y","sneasler","rillaboom","pelipper","metagross-mega"],1,0,{"h":"Nix"}],[124,"thomas-dervan","Thomas Dervan","AU","4-4",["grimmsnarl","rillaboom","golisopod-mega","pelipper","sneasler","kingambit"],1,0,{"h":"Tigertomd"}],[125,"zhengyuan-jin","Zhengyuan Jin","CN","4-4",["kingambit","floette-mega","sinistcha","incineroar","delphox-mega","sneasler"],1,0,{"h":"小原"}],[126,"arvin-banerjee","Arvin Banerjee","AU","4-4",["rillaboom","raichu-mega-y","sylveon","gholdengo","salamence-mega","arcanine-hisui"],1,0,{"h":"Hsteriya"}],[127,"luke-blundell","Luke Blundell","AU","4-4",["gardevoir-mega","kommo-o","basculegion","pyroar-mega","whimsicott","indeedee-f"],1,0,{"h":"Luke"}],[128,"curtis-ridings","Curtis Ridings","AU","4-4",["incineroar","kommo-o","gengar-mega","milotic","aerodactyl-mega","rillaboom"],1,0,{"h":"Skalvern"}],[129,"david-moad","David moad","AU","4-4",["milotic","staraptor-mega","ceruledge","gholdengo","raichu-mega-y","rillaboom"],1,0,{"h":"Moady"}],[130,"edmund-wu","Edmund Wu","AU","4-4",["ceruledge","rillaboom","raichu-mega-y","gholdengo","milotic","staraptor-mega"],1,0,{"h":"Snake"}],[131,"scott-sellers","Scott Sellers","AU","4-4",["floette-mega","rillaboom","salamence-mega","gholdengo","incineroar","sneasler"],1,0,{"h":"Scott"}],[132,"nathaniel-spann","Nathaniel Spann","AU","4-4",["incineroar","sneasler","basculegion","baxcalibur-mega","volcarona","rillaboom"],1,0,{"h":"Nat"}],[133,"root-kennedy","Root Kennedy","AU","4-4",["golisopod-mega","armarouge","indeedee-f","pelipper","gardevoir-mega","sneasler"],1,0,{"h":"Snug Spheal"}],[134,"adam-naish","Adam Naish","AU","4-4",["gholdengo","salamence-mega","tyranitar-mega","milotic","excadrill","rillaboom"],1,0,{"h":"Adam"}],[135,"murphy-hartzenberg","Murphy Hartzenberg","AU","4-4",["rillaboom","basculegion","sneasler","metagross-mega","pelipper","archaludon"],1,0,{"h":"Murphy"}],[136,"angus-wood","Angus Wood","AU","4-4",["incineroar","corviknight","indeedee-f","basculegion","gardevoir-mega","lopunny-mega"],1,0,{"h":"Angus"}],[137,"stephanie-rae","Stephanie Rae","AU","4-4",["farigiraf","pelipper","incineroar","raichu-mega-y","golisopod-mega","kingambit"],1,0,{"h":"Nameless"}],[138,"jason-hookens","Jason Hookens","AU","4-4",["rillaboom","runerigus","blaziken","milotic","salamence-mega","mawile-mega"],1,0,{"h":"RickyT"}],[139,"michael-price","Michael Price","AU","4-4",["garchomp-mega-z","pincurchin","metagross-mega","talonflame","zoroark-hisui","sylveon"],1,0,{"h":"Pricémæster"}],[140,"finn-robertson","Finn Robertson","AU","4-4",["volcarona","garchomp-mega-z","rillaboom","raichu-mega-y","gholdengo","milotic"],1,0,{"h":"finiro"}],[141,"patrick-harley","Patrick Harley","AU","4-4",["rillaboom","staraptor-mega","raichu-mega-y","arcanine-hisui","sylveon","gholdengo"],1,0,{"h":"Mane"}],[142,"william-marshall","William Marshall","AU","4-4",["rillaboom","excadrill","salamence-mega","sneasler","tyranitar-mega","gholdengo"],1,0,{"h":"W1ll"}],[143,"danielle-mansutti","Danielle Mansutti","AU","4-4",["kingambit","raichu-mega-y","rillaboom","froslass-mega","sneasler","arcanine-hisui"],1,0,{"h":"Poki"}],[144,"luke-iuele","Luke Iuele","AU","4-4",["rillaboom","raichu-mega-y","sylveon","gholdengo","staraptor-mega","arcanine-hisui"],1,0,{"h":"Luke★"}],[145,"cooper-harley","Cooper Harley","AU","4-4",["archaludon","kingambit","meganium-mega","pelipper","basculegion","gholdengo"],1,0,{"h":"Catmatman"}],[146,"nakul-umashankar","Nakul Umashankar","AU","4-4",["incineroar","gholdengo","floette-mega","rillaboom","sneasler","dragonite-mega"],1,0,{"h":"Ravi"}],[147,"isaac-haymes-montoya","Isaac Haymes-Montoya","AU","4-4",["garchomp","toxapex","charizard-mega-y","dragapult","incineroar","farigiraf"],1,0,{"h":"Genesis"}],[148,"patrick-daglas","Patrick Daglas","AU","4-4",["kommo-o","rillaboom","gholdengo","floette-mega","incineroar","raichu-mega-y"],1,0,{"h":"patthew"}],[149,"sam-badenach","Sam Badenach","AU","4-4",["kingambit","delphox-mega","sneasler","incineroar","rillaboom","floette-mega"],1,0,{"h":"badders"}],[150,"samantha-kufel","Samantha Kufel","AU","4-4",["milotic","raichu-mega-y","rillaboom","gholdengo","ceruledge","staraptor-mega"],1,0,{"h":"Fennel"}],[151,"alex-fawdon","Alex Fawdon","AU","4-4",["palafin","farigiraf","hydrapple","tyranitar","golisopod-mega","arcanine-hisui"],1,0,{"h":"Fosck"}],[152,"jason-to","Jason To","AU","4-4",["maushold","incineroar","archaludon","gengar-mega","politoed","rillaboom"],1,0,{"h":"jquan"},[152,152],{"0":"maushold-four"}],[153,"joshua-dodds","Joshua Dodds","AU","4-4",["rillaboom","incineroar","kingambit","salamence-mega","sneasler","milotic"],1,0,{"h":"Joshua"}],[154,"zac-sinclair","Zac Sinclair","AU","4-4",["farigiraf","charizard-mega-y","grimmsnarl","archaludon","politoed","golisopod-mega"],1,0,{"h":"Zac"}],[155,"nathaniel-wells","Nathaniel Wells","AU","4-4",["sneasler","tyranitar-mega","gholdengo","excadrill","salamence-mega","indeedee"],1,0,{"h":"Nathaniel"}],[156,"cayden-aitchison","Cayden Aitchison","AU","4-4",["incineroar","gholdengo","floette-mega","rillaboom","sneasler","salamence-mega"],1,0,{"h":"Champninja"}],[157,"patricio-garcia-rey","Patricio Garcia Rey","AU","4-4",["gallade","camerupt-mega","indeedee-f","armarouge","milotic","farigiraf"],1,0,{"h":"Chizita"}],[158,"dominic-pacaba","Dominic Pacaba","PH","4-4",["arcanine-hisui","annihilape","salamence-mega","raichu-mega-y","rillaboom","gholdengo"],1,0,{"h":"Mhybear"}],[159,"ignatius-andrew-lee-koi-yin","Ignatius Andrew Lee Koi Yin","SG","4-4",["rillaboom","ninetales-alola","basculegion","incineroar","garchomp-mega-z","volcarona"],1],[160,"chris-meikle","Chris Meikle","AU","4-4",["raichu-mega-y","ninetales-alola","baxcalibur-mega","sneasler","incineroar","gholdengo"],1,0,{"h":"Meiko41"}],[161,"jordan-goggin","Jordan Goggin","AU","4-4",["rillaboom","froslass-mega","gengar-mega","incineroar","kommo-o","swampert"],1,0,{"h":"MrSchmoves"}],[162,"matt-montemurro","Matt Montemurro","AU","4-4",["tyranitar-mega","salamence-mega","excadrill","indeedee","sneasler","milotic"],1,0,{"h":"Matt"}],[163,"jake-zaffira","Jake Zaffira","AU","4-4",["gardevoir-mega","indeedee-f","torkoal","armarouge","golisopod-mega","annihilape"],1,0,{"h":"xScorpz"}],[164,"oliver-macpherson","Oliver Macpherson","AU","4-4",["volcarona","kommo-o","golisopod-mega","rillaboom","farigiraf","milotic"],1,0,{"h":"Flick"}],[165,"kevin-isaac","Kevin Isaac","AU","4-4",["hatterene","farigiraf","indeedee-f","camerupt-mega","incineroar","kingambit"],1,0,{"h":"Lord Kai"}],[166,"patrick-buckley","Patrick Buckley","AU","4-4",["arcanine-hisui","gholdengo","rillaboom","salamence-mega","hydreigon","sneasler"],1,0,{"h":"Patrick"}],[167,"nic-crawford","Nic Crawford","AU","4-4",["rillaboom","floette-mega","sneasler","incineroar","gholdengo","raichu-mega-y"],1,0,{"h":"Tiramisaurus"}],[168,"matthew-tattersall","Matthew Tattersall","AU","4-4",["charizard-mega-y","farigiraf","politoed","archaludon","golisopod-mega","grimmsnarl"],1,0,{"h":"Matt"}],[169,"john-talbot","John Talbot","AU","4-4",["charizard-mega-y","gallade","armarouge","indeedee-f","golisopod-mega","hatterene"],1,0,{"h":"JT"}],[170,"jacob-dent","Jacob Dent","AU","4-4",["indeedee","milotic","crabominable-mega","torkoal","houndoom-mega","sinistcha"],1,0,{"h":"Gamer"}],[171,"reynaldo-boles","Reynaldo Boles","AU","4-4",["volcarona","rillaboom","sneasler","metagross-mega","garchomp-mega-z","incineroar"],1,0,{"h":"Reynism"}],[172,"fan-zhang","Fan Zhang","GB","4-4",["sneasler","indeedee","tyranitar-mega","excadrill","corviknight","salamence-mega"],1,0,{"h":"SHeart"}],[173,"roman-carfi","Roman Carfi","AU","4-4",["rillaboom","gholdengo","tauros-paldea-aqua","delphox-mega","sableye","floette-mega"],1,0,{"h":"Blokot"}],[174,"kevin-liou","Kevin Liou","AU","4-4",["incineroar","sinistcha","delphox-mega","kingambit","sneasler","floette-mega"],1,0,{"h":"StaleCoffee"}],[175,"waeylin-pan","Waeylin Pan","AU","4-4",["swampert-mega","grimmsnarl","archaludon","pelipper","charizard-mega-y","venusaur"],1,0,{"h":"Saber"}],[176,"rogan-gilbertson","Rogan Gilbertson","AU","4-4",["gholdengo","milotic","incineroar","raichu-mega-y","staraptor-mega","rillaboom"],1,0,{"h":"GilboGaming"}],[177,"simon-carmichael","Simon Carmichael","AU","4-4",["rillaboom","sneasler","salamence-mega","volcarona","raichu-mega-y","kingambit"],1,0,{"h":"Vibe"}],[178,"natchanon-teerarat","Natchanon Teerarat","AU","4-4",["primarina","sneasler","dragonite-mega","indeedee","metagross-mega","incineroar"],1,0,{"h":"Nonny"}],[179,"teagan-macdonald","Teagan Macdonald","AU","4-4",["milotic","rillaboom","kommo-o","gengar-mega","incineroar","gholdengo"],1,0,{"h":"Karaikou"}],[180,"dion-edelsten","Dion Edelsten","AU","4-4",["staraptor-mega","raichu-mega-y","sylveon","arcanine-hisui","gholdengo","rillaboom"],1,0,{"h":"FantasyDT"}],[181,"lachlan-morrison","Lachlan Morrison","AU","4-4",["excadrill","tyranitar-mega","indeedee","salamence-mega","sneasler","corviknight"],1,0,{"h":"Kobold"}],[182,"jarrod-rose","Jarrod Rose","AU","4-4",["kingambit","salamence-mega","basculegion","sneasler","arcanine-hisui","rillaboom"],1,0,{"h":"JarrodSR23"}],[183,"dylan-bower","Dylan Bower","AU","4-4",["gholdengo","incineroar","charizard-mega-y","rillaboom","garchomp","floette-mega"],1,0,{"h":"FlyingLuigis"}],[184,"nicholas-faulkner","Nicholas Faulkner","AU","4-4",["rillaboom","farigiraf","sneasler","pelipper","golisopod-mega","basculegion"],1,0,{"h":"Harp"}],[185,"callum-te-wake","Callum Te Wake","AU","4-4",["staraptor-mega","raichu-mega-y","milotic","gholdengo","rillaboom","ceruledge"],1,0,{"h":"Cal"}],[186,"aidan-campbell","Aidan Campbell","AU","4-4",["glimmora-mega","volcarona","ninetales-alola","metagross-mega","pawmot","hydreigon"],1,0,{"h":"Camps"}],[187,"jack-wallis","Jack Wallis","AU","4-4",["sneasler","arcanine-hisui","rillaboom","kingambit","froslass-mega","raichu-mega-y"],1,0,{"h":"Wally"}],[188,"nao-etoh","Nao Etoh","JP","4-4",["sneasler","excadrill","tyranitar-mega","corviknight","indeedee","salamence-mega"],1,0,{"h":"なつみ"}],[189,"luca-bradley","Luca Bradley","AU","4-4",["gardevoir-mega","rotom-heat","garchomp","sneasler","tyranitar-mega","indeedee-f"],1,0,{"h":"Duski"}],[190,"gabriel-novakov","Gabriel Novakov","AU","4-4",["milotic","grimmsnarl","rillaboom","raichu-mega-y","arcanine-hisui","lucario-mega-z"],1,0,{"h":"Gabriel"}],[191,"dallas-bertram","Dallas Bertram","AU","4-4",["indeedee","metagross-mega","sneasler","milotic","salamence-mega","arcanine-hisui"],1,0,{"h":"XigXag"}],[192,"alexander-daly","Alexander Daly","AU","4-4",["milotic","sneasler","rillaboom","raichu-mega-y","talonflame","gholdengo"],1,0,{"h":"Alex"}],[193,"jimmy-nguyen-au","Jimmy Nguyen","AU","4-4",["politoed","grimmsnarl","archaludon","golisopod-mega","farigiraf","charizard-mega-y"],1,0,{"h":"Voltora"}],[194,"athan-mallios","Athan Mallios","AU","4-4",["incineroar","golisopod-mega","whimsicott","staraptor-mega","rillaboom","farigiraf"],1,0,{"h":"RisingPhoenix002"}],[195,"yomith-piyasiri","Yomith Piyasiri","AU","4-4",["staraptor-mega","rillaboom","milotic","ceruledge","raichu-mega-y","gholdengo"],1,0,{"h":"DilliDong"}],[196,"leonardo-lewis","Leonardo Lewis","AU","4-4",["golisopod-mega","archaludon","farigiraf","swampert-mega","pelipper","rillaboom"],1,0,{"h":"Zee"}],[197,"cameron-upward","Cameron Upward","AU","4-4",["salamence-mega","rillaboom","gholdengo","raichu-mega-y","sneasler","arcanine-hisui"],1,0,{"h":"DaWizard"}],[198,"jeremy-shepherd","Jeremy Shepherd","AU","4-4",["gholdengo","incineroar","sneasler","gardevoir-mega","salamence-mega","indeedee"],1,0,{"h":"CremeCheesus"}],[199,"ryan-caldwell","Ryan Caldwell","AU","4-4",["raichu-mega-y","garchomp-mega-z","farigiraf","golisopod","incineroar","rillaboom"],1,0,{"h":"Ryan"}],[200,"chern-yean-sim","Chern Yean Sim","AU","4-4",["kingambit","rillaboom","basculegion","vivillon","gengar-mega","incineroar"],1,0,{"h":"cy"}],[201,"jonathan-tam","Jonathan Tam","AU","4-4",["golisopod-mega","milotic","sneasler","tyranitar-mega","chandelure","rillaboom"],1,0,{"h":"Memery"}],[202,"theodore-roubos","Theodore Roubos","AU","3-5",["raichu-mega-y","froslass-mega","arcanine-hisui","rillaboom","sneasler","volcarona"],1,0,{"h":"eyeless"}],[203,"brandon-hannan","Brandon Hannan","AU","3-5",["tyranitar-mega","salamence-mega","corviknight","incineroar","sinistcha","excadrill"],1,0,{"h":"Brandeeenie"}],[204,"liam-greenaway","Liam Greenaway","AU","3-5",["archaludon","pelipper","rillaboom","golisopod-mega","raichu-mega-y","dragapult"],1,0,{"h":"Zap"}],[205,"stuart-trainer","Stuart Trainer","AU","3-5",["corviknight","sneasler","excadrill","tyranitar-mega","salamence-mega","indeedee"],1,0,{"h":"Vandalex"}],[206,"ester-faulkner","Ester Faulkner","AU","3-5",["sneasler","rillaboom","gholdengo","raichu-mega-y","arcanine-hisui","salamence-mega"],1,0,{"h":"ester"}],[207,"liam-hackett","Liam Hackett","AU","3-3",["mawile-mega","indeedee-f","hatterene","camerupt-mega","gallade","armarouge"],1,0,{"h":"NPC McGee"}],[208,"wade-innes","Wade Innes","AU","3-5",["politoed","gengar-mega","incineroar","sableye","rillaboom","kangaskhan"],1,0,{"h":"el_flamingo"}],[209,"philip-nguyen","Philip Nguyen","AU","3-4",["basculegion","charizard-mega-y","gardevoir-mega","sneasler","indeedee-f","venusaur"],1,0,{"h":"PsychMeUp"}],[210,"chris-ward","Chris Ward","AU","3-5",["araquanid","vivillon","golisopod-mega","volcarona","kleavor","forretress"],1,0,{"h":"Lightning21"}],[211,"rafael-callou-de-morais-messias","Rafael Callou de Morais Messias","AU","3-4",["tyranitar-mega","salamence-mega","rillaboom","milotic","excadrill","gholdengo"],1,0,{"h":"Meota"}],[212,"emma-schot","Emma Schot","AU","3-5",["charizard-mega-y","grimmsnarl","golisopod-mega","pelipper","farigiraf","archaludon"],1,0,{"h":"Meera"}],[213,"damon-rodriguez","Damon Rodriguez","AU","3-5",["indeedee-f","staraptor-mega","armarouge","krookodile","gengar-mega","milotic"],1,0,{"h":"AWreos"}],[214,"alexander-o-hare","Alexander O'Hare","AU","3-5",["gardevoir-mega","sneasler","charizard-mega-y","basculegion","indeedee-f","kingambit"],1,0,{"h":"Aohare"}],[215,"zachary-rowe","Zachary Rowe","AU","3-5",["gardevoir-mega","indeedee-f","sneasler","salamence-mega","volcarona","gholdengo"],1,0,{"h":"ObZerd"}],[216,"galvin-hui","Galvin Hui","AU","3-5",["excadrill","indeedee","sneasler","tyranitar-mega","corviknight","delphox-mega"],1,0,{"h":"Huid"}],[217,"bonnie-locke","Bonnie Locke","AU","3-5",["salamence-mega","indeedee","excadrill","tyranitar-mega","corviknight","sneasler"],1,0,{"h":"Bonnie"}],[218,"seanvin-nugroho","Seanvin Nugroho","AU","3-5",["rillaboom","sneasler","basculegion","salamence-mega","kingambit","arcanine-hisui"],1,0,{"h":"Haxiom"}],[219,"kai-barker","Kai Barker","AU","3-5",["staraptor-mega","scovillain-mega","basculegion","archaludon","pelipper","garchomp"],1,0,{"h":"Kaiote"}],[220,"corey-penney","Corey Penney","AU","3-5",["farigiraf","archaludon","golisopod-mega","politoed","charizard-mega-y","grimmsnarl"],1,0,{"h":"Penney"}],[221,"sam-douglas","Sam Douglas","AU","3-5",["incineroar","sneasler","garchomp","metagross-mega","dragonite-mega","gholdengo"],1,0,{"h":"Chuckles"}],[222,"leah-page","Leah Page","AU","3-5",["gengar-mega","milotic","rillaboom","maushold","arcanine-hisui","hydreigon"],1,0,{"h":"Squelia"},[222,222],{"3":"maushold-four"}],[223,"andrew-mclean","Andrew McLean","AU","3-5",["salamence-mega","rillaboom","basculegion","delphox-mega","sneasler","kingambit"],1,0,{"h":"AMGaming04"}],[224,"deen-roussety","Deen Roussety","AU","3-5",["arcanine-hisui","raichu-mega-y","froslass-mega","kingambit","sneasler","rillaboom"],1,0,{"h":"Coco"}],[225,"zhongming-zhang","Zhongming Zhang","AU","3-5",["archaludon","rillaboom","vivillon","politoed","incineroar","gengar-mega"],1,0,{"h":"Ayaka"}],[226,"nicholas-woodhouse","Nicholas Woodhouse","AU","3-5",["sneasler","staraptor-mega","houndoom-mega","rillaboom","torkoal","whimsicott"],1,0,{"h":"Nick"}],[227,"david-hodgkins","David Hodgkins","AU","3-5",["basculegion","rillaboom","lucario-mega-z","incineroar","gholdengo","pelipper"],1,0,{"h":"Dave","cc":"GB"}],[228,"adam-lilliman","Adam Lilliman","AU","3-5",["indeedee","excadrill","rotom-heat","milotic","tyranitar-mega","sceptile-mega"],1,0,{"h":"Raptor"}],[229,"amelia-smith","Amelia Smith","AU","3-5",["dragapult","volcarona","raichu-mega-y","rillaboom","corviknight","milotic"],1,0,{"h":"LiliPond"}],[230,"nathan-murray","Nathan Murray","AU","3-5",["archaludon","charizard-mega-y","grimmsnarl","politoed","venusaur","golisopod-mega"],1,0,{"h":"nathan"}],[231,"ittai-waterson","Ittai Waterson","AU","3-5",["charizard-mega-y","sylveon","kingambit","garchomp","farigiraf","whimsicott"],1,0,{"h":"DingCilia"}],[232,"ryan-lederhose","Ryan Lederhose","AU","3-5",["rillaboom","gholdengo","raichu-mega-y","arcanine-hisui","sylveon","staraptor-mega"],1,0,{"h":"RyanVGC"}],[233,"lennex-drummond","Lennex Drummond","NZ","3-5",["baxcalibur","froslass-mega","arcanine-hisui","incineroar","sneasler","metagross-mega"],1,0,{"h":"Saraya"}],[234,"ronan-walker","Ronan Walker","AU","3-5",["vivillon","kleavor","golisopod-mega","heracross","volcarona","araquanid"],1,0,{"h":"Pabonulf"}],[235,"sulaimaan-olomi","Sulaimaan Olomi","AU","3-5",["primarina","rotom-heat","sceptile-mega","metagross-mega","dragonite","arcanine-hisui"],1,0,{"h":"CycloneVGC"}],[236,"james-booth","James Booth","AU","3-5",["rillaboom","sneasler","salamence-mega","excadrill","milotic","tyranitar-mega"],1,0,{"h":"Dragwald"}],[237,"dylan-koutsovasilis","Dylan Koutsovasilis","AU","3-5",["tyranitar-mega","whimsicott","incineroar","excadrill","primarina","gholdengo"],1,0,{"h":"Dylan"}],[238,"caden-blade","Caden Blade","AU","3-5",["sneasler","excadrill","indeedee","tyranitar-mega","milotic","salamence-mega"],1,0,{"h":"Caden"}],[239,"roman-grcic","Roman Grcic","AU","3-5",["lopunny-mega","kingambit","gardevoir-mega","sneasler","incineroar","indeedee-f"],1,0,{"h":"Ploybert"}],[240,"keenan-moffat","Keenan Moffat","AU","3-5",["indeedee","pawmot","metagross-mega","aerodactyl","ninetales-alola","scovillain-mega"],1,0,{"h":"Kebab"}],[241,"jarod-nguyen","Jarod Nguyen","AU","3-5",["arcanine-hisui","rillaboom","kingambit","sneasler","raichu-mega-y","froslass-mega"],1,0,{"h":"Jadod"}],[242,"jackson-mayberry","Jackson Mayberry","AU","3-5",["pelipper","starmie-mega","sneasler","indeedee-f","archaludon","gengar-mega"],1,0,{"h":"Jackson"}],[243,"kayla-stockwell","Kayla Stockwell","AU","3-5",["raichu-mega-y","farigiraf","delphox-mega","ninetales-alola","primarina","rillaboom"],1,0,{"h":"KayJai"}],[244,"izak-hethorn","Izak Hethorn","AU","3-5",["garchomp","aerodactyl-mega","charizard-mega-y","incineroar","kingambit","sylveon"],1,0,{"h":"Lox"}],[245,"thorin-mcdonald","THORIN MCDONALD","AU","3-5",["milotic","archaludon","politoed","conkeldurr","golisopod-mega","farigiraf"],1,0,{"h":"B3NK1"}],[246,"matthew-barron","Matthew Barron","AU","3-5",["floette-mega","charizard-mega-y","maushold","whimsicott","kingambit","garchomp"],1,0,{"h":"MattyB"},[246,246],{"2":"maushold-four"}],[247,"david-rodgers","David Rodgers","AU","3-5",["salamence-mega","absol-mega-z","milotic","ditto","rillaboom","gholdengo"],1,0,{"h":"Dave"}],[248,"alanah-swan","Alanah Swan","AU","3-5",["sneasler","hatterene","basculegion","indeedee-f","raichu-mega-y","camerupt-mega"],1,0,{"h":"LANA"}],[249,"jack-mackinnon","Jack Mackinnon","AU","3-5",["milotic","salamence-mega","sneasler","froslass-mega","gholdengo","rillaboom"],1,0,{"h":"Jetrayjack"}],[250,"matthew-lawson","Matthew Lawson","AU","3-5",["incineroar","kingambit","sneasler","rillaboom","salamence-mega","basculegion"],1,0,{"h":"Matt"}],[251,"jobe-mcdermott","Jobe McDermott","AU","3-5",["basculegion","kingambit","indeedee-f","whimsicott","charizard-mega-y","salamence-mega"],1,0,{"h":"swuvv"}],[252,"taya-wright","Taya Wright","AU","3-5",["ninetales-alola","floette-mega","rillaboom","lucario-mega-z","clefable","incineroar"],1,0,{"h":"Taya"}],[253,"natasha-pearson","Natasha Pearson","AU","3-5",["kingambit","rillaboom","arcanine-hisui","raichu-mega-y","sneasler","froslass-mega"],1,0,{"h":"Ryitra"}],[254,"corey-brown","Corey Brown","AU","3-5",["arcanine-hisui","staraptor-mega","rillaboom","milotic","gholdengo","raichu-mega-y"],1,0,{"h":"WesKT"}],[255,"khaaled-olomi","Khaaled Olomi","AU","3-5",["azumarill","sneasler","raichu-mega-x","tyranitar","salamence-mega","sinistcha"],1,0,{"h":"Knockout02"}],[256,"jett-azri","Jett Azri","AU","3-5",["zoroark-hisui","kommo-o","gardevoir-mega","indeedee-f","kingambit","incineroar"],1],[257,"jack-riley","Jack Riley","AU","3-5",["indeedee-f","golisopod-mega","basculegion","pelipper","gardevoir-mega","sneasler"],1,0,{"h":"BbFiggins"}],[258,"alexander-kusters","Alexander Kusters","AU","3-5",["glimmora","rillaboom","staraptor-mega","talonflame","basculegion","froslass-mega"],1,0,{"h":"Dmpik"}],[259,"jordan-ball","Jordan Ball","AU","3-5",["archaludon","gholdengo","swampert-mega","pawmot","salamence-mega","pelipper"],1,0,{"h":"Ballzy"}],[260,"ivyy-sloman","ivyy sloman","AU","3-5",["garchomp","indeedee-f","whimsicott","gardevoir-mega","meowscarada","sneasler"],1,0,{"h":"ivyy"}],[261,"aiden-lafferty","Aiden Lafferty","AU","3-5",["staraptor-mega","gholdengo","rillaboom","volcarona","froslass-mega","primarina"],1,0,{"h":"Kelfling"}],[262,"brock-mcdonald","Brock McDonald","AU","2-4",["tyranitar-mega","sneasler","milotic","froslass-mega","indeedee","excadrill"],1,0,{"h":"Zenex"}],[263,"ryan-buck","Ryan Buck","AU","2-5",["raichu-mega-y","arcanine-hisui","sylveon","gholdengo","rillaboom","dragonite-mega"],1,0,{"h":"Buckshot"}],[264,"clayton-ahon","Clayton Ahon","AU","2-4",["hatterene","farigiraf","incineroar","mawile-mega","torkoal","indeedee-f"],1,0,{"h":"Volcarona"}],[265,"ben-alexander","Ben Alexander","AU","2-4",["absol-mega-z","floette-mega","rillaboom","incineroar","sneasler","gholdengo"],1,0,{"h":"Ben"}],[266,"stuart-rutherford","Stuart Rutherford","AU","2-4",["sneasler","gholdengo","incineroar","floette-mega","rillaboom","raichu-mega-y"],1,0,{"h":"Stuart"}],[267,"anthony-mcmullen","Anthony McMullen","AU","2-5",["tyranitar-mega","gholdengo","excadrill","rillaboom","salamence-mega","milotic"],1,0,{"h":"TwoTapTony"}],[268,"leah-lynn","Leah Lynn","AU","2-3",["salamence-mega","sylveon","raichu-mega-y","rillaboom","gholdengo","arcanine-hisui"],1,0,{"h":"Melty"}],[269,"kayla-brennan","Kayla Brennan","AU","2-4",["gholdengo","rillaboom","raichu-mega-y","sylveon","arcanine-hisui","staraptor-mega"],1,0,{"h":"Kayla"}],[270,"lachlain-fitzgerald","Lachlain Fitzgerald","AU","2-4",["clefable","meganium-mega","volcarona","swampert-mega","pelipper","archaludon"],1,0,{"h":"Qalumn"}],[271,"david-park","David Park","AU","2-6",["salamence-mega","pincurchin","raichu-alola","archaludon","decidueye-hisui","pelipper"],1,0,{"h":"Dr Cow"}],[272,"xicheng-pan","Xicheng Pan","CN","2-4",["arcanine-hisui","rillaboom","salamence-mega","raichu-mega-y","gholdengo","sylveon"],1,0,{"h":"Jendo"}],[273,"daniel-attwell","Daniel Attwell","AU","2-4",["grimmsnarl","metagross-mega","kleavor","primarina","talonflame","sneasler"],1,0,{"h":"dan"}],[274,"aaron-penny","Aaron Penny","AU","2-6",["basculegion","garchomp-mega-z","rillaboom","lucario-mega-z","incineroar","sneasler"],1,0,{"h":"DrManBeast"}],[275,"mason-burns","Mason Burns","AU","2-6",["rotom-wash","decidueye-hisui","metagross-mega","salamence","indeedee-f","chandelure"],1,0,{"h":"RedNed"}],[276,"april-jasper","April Jasper","NZ","2-6",["ceruledge","staraptor-mega","gholdengo","raichu-mega-y","milotic","rillaboom"],1,0,{"h":"Apricot"}],[277,"bayley-moore","Bayley Moore","AU","2-4",["sneasler","floette-mega","salamence-mega","kingambit","incineroar","rillaboom"],1,0,{"h":"o.k_"}],[278,"matthew-coldhill-smink","Matthew Coldhill-Smink","AU","2-6",["incineroar","sneasler","rillaboom","salamence-mega","farigiraf","mawile-mega"],1,0,{"h":"AussieMawile"}],[279,"liam-hogwood","Liam Hogwood","AU","2-6",["tyranitar","armarouge","indeedee-f","staraptor-mega","excadrill","whimsicott"],1,0,{"h":"MosisPtosis"}],[280,"dennis-lim","Dennis Lim","AU","2-6",["cofagrigus","ninetales-alola","meowscarada","sneasler","milotic","charizard-mega-y"],1,0,{"h":"DenkuVMU"}],[281,"benjamin-dean","Benjamin Dean","AU","2-6",["sneasler","kingambit","floette-mega","garchomp","pelipper","archaludon"],1,0,{"h":"Dhakos"}],[282,"joshua-moloney","Joshua Moloney","AU","2-6",["delphox-mega","glimmora","garchomp","whimsicott","kingambit","staraptor-mega"],1,0,{"h":"Necro"}],[283,"james-watts","James Watts","AU","2-6",["indeedee-f","basculegion-f","gardevoir-mega","rillaboom","staraptor-mega","arcanine-hisui"],1,0,{"h":"Sporks"}],[284,"kimi-siponen","Kimi Siponen","AU","2-4",["raichu-mega-y","rillaboom","salamence-mega","sylveon","arcanine-hisui","gholdengo"],1,0,{"h":"kimi"}],[285,"tom-hart","Tom Hart","AU","2-6",["incineroar","sinistcha","venusaur","charizard-mega-y","golisopod-mega","milotic"],1,0,{"h":"Jippping"}],[286,"nathan-soo","Nathan Soo","AU","2-6",["ninetales-alola","indeedee-f","sneasler","typhlosion-hisui","gardevoir-mega","gyarados-mega"],1,0,{"h":"Plantanary"}],[287,"olivia-schreurs","Olivia Schreurs","AU","2-6",["tyranitar-mega","excadrill","indeedee","salamence-mega","corviknight","sneasler"],1,0,{"h":"Livilin"}],[288,"dallas-mcgrady","Dallas McGrady","AU","2-6",["gholdengo","arcanine-hisui","kingambit","rillaboom","salamence-mega","raichu-mega-y"],1,0,{"h":"Parad0x"}],[289,"logan-courtney","Logan Courtney","AU","2-6",["salamence-mega","milotic","indeedee","gholdengo","tyranitar-mega","sneasler"],1,0,{"h":"Rocket"}],[290,"mitchell-huurdeman","Mitchell Huurdeman","AU","2-6",["archaludon","pelipper","farigiraf","sableye","swampert-mega","golisopod-mega"],1,0,{"h":"Mitchtastic"}],[291,"dane-tinworth","Dane Tinworth","AU","2-6",["meowscarada","staraptor-mega","whimsicott","delphox-mega","indeedee-f","torkoal"],1,0,{"h":"Tinez"}],[292,"justyn-cripps","Justyn Cripps","AU","2-6",["golisopod-mega","swampert","dragonite-mega","politoed","farigiraf","sneasler"],1,0,{"h":"Dracozard9"}],[293,"tyler-aitken","Tyler Aitken","AU","2-6",["kingambit","rillaboom","salamence-mega","floette-mega","arcanine-hisui","sneasler"],1,0,{"h":"DaAcorn"}],[294,"taj-clouten","Taj Clouten","AU","2-6",["raichu-mega-y","gholdengo","incineroar","milotic","garchomp","staraptor-mega"],1,0,{"h":"Static"}],[295,"darcy-willis","Darcy Willis","AU","2-6",["toxtricity","salamence-mega","rillaboom","whimsicott","incineroar","palafin"],1,0,{"h":"TeaBiscuit24"}],[296,"carlton-dobie","Carlton Dobie","AU","2-4",["milotic","indeedee","tyranitar-mega","sneasler","froslass-mega","excadrill"],1,0,{"h":"Shadowgames"}],[297,"ethan-regnart","Ethan Regnart","AU","2-6",["salamence-mega","rillaboom","arcanine-hisui","kingambit","sneasler","raichu-mega-y"],1,0,{"h":"SimpleDuke14830"}],[298,"peter-hulbert","Peter Hulbert","AU","2-6",["sableye","pyroar-mega","basculegion","tinkaton","floette-mega"],1,0,{"h":"Noonemous"}],[299,"esther-vale","Esther Vale","AU","2-6",["rillaboom","arcanine-hisui","golisopod-mega","salamence-mega","farigiraf","sylveon"],1,0,{"h":"Esther"}],[300,"max-machan","Max Machan","AU","2-6",["gardevoir-mega","golisopod-mega","indeedee-f","politoed","weavile","blaziken"],1,0,{"h":"FlexedParrot"}],[301,"patrick-connolly","Patrick Connolly","AU","2-6",["sinistcha","absol-mega-z","rillaboom","incineroar","floette-eternal","sneasler"],1,0,{"h":"Pat"}],[302,"isabella-verduci","Isabella Verduci","AU","2-6",["raichu-mega-y","rillaboom","kingambit","froslass-mega","arcanine-hisui","sneasler"],1,0,{"h":"Porkbun"}],[303,"tyson-mills","Tyson Mills","AU","2-4",["indeedee","armarouge","incineroar","hatterene","golisopod-mega","torkoal"],1,0,{"h":"Millzy"}],[304,"vivian-stocks","Vivian Stocks","AU","1-3",["gengar-mega","rillaboom","incineroar","politoed","archaludon","vivillon"],1,0,{"h":"V"}],[305,"lewis-yoshida","Lewis Yoshida","AU","1-3",["raichu-mega-y","rillaboom","arcanine-hisui","gholdengo","staraptor-mega","sylveon"],1,0,{"h":"Lewis"}],[306,"thomas-duggan","Thomas Duggan","AU","1-6",["charizard-mega-y","indeedee-f","tyranitar","milotic","gholdengo","salamence-mega"],1,0,{"h":"da_bomb_88"}],[307,"georgia-challoner","Georgia Challoner","AU","1-3",["kingambit","rillaboom","arcanine-hisui","froslass-mega","raichu-mega-y","sneasler"],1,0,{"h":"Chally"}],[308,"robert-holloway","Robert Holloway","AU","1-3",["tyranitar-mega","salamence-mega","basculegion","indeedee","excadrill","sneasler"],1,0,{"h":"Zartal"}],[309,"thomas-schneider","Thomas Schneider","AU","1-3",["sneasler","gholdengo","rillaboom","basculegion","salamence-mega","charizard-mega-y"],1,0,{"h":"Duck"}],[310,"riley-jones","Riley Jones","AU","1-5",["rillaboom","gholdengo","arcanine-hisui","sneasler","raichu-mega-y","salamence-mega"],1,0,{"h":"RMJ"}],[311,"jack-sturmer","Jack Sturmer","AU","1-4",["milotic","raichu-mega-y","salamence-mega","incineroar","rillaboom","sneasler"],1,0,{"h":"Jack"}],[312,"yun-zhao","Yun Zhao","CN","1-4",["gholdengo","arcanine-hisui","salamence-mega","rillaboom","sylveon","raichu-mega-y"],1,0,{"h":"z_y_"}],[313,"zhaochen-liang","Zhaochen Liang","CN","1-3",["rillaboom","salamence-mega","milotic","raichu-mega-y","gholdengo","arcanine-hisui"],1,0,{"h":"阳炎绫音"}],[314,"leo-grainger","Leo Grainger","AU","1-5",["sylveon","gholdengo","raichu-mega-y","staraptor-mega","incineroar","whimsicott"],1,0,{"h":"Nala"}],[315,"mitchell-pennisi","Mitchell Pennisi","AU","1-7",["pelipper","sneasler","golisopod-mega","rillaboom","incineroar","archaludon"],1,0,{"h":"Penny"}],[316,"lianna-wieden","Lianna Wieden","AU","1-7",["beedrill-mega","whimsicott","pelipper","archaludon","incineroar","sneasler"],1,0,{"h":"Lianna"}],[317,"christian-sciberras","Christian Sciberras","AU","1-7",["grimmsnarl","golisopod-mega","charizard-mega-y","archaludon","farigiraf","politoed"],1,0,{"h":"Sciberdog"}],[318,"mustafaa-olomi","Mustafaa Olomi","AU","1-7",["excadrill","staraptor-mega","milotic","volcarona","rillaboom","tyranitar"],1,0,{"h":"MUSTY"}],[319,"michael-garnsey","Michael Garnsey","AU","1-7",["raichu-mega-y","vivillon","gengar-mega","rillaboom","incineroar","politoed"],1,0,{"h":"Gengarnsey"}],[320,"radek-sciberras","Radek Sciberras","AU","1-7",["grimmsnarl","farigiraf","charizard-mega-y","politoed","golisopod-mega","archaludon"],1,0,{"h":"RadekBruv"}],[321,"royce-wong","Royce Wong","AU","1-7",["sableye-mega","morpeko","emolga","raichu-mega-y","mimikyu","maushold"],1,0,{"h":"YellowMice"},[321,321],{"5":"maushold-four"}],[322,"rinya-kobayashi","Rinya Kobayashi","JP","0-1",["basculegion","whimsicott","charizard-mega-y","kingambit","floette-mega","garchomp"],1,0,{"h":"R"}],[323,"ken-arnie-tulmo","Ken Arnie Tulmo","PH","0-3",["kingambit","basculegion","raichu-mega-y","meganium-mega","pelipper","farigiraf"],1,0,{"h":"mutationkrnl","cc":"AU"}],[324,"kai-macgowan","kai macgowan","AU","0-3",["armarouge","indeedee-f","incineroar","metagross-mega","lopunny-mega","milotic"],1,0,{"h":"kai"}],[325,"lachlan-farquharson","Lachlan Farquharson","AU","0-3",["tinkaton","incineroar","golisopod-mega","swampert-mega","kingambit","typhlosion-hisui"],1,0,{"h":"Lan"}],[326,"jai-robinson","Jai Robinson","AU","0-4",["sinistcha","incineroar","delphox-mega","pawmot","indeedee-f","blastoise-mega"],1,0,{"h":"Tano"}],[327,"bradley-burfield","Bradley Burfield","AU","0-8",["gholdengo","grimmsnarl","rillaboom","staraptor-mega","kangaskhan","garchomp"],1,0,{"h":"Burfy"}]]
+[
+  [
+    1,
+    "kiran-singh",
+    "Kiran Singh",
+    "AU",
+    "14-1",
+    [
+      "archaludon",
+      "pelipper",
+      "grimmsnarl",
+      "charizard-mega-y",
+      "garchomp-mega-z",
+      "venusaur"
+    ],
+    1,
+    0,
+    { "h": "Mev Lad" }
+  ],
+  [
+    2,
+    "haruki-sato",
+    "Haruki Sato",
+    "JP",
+    "12-3",
+    [
+      "floette-mega",
+      "kingambit",
+      "basculegion",
+      "rillaboom",
+      "salamence-mega",
+      "sneasler"
+    ],
+    1,
+    0,
+    { "h": "Newcon" }
+  ],
+  [
+    3,
+    "jude-gerard-lee-wei-cong",
+    "Jude Gerard Lee Wei Cong",
+    "SG",
+    "11-3",
+    [
+      "garchomp-mega",
+      "sneasler",
+      "floette-mega",
+      "incineroar",
+      "rillaboom",
+      "kingambit"
+    ],
+    1,
+    0,
+    { "h": "マギカウラ" }
+  ],
+  [
+    4,
+    "joshua-sutherland-smith",
+    "Joshua Sutherland-Smith",
+    "AU",
+    "11-3",
+    [
+      "sneasler",
+      "basculegion",
+      "floette-mega",
+      "archaludon",
+      "pelipper",
+      "incineroar"
+    ],
+    1,
+    0,
+    { "h": "Lleff" }
+  ],
+  [
+    5,
+    "matthew-henry",
+    "Matthew Henry",
+    "AU",
+    "11-2",
+    [
+      "rillaboom",
+      "gengar-mega",
+      "incineroar",
+      "kingambit",
+      "sneasler",
+      "floette-mega"
+    ],
+    1,
+    0,
+    { "h": "Matthew" }
+  ],
+  [
+    6,
+    "daniel-walker",
+    "Daniel walker",
+    "AU",
+    "10-3",
+    [
+      "salamence-mega",
+      "armarouge",
+      "sneasler",
+      "indeedee-f",
+      "politoed",
+      "archaludon"
+    ],
+    1,
+    0,
+    { "h": "pDaniel", "cn": "Daniel Walker" }
+  ],
+  [
+    7,
+    "keigo-tanizawa",
+    "Keigo Tanizawa",
+    "JP",
+    "10-3",
+    [
+      "kingambit",
+      "sneasler",
+      "garchomp-mega-z",
+      "floette-mega",
+      "rillaboom",
+      "volcarona"
+    ],
+    1,
+    0,
+    { "h": "たきあ" }
+  ],
+  [
+    8,
+    "daniel-quek",
+    "Daniel Quek",
+    "AU",
+    "10-3",
+    [
+      "archaludon",
+      "grimmsnarl",
+      "venusaur",
+      "pelipper",
+      "swampert-mega",
+      "charizard-mega-y"
+    ],
+    1,
+    0,
+    { "h": "Daniel" }
+  ],
+  [
+    9,
+    "scott-kennedy",
+    "Scott Kennedy",
+    "AU",
+    "9-3",
+    [
+      "sinistcha",
+      "mawile-mega",
+      "sableye",
+      "pelipper",
+      "swampert-mega",
+      "archaludon"
+    ],
+    1,
+    0,
+    { "h": "RoyKeen" }
+  ],
+  [
+    10,
+    "alfredo-chang-gonzalez",
+    "Alfredo Chang-Gonzalez",
+    "AU",
+    "9-3",
+    [
+      "delphox-mega",
+      "sneasler",
+      "kingambit",
+      "floette-mega",
+      "sinistcha",
+      "incineroar"
+    ],
+    1,
+    0,
+    { "h": "Chino" }
+  ],
+  [
+    11,
+    "aristo-wibowanto",
+    "Aristo Wibowanto",
+    "AU",
+    "9-3",
+    [
+      "indeedee",
+      "tyranitar-mega",
+      "excadrill",
+      "salamence-mega",
+      "corviknight",
+      "sneasler"
+    ],
+    1,
+    0,
+    { "h": "Ari" }
+  ],
+  [
+    12,
+    "diego-ferreira",
+    "Diego Ferreira",
+    "AU",
+    "8-3",
+    [
+      "armarouge",
+      "kingambit",
+      "torkoal",
+      "staraptor-mega",
+      "indeedee-f",
+      "glimmora-mega"
+    ],
+    1,
+    0,
+    { "h": "Diego" }
+  ],
+  [
+    13,
+    "yuya-tada",
+    "Yuya Tada",
+    "JP",
+    "8-3",
+    [
+      "basculegion",
+      "rillaboom",
+      "politoed",
+      "incineroar",
+      "gengar-mega",
+      "archaludon"
+    ],
+    1,
+    0,
+    { "h": "ノノミ" }
+  ],
+  [
+    14,
+    "william-pye",
+    "William Pye",
+    "AU",
+    "8-3",
+    [
+      "garchomp",
+      "kingambit",
+      "gengar-mega",
+      "incineroar",
+      "milotic",
+      "rillaboom"
+    ],
+    1,
+    0,
+    { "h": "William" }
+  ],
+  [
+    15,
+    "jeremy-cote",
+    "Jérémy Côté",
+    "CA",
+    "8-3",
+    [
+      "salamence-mega",
+      "sneasler",
+      "arcanine-hisui",
+      "milotic",
+      "metagross-mega",
+      "indeedee"
+    ],
+    1,
+    0,
+    { "h": "Kangourou" }
+  ],
+  [
+    16,
+    "elio-stone",
+    "Elio Stone",
+    "AU",
+    "8-3",
+    [
+      "basculegion",
+      "charizard-mega-y",
+      "kommo-o",
+      "glimmora-mega",
+      "whimsicott",
+      "indeedee"
+    ],
+    1,
+    0,
+    { "h": "Elio" }
+  ],
+  [
+    17,
+    "timothy-nurse",
+    "Timothy Nurse",
+    "AU",
+    "8-3",
+    [
+      "maushold",
+      "blastoise-mega",
+      "sinistcha",
+      "sneasler",
+      "delphox-mega",
+      "incineroar"
+    ],
+    1,
+    0,
+    { "h": "Comedier" }
+  ],
+  [
+    18,
+    "jamie-borenstein",
+    "Jamie Borenstein",
+    "AU",
+    "8-3",
+    [
+      "farigiraf",
+      "sylveon",
+      "whimsicott",
+      "garchomp",
+      "kingambit",
+      "charizard-mega-y"
+    ],
+    1,
+    0,
+    { "h": "Slim" }
+  ],
+  [
+    19,
+    "amelia-sedgman",
+    "Amelia Sedgman",
+    "AU",
+    "8-3",
+    [
+      "pelipper",
+      "archaludon",
+      "staraptor-mega",
+      "gholdengo",
+      "raichu-mega-y",
+      "rillaboom"
+    ],
+    1,
+    0,
+    { "h": "Zyroaria" }
+  ],
+  [
+    20,
+    "victor-iannelli",
+    "Victor Iannelli",
+    "AU",
+    "8-3",
+    [
+      "raichu-mega-y",
+      "gholdengo",
+      "rillaboom",
+      "staraptor-mega",
+      "ceruledge",
+      "milotic"
+    ],
+    1,
+    0,
+    { "h": "Victor" }
+  ],
+  [
+    21,
+    "christopher-gibson",
+    "Christopher Gibson",
+    "AU",
+    "8-3",
+    [
+      "ceruledge",
+      "baxcalibur-mega",
+      "rillaboom",
+      "volcarona",
+      "sneasler",
+      "kingambit"
+    ],
+    1,
+    0,
+    { "h": "Chris" }
+  ],
+  [
+    22,
+    "drew-bliss",
+    "Drew Bliss",
+    "AU",
+    "8-3",
+    [
+      "gengar-mega",
+      "pelipper",
+      "indeedee-f",
+      "starmie-mega",
+      "sneasler",
+      "archaludon"
+    ],
+    1,
+    0,
+    { "h": "Drew" }
+  ],
+  [
+    23,
+    "dylan-mak",
+    "Dylan Mak",
+    "AU",
+    "8-3",
+    [
+      "raichu-mega-y",
+      "ceruledge",
+      "gholdengo",
+      "rillaboom",
+      "milotic",
+      "staraptor-mega"
+    ],
+    1,
+    0,
+    { "h": "Mimi" }
+  ],
+  [
+    24,
+    "christian-mossati",
+    "Christian Mossati",
+    "AU",
+    "8-3",
+    [
+      "incineroar",
+      "floette-mega",
+      "sinistcha",
+      "sneasler",
+      "kingambit",
+      "delphox-mega"
+    ],
+    1,
+    0,
+    { "h": "KingOfYee" }
+  ],
+  [
+    25,
+    "lewis-tan",
+    "Lewis Tan",
+    "AU",
+    "8-3",
+    [
+      "pelipper",
+      "garchomp-mega-z",
+      "charizard-mega-y",
+      "archaludon",
+      "venusaur",
+      "grimmsnarl"
+    ],
+    1,
+    0,
+    { "h": "Multi" }
+  ],
+  [
+    26,
+    "marco-tziavas",
+    "Marco Tziavas",
+    "AU",
+    "8-3",
+    [
+      "sneasler",
+      "salamence-mega",
+      "basculegion",
+      "kingambit",
+      "rillaboom",
+      "delphox-mega"
+    ],
+    1,
+    0,
+    { "h": "Marco" }
+  ],
+  [
+    27,
+    "liam-clarkson",
+    "Liam Clarkson",
+    "AU",
+    "8-3",
+    [
+      "archaludon",
+      "politoed",
+      "salamence-mega",
+      "scovillain-mega",
+      "espathra",
+      "incineroar"
+    ],
+    1,
+    0,
+    { "h": "Liam Clarkson" }
+  ],
+  [
+    28,
+    "jason-franks",
+    "Jason Franks",
+    "AU",
+    "8-3",
+    [
+      "sneasler",
+      "incineroar",
+      "delphox-mega",
+      "kingambit",
+      "floette-mega",
+      "sinistcha"
+    ],
+    1,
+    0,
+    { "h": "Gaeming" }
+  ],
+  [
+    29,
+    "caleb-wijesinha",
+    "Caleb Wijesinha",
+    "AU",
+    "8-3",
+    [
+      "kingambit",
+      "sinistcha",
+      "incineroar",
+      "sneasler",
+      "delphox-mega",
+      "floette-mega"
+    ],
+    1,
+    0,
+    { "h": "Wiji" }
+  ],
+  [
+    30,
+    "layla-montgomerie",
+    "Layla Montgomerie",
+    "AU",
+    "7-4",
+    [
+      "sneasler",
+      "kingambit",
+      "floette-mega",
+      "delphox-mega",
+      "sinistcha",
+      "incineroar"
+    ],
+    1,
+    0,
+    { "h": "Layla" }
+  ],
+  [
+    31,
+    "nicholas-mclean",
+    "Nicholas McLean",
+    "AU",
+    "7-4",
+    [
+      "rillaboom",
+      "metagross-mega",
+      "pelipper",
+      "incineroar",
+      "garchomp",
+      "lucario-mega-z"
+    ],
+    1,
+    0,
+    { "h": "TheSubSpace" }
+  ],
+  [
+    32,
+    "jivan-bhana",
+    "Jivan Bhana",
+    "NZ",
+    "7-4",
+    [
+      "lycanroc-dusk",
+      "kingambit",
+      "froslass-mega",
+      "rillaboom",
+      "blaziken-mega",
+      "baxcalibur"
+    ],
+    1,
+    0,
+    { "h": "LetherOCE" }
+  ],
+  [
+    33,
+    "keegan-wilson",
+    "Keegan Wilson",
+    "AU",
+    "7-4",
+    [
+      "metagross-mega",
+      "dragapult",
+      "milotic",
+      "altaria",
+      "arcanine-hisui",
+      "indeedee-f"
+    ],
+    1,
+    0,
+    { "h": "Keegan" }
+  ],
+  [
+    34,
+    "bailey-grist",
+    "Bailey Grist",
+    "AU",
+    "7-4",
+    [
+      "raichu-mega-y",
+      "gholdengo",
+      "staraptor-mega",
+      "ceruledge",
+      "rillaboom",
+      "milotic"
+    ],
+    1,
+    0,
+    { "h": "YuiGoggles" }
+  ],
+  [
+    35,
+    "balyn-wales-lewis",
+    "Balyn Wales-Lewis",
+    "AU",
+    "7-4",
+    [
+      "salamence-mega",
+      "arcanine-hisui",
+      "rillaboom",
+      "gholdengo",
+      "raichu-mega-y",
+      "milotic"
+    ],
+    1,
+    0,
+    { "h": "Defiant" }
+  ],
+  [
+    36,
+    "aiden-jamieson",
+    "Aiden Jamieson",
+    "AU",
+    "7-4",
+    [
+      "raichu-mega-y",
+      "kingambit",
+      "arcanine-hisui",
+      "sneasler",
+      "froslass-mega",
+      "rillaboom"
+    ],
+    1,
+    0,
+    { "h": "Long Legs" }
+  ],
+  [
+    37,
+    "nicholas-kan",
+    "Nicholas Kan",
+    "AU",
+    "7-4",
+    [
+      "incineroar",
+      "sneasler",
+      "kingambit",
+      "sinistcha",
+      "floette-mega",
+      "delphox-mega"
+    ],
+    1,
+    0,
+    { "h": "Nick" }
+  ],
+  [
+    38,
+    "mathew-trapp",
+    "Mathew Trapp",
+    "AU",
+    "7-4",
+    [
+      "arcanine-hisui",
+      "milotic",
+      "metagross-mega",
+      "sneasler",
+      "indeedee",
+      "salamence-mega"
+    ],
+    1,
+    0,
+    { "h": "Mat" }
+  ],
+  [
+    39,
+    "jonathan-clarke",
+    "Jonathan Clarke",
+    "AU",
+    "7-4",
+    [
+      "sylveon",
+      "rillaboom",
+      "gholdengo",
+      "arcanine-hisui",
+      "staraptor-mega",
+      "raichu-mega-y"
+    ],
+    1,
+    0,
+    { "h": "Jontino" }
+  ],
+  [
+    40,
+    "ashton-halvey",
+    "Ashton Halvey",
+    "AU",
+    "7-4",
+    [
+      "ceruledge",
+      "staraptor-mega",
+      "raichu-mega-y",
+      "gholdengo",
+      "milotic",
+      "rillaboom"
+    ],
+    1,
+    0,
+    { "h": "asht9nn" }
+  ],
+  [
+    41,
+    "joel-fink",
+    "Joel Fink",
+    "AU",
+    "7-4",
+    [
+      "kingambit",
+      "garchomp",
+      "farigiraf",
+      "whimsicott",
+      "sylveon",
+      "charizard-mega-y"
+    ],
+    1,
+    0,
+    { "h": "Biggles" }
+  ],
+  [
+    42,
+    "matthew-robinson",
+    "Matthew Robinson",
+    "AU",
+    "7-4",
+    [
+      "sneasler",
+      "floette-mega",
+      "delphox-mega",
+      "incineroar",
+      "sinistcha",
+      "kingambit"
+    ],
+    1,
+    0,
+    { "h": "Chevski" }
+  ],
+  [
+    43,
+    "emery-joseph",
+    "Emery Joseph",
+    "AU",
+    "6-5",
+    [
+      "incineroar",
+      "lucario-mega-z",
+      "rillaboom",
+      "blastoise",
+      "gengar-mega",
+      "weavile"
+    ],
+    1,
+    0,
+    { "h": "Parrotboy" }
+  ],
+  [
+    44,
+    "alex-driml",
+    "Alex Driml",
+    "AU",
+    "6-5",
+    [
+      "empoleon",
+      "tsareena",
+      "garchomp",
+      "charizard-mega-y",
+      "wyrdeer",
+      "aerodactyl"
+    ],
+    1,
+    0,
+    { "h": "Busalonium" }
+  ],
+  [
+    45,
+    "douglas-mathrick",
+    "Douglas Mathrick",
+    "AU",
+    "6-5",
+    [
+      "lucario-mega-z",
+      "infernape",
+      "rillaboom",
+      "archaludon",
+      "baxcalibur-mega",
+      "politoed"
+    ],
+    1,
+    0,
+    { "h": "Ayame" }
+  ],
+  [
+    46,
+    "riley-hackwill",
+    "Riley Hackwill",
+    "AU",
+    "6-5",
+    [
+      "ceruledge",
+      "rillaboom",
+      "kommo-o",
+      "froslass-mega",
+      "excadrill",
+      "milotic"
+    ],
+    1,
+    0,
+    { "h": "Okayish Fish" }
+  ],
+  [
+    47,
+    "liam-shorter",
+    "Liam Shorter",
+    "AU",
+    "6-4",
+    [
+      "gholdengo",
+      "arcanine-hisui",
+      "sneasler",
+      "rillaboom",
+      "salamence-mega",
+      "kingambit"
+    ],
+    1,
+    0,
+    { "h": "Liam" }
+  ],
+  [
+    48,
+    "dimitri-koziaris",
+    "Dimitri Koziaris",
+    "AU",
+    "5-3",
+    [
+      "archaludon",
+      "politoed",
+      "garchomp-mega-z",
+      "rillaboom",
+      "farigiraf",
+      "golisopod-mega"
+    ],
+    1,
+    0,
+    { "h": "DimtheSim" }
+  ],
+  [
+    49,
+    "jade-hyde",
+    "jade hyde",
+    "AU",
+    "5-3",
+    [
+      "sneasler",
+      "salamence-mega",
+      "gholdengo",
+      "rillaboom",
+      "kingambit",
+      "arcanine-hisui"
+    ],
+    1,
+    0,
+    { "h": "jade" }
+  ],
+  [
+    50,
+    "zhuoran-liu",
+    "Zhuoran Liu",
+    "AU",
+    "5-3",
+    [
+      "floette-mega",
+      "gholdengo",
+      "rillaboom",
+      "salamence-mega",
+      "basculegion",
+      "incineroar"
+    ],
+    1,
+    0,
+    { "h": "比企谷海玲" }
+  ],
+  [
+    51,
+    "ben-madigan",
+    "Ben Madigan",
+    "AU",
+    "5-3",
+    [
+      "meowstic-mega",
+      "kingambit",
+      "kommo-o",
+      "charizard-mega-y",
+      "indeedee",
+      "sneasler"
+    ],
+    1,
+    0,
+    { "h": "Maddo" }
+  ],
+  [
+    52,
+    "samuel-moore",
+    "Samuel Moore",
+    "US",
+    "5-3",
+    [
+      "sneasler",
+      "froslass-mega",
+      "gliscor",
+      "archaludon",
+      "swampert-mega",
+      "pelipper"
+    ],
+    1,
+    0,
+    { "h": "Patrat Soup" }
+  ],
+  [
+    53,
+    "dicky-nicholas",
+    "Dicky Nicholas",
+    "ID",
+    "5-3",
+    [
+      "dragapult",
+      "milotic",
+      "gengar-mega",
+      "staraptor-mega",
+      "armarouge",
+      "indeedee-f"
+    ],
+    1,
+    0,
+    { "h": "Nicholas" }
+  ],
+  [
+    54,
+    "bangyu-tao",
+    "Bangyu Tao",
+    "CN",
+    "5-3",
+    [
+      "salamence-mega",
+      "sneasler",
+      "tyranitar-mega",
+      "indeedee",
+      "excadrill",
+      "corviknight"
+    ],
+    1,
+    0,
+    { "h": "爱管侍管爱我" }
+  ],
+  [
+    55,
+    "yuan-ming-chiu",
+    "Yuan Ming Chiu",
+    "TW",
+    "5-3",
+    [
+      "incineroar",
+      "sneasler",
+      "blastoise-mega",
+      "maushold",
+      "delphox-mega",
+      "sinistcha"
+    ],
+    1,
+    0,
+    { "h": "circle" },
+    [55, 55],
+    { "3": "maushold-four" }
+  ],
+  [
+    56,
+    "yoav-reuven",
+    "Yoav Reuven",
+    "AU",
+    "5-3",
+    [
+      "rillaboom",
+      "floette-mega",
+      "garchomp",
+      "raichu-mega-y",
+      "incineroar",
+      "gholdengo"
+    ],
+    1,
+    0,
+    { "h": "Cloud" }
+  ],
+  [
+    57,
+    "sam-grifa",
+    "Sam Grifa",
+    "AU",
+    "5-3",
+    [
+      "volcarona",
+      "rillaboom",
+      "kingambit",
+      "raichu-mega-y",
+      "glimmora-mega",
+      "dragapult"
+    ],
+    1,
+    0,
+    { "h": "Sam" }
+  ],
+  [
+    58,
+    "william-mcclelland",
+    "William McClelland",
+    "AU",
+    "5-3",
+    [
+      "vivillon",
+      "archaludon",
+      "rillaboom",
+      "incineroar",
+      "gengar-mega",
+      "politoed"
+    ],
+    1,
+    0,
+    { "h": "WillManiac" }
+  ],
+  [
+    59,
+    "darcy-smith",
+    "Darcy Smith",
+    "AU",
+    "5-3",
+    [
+      "indeedee-f",
+      "arcanine-hisui",
+      "raichu-mega-y",
+      "gholdengo",
+      "altaria",
+      "staraptor-mega"
+    ],
+    1,
+    0,
+    { "h": "Darcy" }
+  ],
+  [
+    60,
+    "joji-kaieda",
+    "Joji Kaieda",
+    "AU",
+    "5-3",
+    [
+      "salamence-mega",
+      "kingambit",
+      "rillaboom",
+      "floette-mega",
+      "sneasler",
+      "basculegion"
+    ],
+    1,
+    0,
+    { "h": "S" }
+  ],
+  [
+    61,
+    "karlos-aquino",
+    "Karlos Aquino",
+    "PH",
+    "5-3",
+    [
+      "milotic",
+      "excadrill",
+      "gholdengo",
+      "rillaboom",
+      "salamence-mega",
+      "tyranitar-mega"
+    ],
+    1,
+    0,
+    { "h": "kr11y" }
+  ],
+  [
+    62,
+    "andy-brophy",
+    "Andy Brophy",
+    "AU",
+    "5-3",
+    [
+      "farigiraf",
+      "politoed",
+      "rillaboom",
+      "archaludon",
+      "garchomp-mega-z",
+      "golisopod-mega"
+    ],
+    1,
+    0,
+    { "h": "a b" }
+  ],
+  [
+    63,
+    "timothy-lee",
+    "Timothy Lee",
+    "AU",
+    "5-3",
+    [
+      "farigiraf",
+      "politoed",
+      "golisopod-mega",
+      "archaludon",
+      "grimmsnarl",
+      "charizard-mega-y"
+    ],
+    1,
+    0,
+    { "h": "tztimlee" }
+  ],
+  [
+    64,
+    "marshall-trinkler",
+    "Marshall Trinkler",
+    "AU",
+    "5-3",
+    [
+      "arcanine-hisui",
+      "raichu-mega-y",
+      "rillaboom",
+      "gholdengo",
+      "staraptor-mega",
+      "sylveon"
+    ],
+    1,
+    0,
+    { "h": "Marshy" }
+  ],
+  [
+    65,
+    "sam-aitken",
+    "Sam Aitken",
+    "US",
+    "5-3",
+    [
+      "rillaboom",
+      "gholdengo",
+      "salamence-mega",
+      "arcanine-hisui",
+      "raichu-mega-y",
+      "sneasler"
+    ],
+    1,
+    0,
+    { "h": "Shrub" }
+  ],
+  [
+    66,
+    "rielly-chambers",
+    "Rielly Chambers",
+    "AU",
+    "5-3",
+    [
+      "arcanine-hisui",
+      "kingambit",
+      "sneasler",
+      "rillaboom",
+      "basculegion",
+      "salamence-mega"
+    ],
+    1,
+    0,
+    { "h": "Cursiffe" }
+  ],
+  [
+    67,
+    "david-gillett",
+    "David Gillett",
+    "AU",
+    "5-3",
+    [
+      "kingambit",
+      "sneasler",
+      "basculegion",
+      "rillaboom",
+      "salamence-mega",
+      "charizard-mega-y"
+    ],
+    1,
+    0,
+    { "h": "Asuka" }
+  ],
+  [
+    68,
+    "jackson-bell",
+    "Jackson Bell",
+    "AU",
+    "5-3",
+    [
+      "milotic",
+      "incineroar",
+      "sneasler",
+      "raichu-mega-y",
+      "delphox-mega",
+      "rillaboom"
+    ],
+    1,
+    0,
+    { "h": "Sulu" }
+  ],
+  [
+    69,
+    "sam-pandelis",
+    "Sam Pandelis",
+    "AU",
+    "5-3",
+    [
+      "indeedee",
+      "salamence-mega",
+      "excadrill",
+      "tyranitar-mega",
+      "sneasler",
+      "corviknight"
+    ],
+    1,
+    0,
+    { "h": "Misaka" }
+  ],
+  [
+    70,
+    "chloe-bourke",
+    "Chloe Bourke",
+    "AU",
+    "5-3",
+    [
+      "kleavor",
+      "dragonite-mega",
+      "delphox-mega",
+      "whimsicott",
+      "kingambit",
+      "garchomp"
+    ],
+    1,
+    0,
+    { "h": "Chloe" }
+  ],
+  [
+    71,
+    "matthew-mitchell",
+    "Matthew Mitchell",
+    "AU",
+    "5-3",
+    [
+      "clefable",
+      "gholdengo",
+      "floette-mega",
+      "garchomp-mega-z",
+      "incineroar",
+      "rillaboom"
+    ],
+    1,
+    0,
+    { "h": "Bahamate" }
+  ],
+  [
+    72,
+    "lily-dellow",
+    "Lily Dellow",
+    "NZ",
+    "5-3",
+    [
+      "golisopod-mega",
+      "rillaboom",
+      "pelipper",
+      "raichu-mega-y",
+      "dragapult",
+      "archaludon"
+    ],
+    1,
+    0,
+    { "h": "Lily" }
+  ],
+  [
+    73,
+    "thomas-marshall",
+    "Thomas Marshall",
+    "NZ",
+    "5-3",
+    [
+      "hydreigon",
+      "raichu-mega-y",
+      "metagross-mega",
+      "rillaboom",
+      "blaziken",
+      "indeedee"
+    ],
+    1,
+    0,
+    { "h": "Thomas" }
+  ],
+  [
+    74,
+    "aakash-gopidi",
+    "Aakash Gopidi",
+    "AU",
+    "5-3",
+    [
+      "sneasler",
+      "indeedee",
+      "corviknight",
+      "salamence-mega",
+      "tyranitar-mega",
+      "excadrill"
+    ],
+    1,
+    0,
+    { "h": "Madchips" }
+  ],
+  [
+    75,
+    "owen-morrison",
+    "Owen Morrison",
+    "AU",
+    "5-3",
+    [
+      "arcanine-hisui",
+      "gholdengo",
+      "raichu-mega-y",
+      "sylveon",
+      "rillaboom",
+      "staraptor-mega"
+    ],
+    1,
+    0,
+    { "h": "weno" }
+  ],
+  [
+    76,
+    "toby-kongmun",
+    "Toby Kongmun",
+    "AU",
+    "5-3",
+    [
+      "staraptor-mega",
+      "sylveon",
+      "rillaboom",
+      "gholdengo",
+      "arcanine-hisui",
+      "raichu-mega-y"
+    ],
+    1,
+    0,
+    { "h": "tibba" }
+  ],
+  [
+    77,
+    "iestyn-rush",
+    "Iestyn Rush",
+    "AU",
+    "5-3",
+    [
+      "ceruledge",
+      "rillaboom",
+      "staraptor-mega",
+      "hydreigon",
+      "raichu-mega-y",
+      "milotic"
+    ],
+    1,
+    0,
+    { "h": "DirtyLaundry" }
+  ],
+  [
+    78,
+    "simon-chan",
+    "Simon Chan",
+    "AU",
+    "5-3",
+    [
+      "torkoal",
+      "kingambit",
+      "staraptor-mega",
+      "indeedee-f",
+      "annihilape",
+      "armarouge"
+    ],
+    1,
+    0,
+    { "h": "Slaymin" }
+  ],
+  [
+    79,
+    "ziyue-xiong-cn",
+    "Ziyue Xiong",
+    "CN",
+    "5-3",
+    [
+      "archaludon",
+      "politoed",
+      "swampert-mega",
+      "gengar-mega",
+      "rillaboom",
+      "incineroar"
+    ],
+    1,
+    0,
+    { "h": "w仔兽" }
+  ],
+  [
+    80,
+    "mike-barnes",
+    "Mike Barnes",
+    "AU",
+    "5-3",
+    [
+      "golisopod-mega",
+      "archaludon",
+      "charizard-mega-y",
+      "grimmsnarl",
+      "farigiraf",
+      "politoed"
+    ],
+    1,
+    0,
+    { "h": "Tauntastic" }
+  ],
+  [
+    81,
+    "lewis-o-malley",
+    "Lewis O’Malley",
+    "AU",
+    "5-3",
+    [
+      "gholdengo",
+      "pelipper",
+      "swampert-mega",
+      "pawmot",
+      "archaludon",
+      "salamence-mega"
+    ],
+    1,
+    0,
+    { "h": "Lewis" }
+  ],
+  [
+    82,
+    "pahul-singh",
+    "Pahul Singh",
+    "AU",
+    "5-3",
+    [
+      "gholdengo",
+      "staraptor-mega",
+      "rillaboom",
+      "arcanine-hisui",
+      "sylveon",
+      "raichu-mega-y"
+    ],
+    1,
+    0,
+    { "h": "miku snow" }
+  ],
+  [
+    83,
+    "jim-sullivan",
+    "Jim Sullivan",
+    "AU",
+    "5-3",
+    [
+      "overqwil",
+      "swampert-mega",
+      "archaludon",
+      "zoroark-hisui",
+      "charizard-mega-y",
+      "pelipper"
+    ],
+    1,
+    0,
+    { "h": "Jim Sullivan" }
+  ],
+  [
+    84,
+    "kynan-campbell",
+    "Kynan Campbell",
+    "AU",
+    "5-3",
+    [
+      "indeedee-f",
+      "pawmot",
+      "delphox-mega",
+      "sinistcha",
+      "incineroar",
+      "floette-mega"
+    ],
+    1,
+    0,
+    { "h": "Kcric" }
+  ],
+  [
+    85,
+    "aidan-siertsema",
+    "Aidan Siertsema",
+    "AU",
+    "5-3",
+    [
+      "arcanine-hisui",
+      "sylveon",
+      "hydreigon",
+      "gholdengo",
+      "staraptor-mega",
+      "raichu-mega-y"
+    ],
+    1,
+    0,
+    { "h": "Sayamama" }
+  ],
+  [
+    86,
+    "william-kewley",
+    "William Kewley",
+    "AU",
+    "5-3",
+    [
+      "staraptor-mega",
+      "gholdengo",
+      "rillaboom",
+      "raichu-mega-y",
+      "sylveon",
+      "arcanine-hisui"
+    ],
+    1,
+    0,
+    { "h": "will" }
+  ],
+  [
+    87,
+    "ned-nosek",
+    "Ned Nosek",
+    "AU",
+    "5-3",
+    [
+      "kommo-o",
+      "salamence-mega",
+      "metagross",
+      "charizard-mega-y",
+      "sneasler",
+      "tyranitar"
+    ],
+    1,
+    0,
+    { "h": "Zman" }
+  ],
+  [
+    88,
+    "jake-murray",
+    "Jake Murray",
+    "AU",
+    "5-3",
+    [
+      "tyranitar-mega",
+      "dragapult",
+      "steelix-mega",
+      "indeedee-f",
+      "sneasler",
+      "sinistcha"
+    ],
+    1,
+    0,
+    { "h": "Mettlem" }
+  ],
+  [
+    89,
+    "maya-pararajasingham",
+    "Maya Pararajasingham",
+    "AU",
+    "5-3",
+    [
+      "arcanine-hisui",
+      "kingambit",
+      "farigiraf",
+      "meganium-mega",
+      "sneasler",
+      "salamence-mega"
+    ],
+    1,
+    0,
+    { "h": "Maya" }
+  ],
+  [
+    90,
+    "nicholas-oswald",
+    "Nicholas Oswald",
+    "AU",
+    "5-3",
+    [
+      "kleavor",
+      "whimsicott",
+      "metagross-mega",
+      "kingambit",
+      "basculegion",
+      "raichu-mega-y"
+    ],
+    1,
+    0,
+    { "h": "kyoko" }
+  ],
+  [
+    91,
+    "jakob-margetts",
+    "Jakob Margetts",
+    "AU",
+    "5-3",
+    [
+      "basculegion",
+      "pelipper",
+      "golisopod-mega",
+      "archaludon",
+      "farigiraf",
+      "dragapult"
+    ],
+    1,
+    0,
+    { "h": "Lidorkork" }
+  ],
+  [
+    92,
+    "joshua-hoitink",
+    "Joshua Hoitink",
+    "AU",
+    "5-3",
+    [
+      "blaziken-mega",
+      "farigiraf",
+      "kingambit",
+      "primarina",
+      "rillaboom",
+      "torkoal"
+    ],
+    1,
+    0,
+    { "h": "Dark Slayer" }
+  ],
+  [
+    93,
+    "joseph-basso",
+    "Joseph Basso",
+    "AU",
+    "5-3",
+    [
+      "staraptor-mega",
+      "arcanine-hisui",
+      "gholdengo",
+      "rillaboom",
+      "sylveon",
+      "raichu-mega-y"
+    ],
+    1,
+    0,
+    { "h": "Joe" }
+  ],
+  [
+    94,
+    "jessica-bradley",
+    "Jessica Bradley",
+    "AU",
+    "5-3",
+    [
+      "grimmsnarl",
+      "archaludon",
+      "golisopod-mega",
+      "farigiraf",
+      "politoed",
+      "charizard-mega-y"
+    ],
+    1,
+    0,
+    { "h": "JessdittaTTV" }
+  ],
+  [
+    95,
+    "billy-stanley",
+    "Billy Stanley",
+    "AU",
+    "5-3",
+    [
+      "ceruledge",
+      "staraptor-mega",
+      "raichu-mega-y",
+      "milotic",
+      "rillaboom",
+      "gholdengo"
+    ],
+    1,
+    0,
+    { "h": "Chilbo" }
+  ],
+  [
+    96,
+    "jack-pallas",
+    "Jack Pallas",
+    "AU",
+    "5-3",
+    [
+      "raichu-mega-y",
+      "gholdengo",
+      "rillaboom",
+      "salamence-mega",
+      "sylveon",
+      "arcanine-hisui"
+    ],
+    1,
+    0,
+    { "h": "Jack" }
+  ],
+  [
+    97,
+    "blake-bollen",
+    "Blake Bollen",
+    "AU",
+    "5-3",
+    [
+      "camerupt-mega",
+      "farigiraf",
+      "indeedee-f",
+      "hatterene",
+      "incineroar",
+      "kingambit"
+    ],
+    1,
+    0,
+    { "h": "Balake" }
+  ],
+  [
+    98,
+    "cameron-mcheyzer",
+    "Cameron McHeyzer",
+    "AU",
+    "5-3",
+    [
+      "raichu-mega-y",
+      "incineroar",
+      "vanilluxe",
+      "corviknight",
+      "tyranitar",
+      "garchomp-mega"
+    ],
+    1,
+    0,
+    { "h": "Sachi" }
+  ],
+  [
+    99,
+    "jesse-beard",
+    "Jesse Beard",
+    "AU",
+    "5-3",
+    [
+      "farigiraf",
+      "archaludon",
+      "grimmsnarl",
+      "politoed",
+      "salamence-mega",
+      "golisopod-mega"
+    ],
+    1,
+    0,
+    { "h": "Jesso" }
+  ],
+  [
+    100,
+    "patrick-blainey",
+    "Patrick Blainey",
+    "AU",
+    "5-3",
+    [
+      "salamence-mega",
+      "milotic",
+      "arcanine-hisui",
+      "sneasler",
+      "rillaboom",
+      "gholdengo"
+    ],
+    1,
+    0,
+    { "h": "Pat" }
+  ],
+  [
+    101,
+    "sofia-grcic",
+    "sofia grcic",
+    "AU",
+    "5-3",
+    [
+      "salamence-mega",
+      "delphox-mega",
+      "rillaboom",
+      "kingambit",
+      "sneasler",
+      "farigiraf"
+    ],
+    1,
+    0,
+    { "h": "sosadog" }
+  ],
+  [
+    102,
+    "lydia-bone",
+    "LYDIA BONE",
+    "NZ",
+    "5-3",
+    [
+      "indeedee",
+      "sneasler",
+      "tyranitar-mega",
+      "corviknight",
+      "excadrill",
+      "salamence-mega"
+    ],
+    1,
+    0,
+    { "h": "Red" }
+  ],
+  [
+    103,
+    "jarvis-eayrs",
+    "Jarvis Eayrs",
+    "AU",
+    "5-3",
+    [
+      "pelipper",
+      "swampert-mega",
+      "gengar-mega",
+      "archaludon",
+      "incineroar",
+      "rillaboom"
+    ],
+    1,
+    0,
+    { "h": "Yak" }
+  ],
+  [
+    104,
+    "ryan-miller",
+    "Ryan Miller",
+    "AU",
+    "5-3",
+    [
+      "camerupt-mega",
+      "indeedee-f",
+      "incineroar",
+      "farigiraf",
+      "kingambit",
+      "hatterene"
+    ],
+    1,
+    0,
+    { "h": "Dimplewisker" }
+  ],
+  [
+    105,
+    "brendan-wright",
+    "Brendan Wright",
+    "AU",
+    "5-3",
+    [
+      "garchomp",
+      "sneasler",
+      "venusaur-mega",
+      "rotom-wash",
+      "charizard-mega-y",
+      "gyarados"
+    ],
+    1,
+    0,
+    { "h": "ButtonBash" }
+  ],
+  [
+    106,
+    "darcy-mccarthy",
+    "Darcy McCarthy",
+    "AU",
+    "5-3",
+    [
+      "rillaboom",
+      "arcanine-hisui",
+      "raichu-mega-y",
+      "sneasler",
+      "salamence-mega",
+      "gholdengo"
+    ],
+    1,
+    0,
+    { "h": "Darcy" }
+  ],
+  [
+    107,
+    "benjamin-greenup",
+    "Benjamin Greenup",
+    "AU",
+    "5-3",
+    [
+      "rillaboom",
+      "milotic",
+      "sneasler",
+      "baxcalibur-mega",
+      "volcarona",
+      "absol-mega-z"
+    ],
+    1,
+    0,
+    { "h": "Zard" }
+  ],
+  [
+    108,
+    "kensuke-sakata",
+    "Kensuke Sakata",
+    "JP",
+    "5-3",
+    [
+      "aerodactyl-mega",
+      "sylveon",
+      "garchomp",
+      "charizard-mega-y",
+      "farigiraf",
+      "kingambit"
+    ],
+    1,
+    0,
+    { "h": "アネモネ" }
+  ],
+  [
+    109,
+    "nicholas-franklin",
+    "Nicholas Franklin",
+    "AU",
+    "5-3",
+    [
+      "salamence-mega",
+      "sneasler",
+      "indeedee",
+      "excadrill",
+      "tyranitar-mega",
+      "gholdengo"
+    ],
+    1,
+    0,
+    { "h": "Icarus" }
+  ],
+  [
+    110,
+    "joshua-fitzhardy",
+    "Joshua Fitzhardy",
+    "AU",
+    "5-3",
+    [
+      "incineroar",
+      "basculegion",
+      "sneasler",
+      "salamence-mega",
+      "floette-mega",
+      "rillaboom"
+    ],
+    1,
+    0,
+    { "h": "enigma" }
+  ],
+  [
+    111,
+    "tasman-permezel",
+    "Tasman Permezel",
+    "AU",
+    "5-3",
+    [
+      "mawile-mega",
+      "rillaboom",
+      "pelipper",
+      "basculegion",
+      "archaludon",
+      "sneasler"
+    ],
+    1,
+    0,
+    { "h": "Taz" }
+  ],
+  [
+    112,
+    "david-shutlar",
+    "David Shutlar",
+    "AU",
+    "5-3",
+    [
+      "archaludon",
+      "politoed",
+      "gengar-mega",
+      "rillaboom",
+      "vivillon",
+      "incineroar"
+    ],
+    1,
+    0,
+    { "h": "Mr.Shu" }
+  ],
+  [
+    113,
+    "jayden-onion",
+    "Jayden Onion",
+    "AU",
+    "5-3",
+    [
+      "whimsicott",
+      "lopunny-mega",
+      "basculegion",
+      "floette-mega",
+      "incineroar",
+      "gholdengo"
+    ],
+    1,
+    0,
+    { "h": "Ocean" }
+  ],
+  [
+    114,
+    "cameron-calvert",
+    "Cameron Calvert",
+    "AU",
+    "5-3",
+    [
+      "salamence-mega",
+      "raichu-mega-y",
+      "gholdengo",
+      "arcanine-hisui",
+      "rillaboom",
+      "sneasler"
+    ],
+    1,
+    0,
+    { "h": "Aberforth" }
+  ],
+  [
+    115,
+    "guilherme-schilling",
+    "Guilherme Schilling",
+    "NZ",
+    "5-3",
+    [
+      "kommo-o",
+      "gengar-mega",
+      "rillaboom",
+      "ninetales-alola",
+      "incineroar",
+      "kingambit"
+    ],
+    1,
+    0,
+    { "h": "Gspm02" }
+  ],
+  [
+    116,
+    "ethan-page",
+    "Ethan Page",
+    "AU",
+    "5-3",
+    [
+      "vivillon",
+      "rillaboom",
+      "incineroar",
+      "politoed",
+      "archaludon",
+      "gengar-mega"
+    ],
+    1,
+    0,
+    { "h": "Ethanos" }
+  ],
+  [
+    117,
+    "jackson-loone",
+    "Jackson Loone",
+    "AU",
+    "5-3",
+    [
+      "staraptor-mega",
+      "ceruledge",
+      "gholdengo",
+      "raichu-mega-y",
+      "milotic",
+      "rillaboom"
+    ],
+    1,
+    0,
+    { "h": "Jackson Loone" }
+  ],
+  [
+    118,
+    "sky-konsti",
+    "Sky Konsti",
+    "AU",
+    "4-4",
+    [
+      "rillaboom",
+      "gholdengo",
+      "salamence-mega",
+      "excadrill",
+      "milotic",
+      "tyranitar-mega"
+    ],
+    1,
+    0,
+    { "h": "0riginal" }
+  ],
+  [
+    119,
+    "jeremy-hollas",
+    "Jeremy Hollas",
+    "AU",
+    "4-4",
+    [
+      "rillaboom",
+      "incineroar",
+      "swampert-mega",
+      "gengar-mega",
+      "pelipper",
+      "archaludon"
+    ],
+    1,
+    0,
+    { "h": "Jeremy" }
+  ],
+  [
+    120,
+    "wil-size",
+    "Wil Size",
+    "AU",
+    "4-4",
+    [
+      "indeedee-f",
+      "torkoal",
+      "gardevoir-mega",
+      "incineroar",
+      "sneasler",
+      "armarouge"
+    ],
+    1,
+    0,
+    { "h": "Statless" }
+  ],
+  [
+    121,
+    "ryan-chessum",
+    "Ryan Chessum",
+    "AU",
+    "4-4",
+    [
+      "gholdengo",
+      "raichu-mega-y",
+      "milotic",
+      "staraptor-mega",
+      "rillaboom",
+      "arcanine-hisui"
+    ],
+    1,
+    0,
+    { "h": "Chessnuts" }
+  ],
+  [
+    122,
+    "aris-katsikis",
+    "Aris Katsikis",
+    "AU",
+    "4-4",
+    [
+      "indeedee",
+      "excadrill",
+      "tyranitar-mega",
+      "sneasler",
+      "salamence-mega",
+      "corviknight"
+    ],
+    1,
+    0,
+    { "h": "Gurt", "cn": "Aris katsikis" }
+  ],
+  [
+    123,
+    "jack-presland",
+    "Jack Presland",
+    "AU",
+    "4-4",
+    [
+      "sylveon",
+      "charizard-mega-y",
+      "sneasler",
+      "rillaboom",
+      "pelipper",
+      "metagross-mega"
+    ],
+    1,
+    0,
+    { "h": "Nix" }
+  ],
+  [
+    124,
+    "thomas-dervan",
+    "Thomas Dervan",
+    "AU",
+    "4-4",
+    [
+      "grimmsnarl",
+      "rillaboom",
+      "golisopod-mega",
+      "pelipper",
+      "sneasler",
+      "kingambit"
+    ],
+    1,
+    0,
+    { "h": "Tigertomd" }
+  ],
+  [
+    125,
+    "zhengyuan-jin",
+    "Zhengyuan Jin",
+    "CN",
+    "4-4",
+    [
+      "kingambit",
+      "floette-mega",
+      "sinistcha",
+      "incineroar",
+      "delphox-mega",
+      "sneasler"
+    ],
+    1,
+    0,
+    { "h": "小原" }
+  ],
+  [
+    126,
+    "arvin-banerjee",
+    "Arvin Banerjee",
+    "AU",
+    "4-4",
+    [
+      "rillaboom",
+      "raichu-mega-y",
+      "sylveon",
+      "gholdengo",
+      "salamence-mega",
+      "arcanine-hisui"
+    ],
+    1,
+    0,
+    { "h": "Hsteriya" }
+  ],
+  [
+    127,
+    "luke-blundell",
+    "Luke Blundell",
+    "AU",
+    "4-4",
+    [
+      "gardevoir-mega",
+      "kommo-o",
+      "basculegion",
+      "pyroar-mega",
+      "whimsicott",
+      "indeedee-f"
+    ],
+    1,
+    0,
+    { "h": "Luke" }
+  ],
+  [
+    128,
+    "curtis-ridings",
+    "Curtis Ridings",
+    "AU",
+    "4-4",
+    [
+      "incineroar",
+      "kommo-o",
+      "gengar-mega",
+      "milotic",
+      "aerodactyl-mega",
+      "rillaboom"
+    ],
+    1,
+    0,
+    { "h": "Skalvern" }
+  ],
+  [
+    129,
+    "david-moad",
+    "David moad",
+    "AU",
+    "4-4",
+    [
+      "milotic",
+      "staraptor-mega",
+      "ceruledge",
+      "gholdengo",
+      "raichu-mega-y",
+      "rillaboom"
+    ],
+    1,
+    0,
+    { "h": "Moady" }
+  ],
+  [
+    130,
+    "edmund-wu",
+    "Edmund Wu",
+    "AU",
+    "4-4",
+    [
+      "ceruledge",
+      "rillaboom",
+      "raichu-mega-y",
+      "gholdengo",
+      "milotic",
+      "staraptor-mega"
+    ],
+    1,
+    0,
+    { "h": "Snake" }
+  ],
+  [
+    131,
+    "scott-sellers",
+    "Scott Sellers",
+    "AU",
+    "4-4",
+    [
+      "floette-mega",
+      "rillaboom",
+      "salamence-mega",
+      "gholdengo",
+      "incineroar",
+      "sneasler"
+    ],
+    1,
+    0,
+    { "h": "Scott" }
+  ],
+  [
+    132,
+    "nathaniel-spann",
+    "Nathaniel Spann",
+    "AU",
+    "4-4",
+    [
+      "incineroar",
+      "sneasler",
+      "basculegion",
+      "baxcalibur-mega",
+      "volcarona",
+      "rillaboom"
+    ],
+    1,
+    0,
+    { "h": "Nat" }
+  ],
+  [
+    133,
+    "root-kennedy",
+    "Root Kennedy",
+    "AU",
+    "4-4",
+    [
+      "golisopod-mega",
+      "armarouge",
+      "indeedee-f",
+      "pelipper",
+      "gardevoir-mega",
+      "sneasler"
+    ],
+    1,
+    0,
+    { "h": "Snug Spheal" }
+  ],
+  [
+    134,
+    "adam-naish",
+    "Adam Naish",
+    "AU",
+    "4-4",
+    [
+      "gholdengo",
+      "salamence-mega",
+      "tyranitar-mega",
+      "milotic",
+      "excadrill",
+      "rillaboom"
+    ],
+    1,
+    0,
+    { "h": "Adam" }
+  ],
+  [
+    135,
+    "murphy-hartzenberg",
+    "Murphy Hartzenberg",
+    "AU",
+    "4-4",
+    [
+      "rillaboom",
+      "basculegion",
+      "sneasler",
+      "metagross-mega",
+      "pelipper",
+      "archaludon"
+    ],
+    1,
+    0,
+    { "h": "Murphy" }
+  ],
+  [
+    136,
+    "angus-wood",
+    "Angus Wood",
+    "AU",
+    "4-4",
+    [
+      "incineroar",
+      "corviknight",
+      "indeedee-f",
+      "basculegion",
+      "gardevoir-mega",
+      "lopunny-mega"
+    ],
+    1,
+    0,
+    { "h": "Angus" }
+  ],
+  [
+    137,
+    "stephanie-rae",
+    "Stephanie Rae",
+    "AU",
+    "4-4",
+    [
+      "farigiraf",
+      "pelipper",
+      "incineroar",
+      "raichu-mega-y",
+      "golisopod-mega",
+      "kingambit"
+    ],
+    1,
+    0,
+    { "h": "Nameless" }
+  ],
+  [
+    138,
+    "jason-hookens",
+    "Jason Hookens",
+    "AU",
+    "4-4",
+    [
+      "rillaboom",
+      "runerigus",
+      "blaziken",
+      "milotic",
+      "salamence-mega",
+      "mawile-mega"
+    ],
+    1,
+    0,
+    { "h": "RickyT" }
+  ],
+  [
+    139,
+    "michael-price",
+    "Michael Price",
+    "AU",
+    "4-4",
+    [
+      "garchomp-mega-z",
+      "pincurchin",
+      "metagross-mega",
+      "talonflame",
+      "zoroark-hisui",
+      "sylveon"
+    ],
+    1,
+    0,
+    { "h": "Pricémæster" }
+  ],
+  [
+    140,
+    "finn-robertson",
+    "Finn Robertson",
+    "AU",
+    "4-4",
+    [
+      "volcarona",
+      "garchomp-mega-z",
+      "rillaboom",
+      "raichu-mega-y",
+      "gholdengo",
+      "milotic"
+    ],
+    1,
+    0,
+    { "h": "finiro" }
+  ],
+  [
+    141,
+    "patrick-harley",
+    "Patrick Harley",
+    "AU",
+    "4-4",
+    [
+      "rillaboom",
+      "staraptor-mega",
+      "raichu-mega-y",
+      "arcanine-hisui",
+      "sylveon",
+      "gholdengo"
+    ],
+    1,
+    0,
+    { "h": "Mane" }
+  ],
+  [
+    142,
+    "william-marshall",
+    "William Marshall",
+    "AU",
+    "4-4",
+    [
+      "rillaboom",
+      "excadrill",
+      "salamence-mega",
+      "sneasler",
+      "tyranitar-mega",
+      "gholdengo"
+    ],
+    1,
+    0,
+    { "h": "W1ll" }
+  ],
+  [
+    143,
+    "danielle-mansutti",
+    "Danielle Mansutti",
+    "AU",
+    "4-4",
+    [
+      "kingambit",
+      "raichu-mega-y",
+      "rillaboom",
+      "froslass-mega",
+      "sneasler",
+      "arcanine-hisui"
+    ],
+    1,
+    0,
+    { "h": "Poki" }
+  ],
+  [
+    144,
+    "luke-iuele",
+    "Luke Iuele",
+    "AU",
+    "4-4",
+    [
+      "rillaboom",
+      "raichu-mega-y",
+      "sylveon",
+      "gholdengo",
+      "staraptor-mega",
+      "arcanine-hisui"
+    ],
+    1,
+    0,
+    { "h": "Luke★" }
+  ],
+  [
+    145,
+    "cooper-harley",
+    "Cooper Harley",
+    "AU",
+    "4-4",
+    [
+      "archaludon",
+      "kingambit",
+      "meganium-mega",
+      "pelipper",
+      "basculegion",
+      "gholdengo"
+    ],
+    1,
+    0,
+    { "h": "Catmatman" }
+  ],
+  [
+    146,
+    "nakul-umashankar",
+    "Nakul Umashankar",
+    "AU",
+    "4-4",
+    [
+      "incineroar",
+      "gholdengo",
+      "floette-mega",
+      "rillaboom",
+      "sneasler",
+      "dragonite-mega"
+    ],
+    1,
+    0,
+    { "h": "Ravi" }
+  ],
+  [
+    147,
+    "isaac-haymes-montoya",
+    "Isaac Haymes-Montoya",
+    "AU",
+    "4-4",
+    [
+      "garchomp",
+      "toxapex",
+      "charizard-mega-y",
+      "dragapult",
+      "incineroar",
+      "farigiraf"
+    ],
+    1,
+    0,
+    { "h": "Genesis" }
+  ],
+  [
+    148,
+    "patrick-daglas",
+    "Patrick Daglas",
+    "AU",
+    "4-4",
+    [
+      "kommo-o",
+      "rillaboom",
+      "gholdengo",
+      "floette-mega",
+      "incineroar",
+      "raichu-mega-y"
+    ],
+    1,
+    0,
+    { "h": "patthew" }
+  ],
+  [
+    149,
+    "sam-badenach",
+    "Sam Badenach",
+    "AU",
+    "4-4",
+    [
+      "kingambit",
+      "delphox-mega",
+      "sneasler",
+      "incineroar",
+      "rillaboom",
+      "floette-mega"
+    ],
+    1,
+    0,
+    { "h": "badders" }
+  ],
+  [
+    150,
+    "samantha-kufel",
+    "Samantha Kufel",
+    "AU",
+    "4-4",
+    [
+      "milotic",
+      "raichu-mega-y",
+      "rillaboom",
+      "gholdengo",
+      "ceruledge",
+      "staraptor-mega"
+    ],
+    1,
+    0,
+    { "h": "Fennel" }
+  ],
+  [
+    151,
+    "alex-fawdon",
+    "Alex Fawdon",
+    "AU",
+    "4-4",
+    [
+      "palafin",
+      "farigiraf",
+      "hydrapple",
+      "tyranitar",
+      "golisopod-mega",
+      "arcanine-hisui"
+    ],
+    1,
+    0,
+    { "h": "Fosck" }
+  ],
+  [
+    152,
+    "jason-to",
+    "Jason To",
+    "AU",
+    "4-4",
+    [
+      "maushold",
+      "incineroar",
+      "archaludon",
+      "gengar-mega",
+      "politoed",
+      "rillaboom"
+    ],
+    1,
+    0,
+    { "h": "jquan" },
+    [152, 152],
+    { "0": "maushold-four" }
+  ],
+  [
+    153,
+    "joshua-dodds",
+    "Joshua Dodds",
+    "AU",
+    "4-4",
+    [
+      "rillaboom",
+      "incineroar",
+      "kingambit",
+      "salamence-mega",
+      "sneasler",
+      "milotic"
+    ],
+    1,
+    0,
+    { "h": "Joshua" }
+  ],
+  [
+    154,
+    "zac-sinclair",
+    "Zac Sinclair",
+    "AU",
+    "4-4",
+    [
+      "farigiraf",
+      "charizard-mega-y",
+      "grimmsnarl",
+      "archaludon",
+      "politoed",
+      "golisopod-mega"
+    ],
+    1,
+    0,
+    { "h": "Zac" }
+  ],
+  [
+    155,
+    "nathaniel-wells",
+    "Nathaniel Wells",
+    "AU",
+    "4-4",
+    [
+      "sneasler",
+      "tyranitar-mega",
+      "gholdengo",
+      "excadrill",
+      "salamence-mega",
+      "indeedee"
+    ],
+    1,
+    0,
+    { "h": "Nathaniel" }
+  ],
+  [
+    156,
+    "cayden-aitchison",
+    "Cayden Aitchison",
+    "AU",
+    "4-4",
+    [
+      "incineroar",
+      "gholdengo",
+      "floette-mega",
+      "rillaboom",
+      "sneasler",
+      "salamence-mega"
+    ],
+    1,
+    0,
+    { "h": "Champninja" }
+  ],
+  [
+    157,
+    "patricio-garcia-rey",
+    "Patricio Garcia Rey",
+    "AU",
+    "4-4",
+    [
+      "gallade",
+      "camerupt-mega",
+      "indeedee-f",
+      "armarouge",
+      "milotic",
+      "farigiraf"
+    ],
+    1,
+    0,
+    { "h": "Chizita" }
+  ],
+  [
+    158,
+    "dominic-pacaba",
+    "Dominic Pacaba",
+    "PH",
+    "4-4",
+    [
+      "arcanine-hisui",
+      "annihilape",
+      "salamence-mega",
+      "raichu-mega-y",
+      "rillaboom",
+      "gholdengo"
+    ],
+    1,
+    0,
+    { "h": "Mhybear" }
+  ],
+  [
+    159,
+    "ignatius-andrew-lee-koi-yin",
+    "Ignatius Andrew Lee Koi Yin",
+    "SG",
+    "4-4",
+    [
+      "rillaboom",
+      "ninetales-alola",
+      "basculegion",
+      "incineroar",
+      "garchomp-mega-z",
+      "volcarona"
+    ],
+    1
+  ],
+  [
+    160,
+    "chris-meikle",
+    "Chris Meikle",
+    "AU",
+    "4-4",
+    [
+      "raichu-mega-y",
+      "ninetales-alola",
+      "baxcalibur-mega",
+      "sneasler",
+      "incineroar",
+      "gholdengo"
+    ],
+    1,
+    0,
+    { "h": "Meiko41" }
+  ],
+  [
+    161,
+    "jordan-goggin",
+    "Jordan Goggin",
+    "AU",
+    "4-4",
+    [
+      "rillaboom",
+      "froslass-mega",
+      "gengar-mega",
+      "incineroar",
+      "kommo-o",
+      "swampert"
+    ],
+    1,
+    0,
+    { "h": "MrSchmoves" }
+  ],
+  [
+    162,
+    "matt-montemurro",
+    "Matt Montemurro",
+    "AU",
+    "4-4",
+    [
+      "tyranitar-mega",
+      "salamence-mega",
+      "excadrill",
+      "indeedee",
+      "sneasler",
+      "milotic"
+    ],
+    1,
+    0,
+    { "h": "Matt" }
+  ],
+  [
+    163,
+    "jake-zaffira",
+    "Jake Zaffira",
+    "AU",
+    "4-4",
+    [
+      "gardevoir-mega",
+      "indeedee-f",
+      "torkoal",
+      "armarouge",
+      "golisopod-mega",
+      "annihilape"
+    ],
+    1,
+    0,
+    { "h": "xScorpz" }
+  ],
+  [
+    164,
+    "oliver-macpherson",
+    "Oliver Macpherson",
+    "AU",
+    "4-4",
+    [
+      "volcarona",
+      "kommo-o",
+      "golisopod-mega",
+      "rillaboom",
+      "farigiraf",
+      "milotic"
+    ],
+    1,
+    0,
+    { "h": "Flick" }
+  ],
+  [
+    165,
+    "kevin-isaac",
+    "Kevin Isaac",
+    "AU",
+    "4-4",
+    [
+      "hatterene",
+      "farigiraf",
+      "indeedee-f",
+      "camerupt-mega",
+      "incineroar",
+      "kingambit"
+    ],
+    1,
+    0,
+    { "h": "Lord Kai" }
+  ],
+  [
+    166,
+    "patrick-buckley",
+    "Patrick Buckley",
+    "AU",
+    "4-4",
+    [
+      "arcanine-hisui",
+      "gholdengo",
+      "rillaboom",
+      "salamence-mega",
+      "hydreigon",
+      "sneasler"
+    ],
+    1,
+    0,
+    { "h": "Patrick" }
+  ],
+  [
+    167,
+    "nic-crawford",
+    "Nic Crawford",
+    "AU",
+    "4-4",
+    [
+      "rillaboom",
+      "floette-mega",
+      "sneasler",
+      "incineroar",
+      "gholdengo",
+      "raichu-mega-y"
+    ],
+    1,
+    0,
+    { "h": "Tiramisaurus" }
+  ],
+  [
+    168,
+    "matthew-tattersall",
+    "Matthew Tattersall",
+    "AU",
+    "4-4",
+    [
+      "charizard-mega-y",
+      "farigiraf",
+      "politoed",
+      "archaludon",
+      "golisopod-mega",
+      "grimmsnarl"
+    ],
+    1,
+    0,
+    { "h": "Matt" }
+  ],
+  [
+    169,
+    "john-talbot",
+    "John Talbot",
+    "AU",
+    "4-4",
+    [
+      "charizard-mega-y",
+      "gallade",
+      "armarouge",
+      "indeedee-f",
+      "golisopod-mega",
+      "hatterene"
+    ],
+    1,
+    0,
+    { "h": "JT" }
+  ],
+  [
+    170,
+    "jacob-dent",
+    "Jacob Dent",
+    "AU",
+    "4-4",
+    [
+      "indeedee",
+      "milotic",
+      "crabominable-mega",
+      "torkoal",
+      "houndoom-mega",
+      "sinistcha"
+    ],
+    1,
+    0,
+    { "h": "Gamer" }
+  ],
+  [
+    171,
+    "reynaldo-boles",
+    "Reynaldo Boles",
+    "AU",
+    "4-4",
+    [
+      "volcarona",
+      "rillaboom",
+      "sneasler",
+      "metagross-mega",
+      "garchomp-mega-z",
+      "incineroar"
+    ],
+    1,
+    0,
+    { "h": "Reynism" }
+  ],
+  [
+    172,
+    "fan-zhang",
+    "Fan Zhang",
+    "GB",
+    "4-4",
+    [
+      "sneasler",
+      "indeedee",
+      "tyranitar-mega",
+      "excadrill",
+      "corviknight",
+      "salamence-mega"
+    ],
+    1,
+    0,
+    { "h": "SHeart" }
+  ],
+  [
+    173,
+    "roman-carfi",
+    "Roman Carfi",
+    "AU",
+    "4-4",
+    [
+      "rillaboom",
+      "gholdengo",
+      "tauros-paldea-aqua",
+      "delphox-mega",
+      "sableye",
+      "floette-mega"
+    ],
+    1,
+    0,
+    { "h": "Blokot" }
+  ],
+  [
+    174,
+    "kevin-liou",
+    "Kevin Liou",
+    "AU",
+    "4-4",
+    [
+      "incineroar",
+      "sinistcha",
+      "delphox-mega",
+      "kingambit",
+      "sneasler",
+      "floette-mega"
+    ],
+    1,
+    0,
+    { "h": "StaleCoffee" }
+  ],
+  [
+    175,
+    "waeylin-pan",
+    "Waeylin Pan",
+    "AU",
+    "4-4",
+    [
+      "swampert-mega",
+      "grimmsnarl",
+      "archaludon",
+      "pelipper",
+      "charizard-mega-y",
+      "venusaur"
+    ],
+    1,
+    0,
+    { "h": "Saber" }
+  ],
+  [
+    176,
+    "rogan-gilbertson",
+    "Rogan Gilbertson",
+    "AU",
+    "4-4",
+    [
+      "gholdengo",
+      "milotic",
+      "incineroar",
+      "raichu-mega-y",
+      "staraptor-mega",
+      "rillaboom"
+    ],
+    1,
+    0,
+    { "h": "GilboGaming" }
+  ],
+  [
+    177,
+    "simon-carmichael",
+    "Simon Carmichael",
+    "AU",
+    "4-4",
+    [
+      "rillaboom",
+      "sneasler",
+      "salamence-mega",
+      "volcarona",
+      "raichu-mega-y",
+      "kingambit"
+    ],
+    1,
+    0,
+    { "h": "Vibe" }
+  ],
+  [
+    178,
+    "natchanon-teerarat",
+    "Natchanon Teerarat",
+    "AU",
+    "4-4",
+    [
+      "primarina",
+      "sneasler",
+      "dragonite-mega",
+      "indeedee",
+      "metagross-mega",
+      "incineroar"
+    ],
+    1,
+    0,
+    { "h": "Nonny" }
+  ],
+  [
+    179,
+    "teagan-macdonald",
+    "Teagan Macdonald",
+    "AU",
+    "4-4",
+    [
+      "milotic",
+      "rillaboom",
+      "kommo-o",
+      "gengar-mega",
+      "incineroar",
+      "gholdengo"
+    ],
+    1,
+    0,
+    { "h": "Karaikou" }
+  ],
+  [
+    180,
+    "dion-edelsten",
+    "Dion Edelsten",
+    "AU",
+    "4-4",
+    [
+      "staraptor-mega",
+      "raichu-mega-y",
+      "sylveon",
+      "arcanine-hisui",
+      "gholdengo",
+      "rillaboom"
+    ],
+    1,
+    0,
+    { "h": "FantasyDT" }
+  ],
+  [
+    181,
+    "lachlan-morrison",
+    "Lachlan Morrison",
+    "AU",
+    "4-4",
+    [
+      "excadrill",
+      "tyranitar-mega",
+      "indeedee",
+      "salamence-mega",
+      "sneasler",
+      "corviknight"
+    ],
+    1,
+    0,
+    { "h": "Kobold" }
+  ],
+  [
+    182,
+    "jarrod-rose",
+    "Jarrod Rose",
+    "AU",
+    "4-4",
+    [
+      "kingambit",
+      "salamence-mega",
+      "basculegion",
+      "sneasler",
+      "arcanine-hisui",
+      "rillaboom"
+    ],
+    1,
+    0,
+    { "h": "JarrodSR23" }
+  ],
+  [
+    183,
+    "dylan-bower",
+    "Dylan Bower",
+    "AU",
+    "4-4",
+    [
+      "gholdengo",
+      "incineroar",
+      "charizard-mega-y",
+      "rillaboom",
+      "garchomp",
+      "floette-mega"
+    ],
+    1,
+    0,
+    { "h": "FlyingLuigis" }
+  ],
+  [
+    184,
+    "nicholas-faulkner",
+    "Nicholas Faulkner",
+    "AU",
+    "4-4",
+    [
+      "rillaboom",
+      "farigiraf",
+      "sneasler",
+      "pelipper",
+      "golisopod-mega",
+      "basculegion"
+    ],
+    1,
+    0,
+    { "h": "Harp" }
+  ],
+  [
+    185,
+    "callum-te-wake",
+    "Callum Te Wake",
+    "AU",
+    "4-4",
+    [
+      "staraptor-mega",
+      "raichu-mega-y",
+      "milotic",
+      "gholdengo",
+      "rillaboom",
+      "ceruledge"
+    ],
+    1,
+    0,
+    { "h": "Cal" }
+  ],
+  [
+    186,
+    "aidan-campbell",
+    "Aidan Campbell",
+    "AU",
+    "4-4",
+    [
+      "glimmora-mega",
+      "volcarona",
+      "ninetales-alola",
+      "metagross-mega",
+      "pawmot",
+      "hydreigon"
+    ],
+    1,
+    0,
+    { "h": "Camps" }
+  ],
+  [
+    187,
+    "jack-wallis",
+    "Jack Wallis",
+    "AU",
+    "4-4",
+    [
+      "sneasler",
+      "arcanine-hisui",
+      "rillaboom",
+      "kingambit",
+      "froslass-mega",
+      "raichu-mega-y"
+    ],
+    1,
+    0,
+    { "h": "Wally" }
+  ],
+  [
+    188,
+    "nao-etoh",
+    "Nao Etoh",
+    "JP",
+    "4-4",
+    [
+      "sneasler",
+      "excadrill",
+      "tyranitar-mega",
+      "corviknight",
+      "indeedee",
+      "salamence-mega"
+    ],
+    1,
+    0,
+    { "h": "なつみ" }
+  ],
+  [
+    189,
+    "luca-bradley",
+    "Luca Bradley",
+    "AU",
+    "4-4",
+    [
+      "gardevoir-mega",
+      "rotom-heat",
+      "garchomp",
+      "sneasler",
+      "tyranitar-mega",
+      "indeedee-f"
+    ],
+    1,
+    0,
+    { "h": "Duski" }
+  ],
+  [
+    190,
+    "gabriel-novakov",
+    "Gabriel Novakov",
+    "AU",
+    "4-4",
+    [
+      "milotic",
+      "grimmsnarl",
+      "rillaboom",
+      "raichu-mega-y",
+      "arcanine-hisui",
+      "lucario-mega-z"
+    ],
+    1,
+    0,
+    { "h": "Gabriel" }
+  ],
+  [
+    191,
+    "dallas-bertram",
+    "Dallas Bertram",
+    "AU",
+    "4-4",
+    [
+      "indeedee",
+      "metagross-mega",
+      "sneasler",
+      "milotic",
+      "salamence-mega",
+      "arcanine-hisui"
+    ],
+    1,
+    0,
+    { "h": "XigXag" }
+  ],
+  [
+    192,
+    "alexander-daly",
+    "Alexander Daly",
+    "AU",
+    "4-4",
+    [
+      "milotic",
+      "sneasler",
+      "rillaboom",
+      "raichu-mega-y",
+      "talonflame",
+      "gholdengo"
+    ],
+    1,
+    0,
+    { "h": "Alex" }
+  ],
+  [
+    193,
+    "jimmy-nguyen-au",
+    "Jimmy Nguyen",
+    "AU",
+    "4-4",
+    [
+      "politoed",
+      "grimmsnarl",
+      "archaludon",
+      "golisopod-mega",
+      "farigiraf",
+      "charizard-mega-y"
+    ],
+    1,
+    0,
+    { "h": "Voltora" }
+  ],
+  [
+    194,
+    "athan-mallios",
+    "Athan Mallios",
+    "AU",
+    "4-4",
+    [
+      "incineroar",
+      "golisopod-mega",
+      "whimsicott",
+      "staraptor-mega",
+      "rillaboom",
+      "farigiraf"
+    ],
+    1,
+    0,
+    { "h": "RisingPhoenix002" }
+  ],
+  [
+    195,
+    "yomith-piyasiri",
+    "Yomith Piyasiri",
+    "AU",
+    "4-4",
+    [
+      "staraptor-mega",
+      "rillaboom",
+      "milotic",
+      "ceruledge",
+      "raichu-mega-y",
+      "gholdengo"
+    ],
+    1,
+    0,
+    { "h": "DilliDong" }
+  ],
+  [
+    196,
+    "leonardo-lewis",
+    "Leonardo Lewis",
+    "AU",
+    "4-4",
+    [
+      "golisopod-mega",
+      "archaludon",
+      "farigiraf",
+      "swampert-mega",
+      "pelipper",
+      "rillaboom"
+    ],
+    1,
+    0,
+    { "h": "Zee" }
+  ],
+  [
+    197,
+    "cameron-upward",
+    "Cameron Upward",
+    "AU",
+    "4-4",
+    [
+      "salamence-mega",
+      "rillaboom",
+      "gholdengo",
+      "raichu-mega-y",
+      "sneasler",
+      "arcanine-hisui"
+    ],
+    1,
+    0,
+    { "h": "DaWizard" }
+  ],
+  [
+    198,
+    "jeremy-shepherd",
+    "Jeremy Shepherd",
+    "AU",
+    "4-4",
+    [
+      "gholdengo",
+      "incineroar",
+      "sneasler",
+      "gardevoir-mega",
+      "salamence-mega",
+      "indeedee"
+    ],
+    1,
+    0,
+    { "h": "CremeCheesus" }
+  ],
+  [
+    199,
+    "ryan-caldwell",
+    "Ryan Caldwell",
+    "AU",
+    "4-4",
+    [
+      "raichu-mega-y",
+      "garchomp-mega-z",
+      "farigiraf",
+      "golisopod",
+      "incineroar",
+      "rillaboom"
+    ],
+    1,
+    0,
+    { "h": "Ryan" }
+  ],
+  [
+    200,
+    "chern-yean-sim",
+    "Chern Yean Sim",
+    "AU",
+    "4-4",
+    [
+      "kingambit",
+      "rillaboom",
+      "basculegion",
+      "vivillon",
+      "gengar-mega",
+      "incineroar"
+    ],
+    1,
+    0,
+    { "h": "cy" }
+  ],
+  [
+    201,
+    "jonathan-tam",
+    "Jonathan Tam",
+    "AU",
+    "4-4",
+    [
+      "golisopod-mega",
+      "milotic",
+      "sneasler",
+      "tyranitar-mega",
+      "chandelure",
+      "rillaboom"
+    ],
+    1,
+    0,
+    { "h": "Memery" }
+  ],
+  [
+    202,
+    "theodore-roubos",
+    "Theodore Roubos",
+    "AU",
+    "3-5",
+    [
+      "raichu-mega-y",
+      "froslass-mega",
+      "arcanine-hisui",
+      "rillaboom",
+      "sneasler",
+      "volcarona"
+    ],
+    1,
+    0,
+    { "h": "eyeless" }
+  ],
+  [
+    203,
+    "brandon-hannan",
+    "Brandon Hannan",
+    "AU",
+    "3-5",
+    [
+      "tyranitar-mega",
+      "salamence-mega",
+      "corviknight",
+      "incineroar",
+      "sinistcha",
+      "excadrill"
+    ],
+    1,
+    0,
+    { "h": "Brandeeenie" }
+  ],
+  [
+    204,
+    "liam-greenaway",
+    "Liam Greenaway",
+    "AU",
+    "3-5",
+    [
+      "archaludon",
+      "pelipper",
+      "rillaboom",
+      "golisopod-mega",
+      "raichu-mega-y",
+      "dragapult"
+    ],
+    1,
+    0,
+    { "h": "Zap" }
+  ],
+  [
+    205,
+    "stuart-trainer",
+    "Stuart Trainer",
+    "AU",
+    "3-5",
+    [
+      "corviknight",
+      "sneasler",
+      "excadrill",
+      "tyranitar-mega",
+      "salamence-mega",
+      "indeedee"
+    ],
+    1,
+    0,
+    { "h": "Vandalex" }
+  ],
+  [
+    206,
+    "ester-faulkner",
+    "Ester Faulkner",
+    "AU",
+    "3-5",
+    [
+      "sneasler",
+      "rillaboom",
+      "gholdengo",
+      "raichu-mega-y",
+      "arcanine-hisui",
+      "salamence-mega"
+    ],
+    1,
+    0,
+    { "h": "ester" }
+  ],
+  [
+    207,
+    "liam-hackett",
+    "Liam Hackett",
+    "AU",
+    "3-3",
+    [
+      "mawile-mega",
+      "indeedee-f",
+      "hatterene",
+      "camerupt-mega",
+      "gallade",
+      "armarouge"
+    ],
+    1,
+    0,
+    { "h": "NPC McGee" }
+  ],
+  [
+    208,
+    "wade-innes",
+    "Wade Innes",
+    "AU",
+    "3-5",
+    [
+      "politoed",
+      "gengar-mega",
+      "incineroar",
+      "sableye",
+      "rillaboom",
+      "kangaskhan"
+    ],
+    1,
+    0,
+    { "h": "el_flamingo" }
+  ],
+  [
+    209,
+    "philip-nguyen",
+    "Philip Nguyen",
+    "AU",
+    "3-4",
+    [
+      "basculegion",
+      "charizard-mega-y",
+      "gardevoir-mega",
+      "sneasler",
+      "indeedee-f",
+      "venusaur"
+    ],
+    1,
+    0,
+    { "h": "PsychMeUp" }
+  ],
+  [
+    210,
+    "chris-ward",
+    "Chris Ward",
+    "AU",
+    "3-5",
+    [
+      "araquanid",
+      "vivillon",
+      "golisopod-mega",
+      "volcarona",
+      "kleavor",
+      "forretress"
+    ],
+    1,
+    0,
+    { "h": "Lightning21" }
+  ],
+  [
+    211,
+    "rafael-callou-de-morais-messias",
+    "Rafael Callou de Morais Messias",
+    "AU",
+    "3-4",
+    [
+      "tyranitar-mega",
+      "salamence-mega",
+      "rillaboom",
+      "milotic",
+      "excadrill",
+      "gholdengo"
+    ],
+    1,
+    0,
+    { "h": "Meota" }
+  ],
+  [
+    212,
+    "emma-schot",
+    "Emma Schot",
+    "AU",
+    "3-5",
+    [
+      "charizard-mega-y",
+      "grimmsnarl",
+      "golisopod-mega",
+      "pelipper",
+      "farigiraf",
+      "archaludon"
+    ],
+    1,
+    0,
+    { "h": "Meera" }
+  ],
+  [
+    213,
+    "damon-rodriguez",
+    "Damon Rodriguez",
+    "AU",
+    "3-5",
+    [
+      "indeedee-f",
+      "staraptor-mega",
+      "armarouge",
+      "krookodile",
+      "gengar-mega",
+      "milotic"
+    ],
+    1,
+    0,
+    { "h": "AWreos" }
+  ],
+  [
+    214,
+    "alexander-o-hare",
+    "Alexander O'Hare",
+    "AU",
+    "3-5",
+    [
+      "gardevoir-mega",
+      "sneasler",
+      "charizard-mega-y",
+      "basculegion",
+      "indeedee-f",
+      "kingambit"
+    ],
+    1,
+    0,
+    { "h": "Aohare" }
+  ],
+  [
+    215,
+    "zachary-rowe",
+    "Zachary Rowe",
+    "AU",
+    "3-5",
+    [
+      "gardevoir-mega",
+      "indeedee-f",
+      "sneasler",
+      "salamence-mega",
+      "volcarona",
+      "gholdengo"
+    ],
+    1,
+    0,
+    { "h": "ObZerd" }
+  ],
+  [
+    216,
+    "galvin-hui",
+    "Galvin Hui",
+    "AU",
+    "3-5",
+    [
+      "excadrill",
+      "indeedee",
+      "sneasler",
+      "tyranitar-mega",
+      "corviknight",
+      "delphox-mega"
+    ],
+    1,
+    0,
+    { "h": "Huid" }
+  ],
+  [
+    217,
+    "bonnie-locke",
+    "Bonnie Locke",
+    "AU",
+    "3-5",
+    [
+      "salamence-mega",
+      "indeedee",
+      "excadrill",
+      "tyranitar-mega",
+      "corviknight",
+      "sneasler"
+    ],
+    1,
+    0,
+    { "h": "Bonnie" }
+  ],
+  [
+    218,
+    "seanvin-nugroho",
+    "Seanvin Nugroho",
+    "AU",
+    "3-5",
+    [
+      "rillaboom",
+      "sneasler",
+      "basculegion",
+      "salamence-mega",
+      "kingambit",
+      "arcanine-hisui"
+    ],
+    1,
+    0,
+    { "h": "Haxiom" }
+  ],
+  [
+    219,
+    "kai-barker",
+    "Kai Barker",
+    "AU",
+    "3-5",
+    [
+      "staraptor-mega",
+      "scovillain-mega",
+      "basculegion",
+      "archaludon",
+      "pelipper",
+      "garchomp"
+    ],
+    1,
+    0,
+    { "h": "Kaiote" }
+  ],
+  [
+    220,
+    "corey-penney",
+    "Corey Penney",
+    "AU",
+    "3-5",
+    [
+      "farigiraf",
+      "archaludon",
+      "golisopod-mega",
+      "politoed",
+      "charizard-mega-y",
+      "grimmsnarl"
+    ],
+    1,
+    0,
+    { "h": "Penney" }
+  ],
+  [
+    221,
+    "sam-douglas",
+    "Sam Douglas",
+    "AU",
+    "3-5",
+    [
+      "incineroar",
+      "sneasler",
+      "garchomp",
+      "metagross-mega",
+      "dragonite-mega",
+      "gholdengo"
+    ],
+    1,
+    0,
+    { "h": "Chuckles" }
+  ],
+  [
+    222,
+    "leah-page",
+    "Leah Page",
+    "AU",
+    "3-5",
+    [
+      "gengar-mega",
+      "milotic",
+      "rillaboom",
+      "maushold",
+      "arcanine-hisui",
+      "hydreigon"
+    ],
+    1,
+    0,
+    { "h": "Squelia" },
+    [222, 222],
+    { "3": "maushold-four" }
+  ],
+  [
+    223,
+    "andrew-mclean",
+    "Andrew McLean",
+    "AU",
+    "3-5",
+    [
+      "salamence-mega",
+      "rillaboom",
+      "basculegion",
+      "delphox-mega",
+      "sneasler",
+      "kingambit"
+    ],
+    1,
+    0,
+    { "h": "AMGaming04" }
+  ],
+  [
+    224,
+    "deen-roussety",
+    "Deen Roussety",
+    "AU",
+    "3-5",
+    [
+      "arcanine-hisui",
+      "raichu-mega-y",
+      "froslass-mega",
+      "kingambit",
+      "sneasler",
+      "rillaboom"
+    ],
+    1,
+    0,
+    { "h": "Coco" }
+  ],
+  [
+    225,
+    "zhongming-zhang",
+    "Zhongming Zhang",
+    "AU",
+    "3-5",
+    [
+      "archaludon",
+      "rillaboom",
+      "vivillon",
+      "politoed",
+      "incineroar",
+      "gengar-mega"
+    ],
+    1,
+    0,
+    { "h": "Ayaka" }
+  ],
+  [
+    226,
+    "nicholas-woodhouse",
+    "Nicholas Woodhouse",
+    "AU",
+    "3-5",
+    [
+      "sneasler",
+      "staraptor-mega",
+      "houndoom-mega",
+      "rillaboom",
+      "torkoal",
+      "whimsicott"
+    ],
+    1,
+    0,
+    { "h": "Nick" }
+  ],
+  [
+    227,
+    "david-hodgkins",
+    "David Hodgkins",
+    "AU",
+    "3-5",
+    [
+      "basculegion",
+      "rillaboom",
+      "lucario-mega-z",
+      "incineroar",
+      "gholdengo",
+      "pelipper"
+    ],
+    1,
+    0,
+    { "h": "Dave", "cc": "GB" }
+  ],
+  [
+    228,
+    "adam-lilliman",
+    "Adam Lilliman",
+    "AU",
+    "3-5",
+    [
+      "indeedee",
+      "excadrill",
+      "rotom-heat",
+      "milotic",
+      "tyranitar-mega",
+      "sceptile-mega"
+    ],
+    1,
+    0,
+    { "h": "Raptor" }
+  ],
+  [
+    229,
+    "amelia-smith",
+    "Amelia Smith",
+    "AU",
+    "3-5",
+    [
+      "dragapult",
+      "volcarona",
+      "raichu-mega-y",
+      "rillaboom",
+      "corviknight",
+      "milotic"
+    ],
+    1,
+    0,
+    { "h": "LiliPond" }
+  ],
+  [
+    230,
+    "nathan-murray",
+    "Nathan Murray",
+    "AU",
+    "3-5",
+    [
+      "archaludon",
+      "charizard-mega-y",
+      "grimmsnarl",
+      "politoed",
+      "venusaur",
+      "golisopod-mega"
+    ],
+    1,
+    0,
+    { "h": "nathan" }
+  ],
+  [
+    231,
+    "ittai-waterson",
+    "Ittai Waterson",
+    "AU",
+    "3-5",
+    [
+      "charizard-mega-y",
+      "sylveon",
+      "kingambit",
+      "garchomp",
+      "farigiraf",
+      "whimsicott"
+    ],
+    1,
+    0,
+    { "h": "DingCilia" }
+  ],
+  [
+    232,
+    "ryan-lederhose",
+    "Ryan Lederhose",
+    "AU",
+    "3-5",
+    [
+      "rillaboom",
+      "gholdengo",
+      "raichu-mega-y",
+      "arcanine-hisui",
+      "sylveon",
+      "staraptor-mega"
+    ],
+    1,
+    0,
+    { "h": "RyanVGC" }
+  ],
+  [
+    233,
+    "lennex-drummond",
+    "Lennex Drummond",
+    "NZ",
+    "3-5",
+    [
+      "baxcalibur",
+      "froslass-mega",
+      "arcanine-hisui",
+      "incineroar",
+      "sneasler",
+      "metagross-mega"
+    ],
+    1,
+    0,
+    { "h": "Saraya" }
+  ],
+  [
+    234,
+    "ronan-walker",
+    "Ronan Walker",
+    "AU",
+    "3-5",
+    [
+      "vivillon",
+      "kleavor",
+      "golisopod-mega",
+      "heracross",
+      "volcarona",
+      "araquanid"
+    ],
+    1,
+    0,
+    { "h": "Pabonulf" }
+  ],
+  [
+    235,
+    "sulaimaan-olomi",
+    "Sulaimaan Olomi",
+    "AU",
+    "3-5",
+    [
+      "primarina",
+      "rotom-heat",
+      "sceptile-mega",
+      "metagross-mega",
+      "dragonite",
+      "arcanine-hisui"
+    ],
+    1,
+    0,
+    { "h": "CycloneVGC" }
+  ],
+  [
+    236,
+    "james-booth",
+    "James Booth",
+    "AU",
+    "3-5",
+    [
+      "rillaboom",
+      "sneasler",
+      "salamence-mega",
+      "excadrill",
+      "milotic",
+      "tyranitar-mega"
+    ],
+    1,
+    0,
+    { "h": "Dragwald" }
+  ],
+  [
+    237,
+    "dylan-koutsovasilis",
+    "Dylan Koutsovasilis",
+    "AU",
+    "3-5",
+    [
+      "tyranitar-mega",
+      "whimsicott",
+      "incineroar",
+      "excadrill",
+      "primarina",
+      "gholdengo"
+    ],
+    1,
+    0,
+    { "h": "Dylan" }
+  ],
+  [
+    238,
+    "caden-blade",
+    "Caden Blade",
+    "AU",
+    "3-5",
+    [
+      "sneasler",
+      "excadrill",
+      "indeedee",
+      "tyranitar-mega",
+      "milotic",
+      "salamence-mega"
+    ],
+    1,
+    0,
+    { "h": "Caden" }
+  ],
+  [
+    239,
+    "roman-grcic",
+    "Roman Grcic",
+    "AU",
+    "3-5",
+    [
+      "lopunny-mega",
+      "kingambit",
+      "gardevoir-mega",
+      "sneasler",
+      "incineroar",
+      "indeedee-f"
+    ],
+    1,
+    0,
+    { "h": "Ploybert" }
+  ],
+  [
+    240,
+    "keenan-moffat",
+    "Keenan Moffat",
+    "AU",
+    "3-5",
+    [
+      "indeedee",
+      "pawmot",
+      "metagross-mega",
+      "aerodactyl",
+      "ninetales-alola",
+      "scovillain-mega"
+    ],
+    1,
+    0,
+    { "h": "Kebab" }
+  ],
+  [
+    241,
+    "jarod-nguyen",
+    "Jarod Nguyen",
+    "AU",
+    "3-5",
+    [
+      "arcanine-hisui",
+      "rillaboom",
+      "kingambit",
+      "sneasler",
+      "raichu-mega-y",
+      "froslass-mega"
+    ],
+    1,
+    0,
+    { "h": "Jadod" }
+  ],
+  [
+    242,
+    "jackson-mayberry",
+    "Jackson Mayberry",
+    "AU",
+    "3-5",
+    [
+      "pelipper",
+      "starmie-mega",
+      "sneasler",
+      "indeedee-f",
+      "archaludon",
+      "gengar-mega"
+    ],
+    1,
+    0,
+    { "h": "Jackson" }
+  ],
+  [
+    243,
+    "kayla-stockwell",
+    "Kayla Stockwell",
+    "AU",
+    "3-5",
+    [
+      "raichu-mega-y",
+      "farigiraf",
+      "delphox-mega",
+      "ninetales-alola",
+      "primarina",
+      "rillaboom"
+    ],
+    1,
+    0,
+    { "h": "KayJai" }
+  ],
+  [
+    244,
+    "izak-hethorn",
+    "Izak Hethorn",
+    "AU",
+    "3-5",
+    [
+      "garchomp",
+      "aerodactyl-mega",
+      "charizard-mega-y",
+      "incineroar",
+      "kingambit",
+      "sylveon"
+    ],
+    1,
+    0,
+    { "h": "Lox" }
+  ],
+  [
+    245,
+    "thorin-mcdonald",
+    "THORIN MCDONALD",
+    "AU",
+    "3-5",
+    [
+      "milotic",
+      "archaludon",
+      "politoed",
+      "conkeldurr",
+      "golisopod-mega",
+      "farigiraf"
+    ],
+    1,
+    0,
+    { "h": "B3NK1" }
+  ],
+  [
+    246,
+    "matthew-barron",
+    "Matthew Barron",
+    "AU",
+    "3-5",
+    [
+      "floette-mega",
+      "charizard-mega-y",
+      "maushold",
+      "whimsicott",
+      "kingambit",
+      "garchomp"
+    ],
+    1,
+    0,
+    { "h": "MattyB" },
+    [246, 246],
+    { "2": "maushold-four" }
+  ],
+  [
+    247,
+    "david-rodgers",
+    "David Rodgers",
+    "AU",
+    "3-5",
+    [
+      "salamence-mega",
+      "absol-mega-z",
+      "milotic",
+      "ditto",
+      "rillaboom",
+      "gholdengo"
+    ],
+    1,
+    0,
+    { "h": "Dave" }
+  ],
+  [
+    248,
+    "alanah-swan",
+    "Alanah Swan",
+    "AU",
+    "3-5",
+    [
+      "sneasler",
+      "hatterene",
+      "basculegion",
+      "indeedee-f",
+      "raichu-mega-y",
+      "camerupt-mega"
+    ],
+    1,
+    0,
+    { "h": "LANA" }
+  ],
+  [
+    249,
+    "jack-mackinnon",
+    "Jack Mackinnon",
+    "AU",
+    "3-5",
+    [
+      "milotic",
+      "salamence-mega",
+      "sneasler",
+      "froslass-mega",
+      "gholdengo",
+      "rillaboom"
+    ],
+    1,
+    0,
+    { "h": "Jetrayjack" }
+  ],
+  [
+    250,
+    "matthew-lawson",
+    "Matthew Lawson",
+    "AU",
+    "3-5",
+    [
+      "incineroar",
+      "kingambit",
+      "sneasler",
+      "rillaboom",
+      "salamence-mega",
+      "basculegion"
+    ],
+    1,
+    0,
+    { "h": "Matt" }
+  ],
+  [
+    251,
+    "jobe-mcdermott",
+    "Jobe McDermott",
+    "AU",
+    "3-5",
+    [
+      "basculegion",
+      "kingambit",
+      "indeedee-f",
+      "whimsicott",
+      "charizard-mega-y",
+      "salamence-mega"
+    ],
+    1,
+    0,
+    { "h": "swuvv" }
+  ],
+  [
+    252,
+    "taya-wright",
+    "Taya Wright",
+    "AU",
+    "3-5",
+    [
+      "ninetales-alola",
+      "floette-mega",
+      "rillaboom",
+      "lucario-mega-z",
+      "clefable",
+      "incineroar"
+    ],
+    1,
+    0,
+    { "h": "Taya" }
+  ],
+  [
+    253,
+    "natasha-pearson",
+    "Natasha Pearson",
+    "AU",
+    "3-5",
+    [
+      "kingambit",
+      "rillaboom",
+      "arcanine-hisui",
+      "raichu-mega-y",
+      "sneasler",
+      "froslass-mega"
+    ],
+    1,
+    0,
+    { "h": "Ryitra" }
+  ],
+  [
+    254,
+    "corey-brown",
+    "Corey Brown",
+    "AU",
+    "3-5",
+    [
+      "arcanine-hisui",
+      "staraptor-mega",
+      "rillaboom",
+      "milotic",
+      "gholdengo",
+      "raichu-mega-y"
+    ],
+    1,
+    0,
+    { "h": "WesKT" }
+  ],
+  [
+    255,
+    "khaaled-olomi",
+    "Khaaled Olomi",
+    "AU",
+    "3-5",
+    [
+      "azumarill",
+      "sneasler",
+      "raichu-mega-x",
+      "tyranitar",
+      "salamence-mega",
+      "sinistcha"
+    ],
+    1,
+    0,
+    { "h": "Knockout02" }
+  ],
+  [
+    256,
+    "jett-azri",
+    "Jett Azri",
+    "AU",
+    "3-5",
+    [
+      "zoroark-hisui",
+      "kommo-o",
+      "gardevoir-mega",
+      "indeedee-f",
+      "kingambit",
+      "incineroar"
+    ],
+    1
+  ],
+  [
+    257,
+    "jack-riley",
+    "Jack Riley",
+    "AU",
+    "3-5",
+    [
+      "indeedee-f",
+      "golisopod-mega",
+      "basculegion",
+      "pelipper",
+      "gardevoir-mega",
+      "sneasler"
+    ],
+    1,
+    0,
+    { "h": "BbFiggins" }
+  ],
+  [
+    258,
+    "alexander-kusters",
+    "Alexander Kusters",
+    "AU",
+    "3-5",
+    [
+      "glimmora",
+      "rillaboom",
+      "staraptor-mega",
+      "talonflame",
+      "basculegion",
+      "froslass-mega"
+    ],
+    1,
+    0,
+    { "h": "Dmpik" }
+  ],
+  [
+    259,
+    "jordan-ball",
+    "Jordan Ball",
+    "AU",
+    "3-5",
+    [
+      "archaludon",
+      "gholdengo",
+      "swampert-mega",
+      "pawmot",
+      "salamence-mega",
+      "pelipper"
+    ],
+    1,
+    0,
+    { "h": "Ballzy" }
+  ],
+  [
+    260,
+    "ivyy-sloman",
+    "ivyy sloman",
+    "AU",
+    "3-5",
+    [
+      "garchomp",
+      "indeedee-f",
+      "whimsicott",
+      "gardevoir-mega",
+      "meowscarada",
+      "sneasler"
+    ],
+    1,
+    0,
+    { "h": "ivyy" }
+  ],
+  [
+    261,
+    "aiden-lafferty",
+    "Aiden Lafferty",
+    "AU",
+    "3-5",
+    [
+      "staraptor-mega",
+      "gholdengo",
+      "rillaboom",
+      "volcarona",
+      "froslass-mega",
+      "primarina"
+    ],
+    1,
+    0,
+    { "h": "Kelfling" }
+  ],
+  [
+    262,
+    "brock-mcdonald",
+    "Brock McDonald",
+    "AU",
+    "2-4",
+    [
+      "tyranitar-mega",
+      "sneasler",
+      "milotic",
+      "froslass-mega",
+      "indeedee",
+      "excadrill"
+    ],
+    1,
+    0,
+    { "h": "Zenex" }
+  ],
+  [
+    263,
+    "ryan-buck",
+    "Ryan Buck",
+    "AU",
+    "2-5",
+    [
+      "raichu-mega-y",
+      "arcanine-hisui",
+      "sylveon",
+      "gholdengo",
+      "rillaboom",
+      "dragonite-mega"
+    ],
+    1,
+    0,
+    { "h": "Buckshot" }
+  ],
+  [
+    264,
+    "clayton-ahon",
+    "Clayton Ahon",
+    "AU",
+    "2-4",
+    [
+      "hatterene",
+      "farigiraf",
+      "incineroar",
+      "mawile-mega",
+      "torkoal",
+      "indeedee-f"
+    ],
+    1,
+    0,
+    { "h": "Volcarona" }
+  ],
+  [
+    265,
+    "ben-alexander",
+    "Ben Alexander",
+    "AU",
+    "2-4",
+    [
+      "absol-mega-z",
+      "floette-mega",
+      "rillaboom",
+      "incineroar",
+      "sneasler",
+      "gholdengo"
+    ],
+    1,
+    0,
+    { "h": "Ben" }
+  ],
+  [
+    266,
+    "stuart-rutherford",
+    "Stuart Rutherford",
+    "AU",
+    "2-4",
+    [
+      "sneasler",
+      "gholdengo",
+      "incineroar",
+      "floette-mega",
+      "rillaboom",
+      "raichu-mega-y"
+    ],
+    1,
+    0,
+    { "h": "Stuart" }
+  ],
+  [
+    267,
+    "anthony-mcmullen",
+    "Anthony McMullen",
+    "AU",
+    "2-5",
+    [
+      "tyranitar-mega",
+      "gholdengo",
+      "excadrill",
+      "rillaboom",
+      "salamence-mega",
+      "milotic"
+    ],
+    1,
+    0,
+    { "h": "TwoTapTony" }
+  ],
+  [
+    268,
+    "leah-lynn",
+    "Leah Lynn",
+    "AU",
+    "2-3",
+    [
+      "salamence-mega",
+      "sylveon",
+      "raichu-mega-y",
+      "rillaboom",
+      "gholdengo",
+      "arcanine-hisui"
+    ],
+    1,
+    0,
+    { "h": "Melty" }
+  ],
+  [
+    269,
+    "kayla-brennan",
+    "Kayla Brennan",
+    "AU",
+    "2-4",
+    [
+      "gholdengo",
+      "rillaboom",
+      "raichu-mega-y",
+      "sylveon",
+      "arcanine-hisui",
+      "staraptor-mega"
+    ],
+    1,
+    0,
+    { "h": "Kayla" }
+  ],
+  [
+    270,
+    "lachlain-fitzgerald",
+    "Lachlain Fitzgerald",
+    "AU",
+    "2-4",
+    [
+      "clefable",
+      "meganium-mega",
+      "volcarona",
+      "swampert-mega",
+      "pelipper",
+      "archaludon"
+    ],
+    1,
+    0,
+    { "h": "Qalumn" }
+  ],
+  [
+    271,
+    "david-park",
+    "David Park",
+    "AU",
+    "2-6",
+    [
+      "salamence-mega",
+      "pincurchin",
+      "raichu-alola",
+      "archaludon",
+      "decidueye-hisui",
+      "pelipper"
+    ],
+    1,
+    0,
+    { "h": "Dr Cow" }
+  ],
+  [
+    272,
+    "xicheng-pan",
+    "Xicheng Pan",
+    "CN",
+    "2-4",
+    [
+      "arcanine-hisui",
+      "rillaboom",
+      "salamence-mega",
+      "raichu-mega-y",
+      "gholdengo",
+      "sylveon"
+    ],
+    1,
+    0,
+    { "h": "Jendo" }
+  ],
+  [
+    273,
+    "daniel-attwell",
+    "Daniel Attwell",
+    "AU",
+    "2-4",
+    [
+      "grimmsnarl",
+      "metagross-mega",
+      "kleavor",
+      "primarina",
+      "talonflame",
+      "sneasler"
+    ],
+    1,
+    0,
+    { "h": "dan" }
+  ],
+  [
+    274,
+    "aaron-penny",
+    "Aaron Penny",
+    "AU",
+    "2-6",
+    [
+      "basculegion",
+      "garchomp-mega-z",
+      "rillaboom",
+      "lucario-mega-z",
+      "incineroar",
+      "sneasler"
+    ],
+    1,
+    0,
+    { "h": "DrManBeast" }
+  ],
+  [
+    275,
+    "mason-burns",
+    "Mason Burns",
+    "AU",
+    "2-6",
+    [
+      "rotom-wash",
+      "decidueye-hisui",
+      "metagross-mega",
+      "salamence",
+      "indeedee-f",
+      "chandelure"
+    ],
+    1,
+    0,
+    { "h": "RedNed" }
+  ],
+  [
+    276,
+    "april-jasper",
+    "April Jasper",
+    "NZ",
+    "2-6",
+    [
+      "ceruledge",
+      "staraptor-mega",
+      "gholdengo",
+      "raichu-mega-y",
+      "milotic",
+      "rillaboom"
+    ],
+    1,
+    0,
+    { "h": "Apricot" }
+  ],
+  [
+    277,
+    "bayley-moore",
+    "Bayley Moore",
+    "AU",
+    "2-4",
+    [
+      "sneasler",
+      "floette-mega",
+      "salamence-mega",
+      "kingambit",
+      "incineroar",
+      "rillaboom"
+    ],
+    1,
+    0,
+    { "h": "o.k_" }
+  ],
+  [
+    278,
+    "matthew-coldhill-smink",
+    "Matthew Coldhill-Smink",
+    "AU",
+    "2-6",
+    [
+      "incineroar",
+      "sneasler",
+      "rillaboom",
+      "salamence-mega",
+      "farigiraf",
+      "mawile-mega"
+    ],
+    1,
+    0,
+    { "h": "AussieMawile" }
+  ],
+  [
+    279,
+    "liam-hogwood",
+    "Liam Hogwood",
+    "AU",
+    "2-6",
+    [
+      "tyranitar",
+      "armarouge",
+      "indeedee-f",
+      "staraptor-mega",
+      "excadrill",
+      "whimsicott"
+    ],
+    1,
+    0,
+    { "h": "MosisPtosis" }
+  ],
+  [
+    280,
+    "dennis-lim",
+    "Dennis Lim",
+    "AU",
+    "2-6",
+    [
+      "cofagrigus",
+      "ninetales-alola",
+      "meowscarada",
+      "sneasler",
+      "milotic",
+      "charizard-mega-y"
+    ],
+    1,
+    0,
+    { "h": "DenkuVMU" }
+  ],
+  [
+    281,
+    "benjamin-dean",
+    "Benjamin Dean",
+    "AU",
+    "2-6",
+    [
+      "sneasler",
+      "kingambit",
+      "floette-mega",
+      "garchomp",
+      "pelipper",
+      "archaludon"
+    ],
+    1,
+    0,
+    { "h": "Dhakos" }
+  ],
+  [
+    282,
+    "joshua-moloney",
+    "Joshua Moloney",
+    "AU",
+    "2-6",
+    [
+      "delphox-mega",
+      "glimmora",
+      "garchomp",
+      "whimsicott",
+      "kingambit",
+      "staraptor-mega"
+    ],
+    1,
+    0,
+    { "h": "Necro" }
+  ],
+  [
+    283,
+    "james-watts",
+    "James Watts",
+    "AU",
+    "2-6",
+    [
+      "indeedee-f",
+      "basculegion-f",
+      "gardevoir-mega",
+      "rillaboom",
+      "staraptor-mega",
+      "arcanine-hisui"
+    ],
+    1,
+    0,
+    { "h": "Sporks" }
+  ],
+  [
+    284,
+    "kimi-siponen",
+    "Kimi Siponen",
+    "AU",
+    "2-4",
+    [
+      "raichu-mega-y",
+      "rillaboom",
+      "salamence-mega",
+      "sylveon",
+      "arcanine-hisui",
+      "gholdengo"
+    ],
+    1,
+    0,
+    { "h": "kimi" }
+  ],
+  [
+    285,
+    "tom-hart",
+    "Tom Hart",
+    "AU",
+    "2-6",
+    [
+      "incineroar",
+      "sinistcha",
+      "venusaur",
+      "charizard-mega-y",
+      "golisopod-mega",
+      "milotic"
+    ],
+    1,
+    0,
+    { "h": "Jippping" }
+  ],
+  [
+    286,
+    "nathan-soo",
+    "Nathan Soo",
+    "AU",
+    "2-6",
+    [
+      "ninetales-alola",
+      "indeedee-f",
+      "sneasler",
+      "typhlosion-hisui",
+      "gardevoir-mega",
+      "gyarados-mega"
+    ],
+    1,
+    0,
+    { "h": "Plantanary" }
+  ],
+  [
+    287,
+    "olivia-schreurs",
+    "Olivia Schreurs",
+    "AU",
+    "2-6",
+    [
+      "tyranitar-mega",
+      "excadrill",
+      "indeedee",
+      "salamence-mega",
+      "corviknight",
+      "sneasler"
+    ],
+    1,
+    0,
+    { "h": "Livilin" }
+  ],
+  [
+    288,
+    "dallas-mcgrady",
+    "Dallas McGrady",
+    "AU",
+    "2-6",
+    [
+      "gholdengo",
+      "arcanine-hisui",
+      "kingambit",
+      "rillaboom",
+      "salamence-mega",
+      "raichu-mega-y"
+    ],
+    1,
+    0,
+    { "h": "Parad0x" }
+  ],
+  [
+    289,
+    "logan-courtney",
+    "Logan Courtney",
+    "AU",
+    "2-6",
+    [
+      "salamence-mega",
+      "milotic",
+      "indeedee",
+      "gholdengo",
+      "tyranitar-mega",
+      "sneasler"
+    ],
+    1,
+    0,
+    { "h": "Rocket" }
+  ],
+  [
+    290,
+    "mitchell-huurdeman",
+    "Mitchell Huurdeman",
+    "AU",
+    "2-6",
+    [
+      "archaludon",
+      "pelipper",
+      "farigiraf",
+      "sableye",
+      "swampert-mega",
+      "golisopod-mega"
+    ],
+    1,
+    0,
+    { "h": "Mitchtastic" }
+  ],
+  [
+    291,
+    "dane-tinworth",
+    "Dane Tinworth",
+    "AU",
+    "2-6",
+    [
+      "meowscarada",
+      "staraptor-mega",
+      "whimsicott",
+      "delphox-mega",
+      "indeedee-f",
+      "torkoal"
+    ],
+    1,
+    0,
+    { "h": "Tinez" }
+  ],
+  [
+    292,
+    "justyn-cripps",
+    "Justyn Cripps",
+    "AU",
+    "2-6",
+    [
+      "golisopod-mega",
+      "swampert",
+      "dragonite-mega",
+      "politoed",
+      "farigiraf",
+      "sneasler"
+    ],
+    1,
+    0,
+    { "h": "Dracozard9" }
+  ],
+  [
+    293,
+    "tyler-aitken",
+    "Tyler Aitken",
+    "AU",
+    "2-6",
+    [
+      "kingambit",
+      "rillaboom",
+      "salamence-mega",
+      "floette-mega",
+      "arcanine-hisui",
+      "sneasler"
+    ],
+    1,
+    0,
+    { "h": "DaAcorn" }
+  ],
+  [
+    294,
+    "taj-clouten",
+    "Taj Clouten",
+    "AU",
+    "2-6",
+    [
+      "raichu-mega-y",
+      "gholdengo",
+      "incineroar",
+      "milotic",
+      "garchomp",
+      "staraptor-mega"
+    ],
+    1,
+    0,
+    { "h": "Static" }
+  ],
+  [
+    295,
+    "darcy-willis",
+    "Darcy Willis",
+    "AU",
+    "2-6",
+    [
+      "toxtricity",
+      "salamence-mega",
+      "rillaboom",
+      "whimsicott",
+      "incineroar",
+      "palafin"
+    ],
+    1,
+    0,
+    { "h": "TeaBiscuit24" }
+  ],
+  [
+    296,
+    "carlton-dobie",
+    "Carlton Dobie",
+    "AU",
+    "2-4",
+    [
+      "milotic",
+      "indeedee",
+      "tyranitar-mega",
+      "sneasler",
+      "froslass-mega",
+      "excadrill"
+    ],
+    1,
+    0,
+    { "h": "Shadowgames" }
+  ],
+  [
+    297,
+    "ethan-regnart",
+    "Ethan Regnart",
+    "AU",
+    "2-6",
+    [
+      "salamence-mega",
+      "rillaboom",
+      "arcanine-hisui",
+      "kingambit",
+      "sneasler",
+      "raichu-mega-y"
+    ],
+    1,
+    0,
+    { "h": "SimpleDuke14830" }
+  ],
+  [
+    298,
+    "peter-hulbert",
+    "Peter Hulbert",
+    "AU",
+    "2-6",
+    ["sableye", "pyroar-mega", "basculegion", "tinkaton", "floette-mega"],
+    1,
+    0,
+    { "h": "Noonemous" }
+  ],
+  [
+    299,
+    "esther-vale",
+    "Esther Vale",
+    "AU",
+    "2-6",
+    [
+      "rillaboom",
+      "arcanine-hisui",
+      "golisopod-mega",
+      "salamence-mega",
+      "farigiraf",
+      "sylveon"
+    ],
+    1,
+    0,
+    { "h": "Esther" }
+  ],
+  [
+    300,
+    "max-machan",
+    "Max Machan",
+    "AU",
+    "2-6",
+    [
+      "gardevoir-mega",
+      "golisopod-mega",
+      "indeedee-f",
+      "politoed",
+      "weavile",
+      "blaziken"
+    ],
+    1,
+    0,
+    { "h": "FlexedParrot" }
+  ],
+  [
+    301,
+    "patrick-connolly",
+    "Patrick Connolly",
+    "AU",
+    "2-6",
+    [
+      "sinistcha",
+      "absol-mega-z",
+      "rillaboom",
+      "incineroar",
+      "floette-eternal",
+      "sneasler"
+    ],
+    1,
+    0,
+    { "h": "Pat" }
+  ],
+  [
+    302,
+    "isabella-verduci",
+    "Isabella Verduci",
+    "AU",
+    "2-6",
+    [
+      "raichu-mega-y",
+      "rillaboom",
+      "kingambit",
+      "froslass-mega",
+      "arcanine-hisui",
+      "sneasler"
+    ],
+    1,
+    0,
+    { "h": "Porkbun" }
+  ],
+  [
+    303,
+    "tyson-mills",
+    "Tyson Mills",
+    "AU",
+    "2-4",
+    [
+      "indeedee",
+      "armarouge",
+      "incineroar",
+      "hatterene",
+      "golisopod-mega",
+      "torkoal"
+    ],
+    1,
+    0,
+    { "h": "Millzy" }
+  ],
+  [
+    304,
+    "vivian-stocks",
+    "Vivian Stocks",
+    "AU",
+    "1-3",
+    [
+      "gengar-mega",
+      "rillaboom",
+      "incineroar",
+      "politoed",
+      "archaludon",
+      "vivillon"
+    ],
+    1,
+    0,
+    { "h": "V" }
+  ],
+  [
+    305,
+    "lewis-yoshida",
+    "Lewis Yoshida",
+    "AU",
+    "1-3",
+    [
+      "raichu-mega-y",
+      "rillaboom",
+      "arcanine-hisui",
+      "gholdengo",
+      "staraptor-mega",
+      "sylveon"
+    ],
+    1,
+    0,
+    { "h": "Lewis" }
+  ],
+  [
+    306,
+    "thomas-duggan",
+    "Thomas Duggan",
+    "AU",
+    "1-6",
+    [
+      "charizard-mega-y",
+      "indeedee-f",
+      "tyranitar",
+      "milotic",
+      "gholdengo",
+      "salamence-mega"
+    ],
+    1,
+    0,
+    { "h": "da_bomb_88" }
+  ],
+  [
+    307,
+    "georgia-challoner",
+    "Georgia Challoner",
+    "AU",
+    "1-3",
+    [
+      "kingambit",
+      "rillaboom",
+      "arcanine-hisui",
+      "froslass-mega",
+      "raichu-mega-y",
+      "sneasler"
+    ],
+    1,
+    0,
+    { "h": "Chally" }
+  ],
+  [
+    308,
+    "robert-holloway",
+    "Robert Holloway",
+    "AU",
+    "1-3",
+    [
+      "tyranitar-mega",
+      "salamence-mega",
+      "basculegion",
+      "indeedee",
+      "excadrill",
+      "sneasler"
+    ],
+    1,
+    0,
+    { "h": "Zartal" }
+  ],
+  [
+    309,
+    "thomas-schneider",
+    "Thomas Schneider",
+    "AU",
+    "1-3",
+    [
+      "sneasler",
+      "gholdengo",
+      "rillaboom",
+      "basculegion",
+      "salamence-mega",
+      "charizard-mega-y"
+    ],
+    1,
+    0,
+    { "h": "Duck" }
+  ],
+  [
+    310,
+    "riley-jones",
+    "Riley Jones",
+    "AU",
+    "1-5",
+    [
+      "rillaboom",
+      "gholdengo",
+      "arcanine-hisui",
+      "sneasler",
+      "raichu-mega-y",
+      "salamence-mega"
+    ],
+    1,
+    0,
+    { "h": "RMJ" }
+  ],
+  [
+    311,
+    "jack-sturmer",
+    "Jack Sturmer",
+    "AU",
+    "1-4",
+    [
+      "milotic",
+      "raichu-mega-y",
+      "salamence-mega",
+      "incineroar",
+      "rillaboom",
+      "sneasler"
+    ],
+    1,
+    0,
+    { "h": "Jack" }
+  ],
+  [
+    312,
+    "yun-zhao",
+    "Yun Zhao",
+    "CN",
+    "1-4",
+    [
+      "gholdengo",
+      "arcanine-hisui",
+      "salamence-mega",
+      "rillaboom",
+      "sylveon",
+      "raichu-mega-y"
+    ],
+    1,
+    0,
+    { "h": "z_y_" }
+  ],
+  [
+    313,
+    "zhaochen-liang",
+    "Zhaochen Liang",
+    "CN",
+    "1-3",
+    [
+      "rillaboom",
+      "salamence-mega",
+      "milotic",
+      "raichu-mega-y",
+      "gholdengo",
+      "arcanine-hisui"
+    ],
+    1,
+    0,
+    { "h": "阳炎绫音" }
+  ],
+  [
+    314,
+    "leo-grainger",
+    "Leo Grainger",
+    "AU",
+    "1-5",
+    [
+      "sylveon",
+      "gholdengo",
+      "raichu-mega-y",
+      "staraptor-mega",
+      "incineroar",
+      "whimsicott"
+    ],
+    1,
+    0,
+    { "h": "Nala" }
+  ],
+  [
+    315,
+    "mitchell-pennisi",
+    "Mitchell Pennisi",
+    "AU",
+    "1-7",
+    [
+      "pelipper",
+      "sneasler",
+      "golisopod-mega",
+      "rillaboom",
+      "incineroar",
+      "archaludon"
+    ],
+    1,
+    0,
+    { "h": "Penny" }
+  ],
+  [
+    316,
+    "lianna-wieden",
+    "Lianna Wieden",
+    "AU",
+    "1-7",
+    [
+      "beedrill-mega",
+      "whimsicott",
+      "pelipper",
+      "archaludon",
+      "incineroar",
+      "sneasler"
+    ],
+    1,
+    0,
+    { "h": "Lianna" }
+  ],
+  [
+    317,
+    "christian-sciberras",
+    "Christian Sciberras",
+    "AU",
+    "1-7",
+    [
+      "grimmsnarl",
+      "golisopod-mega",
+      "charizard-mega-y",
+      "archaludon",
+      "farigiraf",
+      "politoed"
+    ],
+    1,
+    0,
+    { "h": "Sciberdog" }
+  ],
+  [
+    318,
+    "mustafaa-olomi",
+    "Mustafaa Olomi",
+    "AU",
+    "1-7",
+    [
+      "excadrill",
+      "staraptor-mega",
+      "milotic",
+      "volcarona",
+      "rillaboom",
+      "tyranitar"
+    ],
+    1,
+    0,
+    { "h": "MUSTY" }
+  ],
+  [
+    319,
+    "michael-garnsey",
+    "Michael Garnsey",
+    "AU",
+    "1-7",
+    [
+      "raichu-mega-y",
+      "vivillon",
+      "gengar-mega",
+      "rillaboom",
+      "incineroar",
+      "politoed"
+    ],
+    1,
+    0,
+    { "h": "Gengarnsey" }
+  ],
+  [
+    320,
+    "radek-sciberras",
+    "Radek Sciberras",
+    "AU",
+    "1-7",
+    [
+      "grimmsnarl",
+      "farigiraf",
+      "charizard-mega-y",
+      "politoed",
+      "golisopod-mega",
+      "archaludon"
+    ],
+    1,
+    0,
+    { "h": "RadekBruv" }
+  ],
+  [
+    321,
+    "royce-wong",
+    "Royce Wong",
+    "AU",
+    "1-7",
+    [
+      "sableye-mega",
+      "morpeko",
+      "emolga",
+      "raichu-mega-y",
+      "mimikyu",
+      "maushold"
+    ],
+    1,
+    0,
+    { "h": "YellowMice" },
+    [321, 321],
+    { "5": "maushold-four" }
+  ],
+  [
+    322,
+    "rinya-kobayashi",
+    "Rinya Kobayashi",
+    "JP",
+    "0-1",
+    [
+      "basculegion",
+      "whimsicott",
+      "charizard-mega-y",
+      "kingambit",
+      "floette-mega",
+      "garchomp"
+    ],
+    1,
+    0,
+    { "h": "R" }
+  ],
+  [
+    323,
+    "ken-arnie-tulmo",
+    "Ken Arnie Tulmo",
+    "PH",
+    "0-3",
+    [
+      "kingambit",
+      "basculegion",
+      "raichu-mega-y",
+      "meganium-mega",
+      "pelipper",
+      "farigiraf"
+    ],
+    1,
+    0,
+    { "h": "mutationkrnl", "cc": "AU" }
+  ],
+  [
+    324,
+    "kai-macgowan",
+    "kai macgowan",
+    "AU",
+    "0-3",
+    [
+      "armarouge",
+      "indeedee-f",
+      "incineroar",
+      "metagross-mega",
+      "lopunny-mega",
+      "milotic"
+    ],
+    1,
+    0,
+    { "h": "kai" }
+  ],
+  [
+    325,
+    "lachlan-farquharson",
+    "Lachlan Farquharson",
+    "AU",
+    "0-3",
+    [
+      "tinkaton",
+      "incineroar",
+      "golisopod-mega",
+      "swampert-mega",
+      "kingambit",
+      "typhlosion-hisui"
+    ],
+    1,
+    0,
+    { "h": "Lan" }
+  ],
+  [
+    326,
+    "jai-robinson",
+    "Jai Robinson",
+    "AU",
+    "0-4",
+    [
+      "sinistcha",
+      "incineroar",
+      "delphox-mega",
+      "pawmot",
+      "indeedee-f",
+      "blastoise-mega"
+    ],
+    1,
+    0,
+    { "h": "Tano" }
+  ],
+  [
+    327,
+    "bradley-burfield",
+    "Bradley Burfield",
+    "AU",
+    "0-8",
+    [
+      "gholdengo",
+      "grimmsnarl",
+      "rillaboom",
+      "staraptor-mega",
+      "kangaskhan",
+      "garchomp"
+    ],
+    1,
+    0,
+    { "h": "Burfy" }
+  ]
+]

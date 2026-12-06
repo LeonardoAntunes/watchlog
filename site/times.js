@@ -4,11 +4,15 @@ const initialTournament = tournamentParams.get("tournament");
 const initialPlace = tournamentParams.get("place");
 
 const tournamentSelection = document.getElementById("wl-tournament-selection");
-const tournamentSelectionList = document.getElementById("wl-tournament-selection-list");
+const tournamentSelectionList = document.getElementById(
+  "wl-tournament-selection-list",
+);
 
 const tournamentTeams = document.getElementById("wl-tournament-teams");
 const tournamentTeamList = document.getElementById("wl-tournament-team-list");
-const selectedTournamentName = document.getElementById("wl-selected-tournament-name");
+const selectedTournamentName = document.getElementById(
+  "wl-selected-tournament-name",
+);
 
 const tournamentSection = document.getElementById("wl-tournament-team");
 const teamContainer = document.getElementById("wl-tournament-team-content");
@@ -18,15 +22,21 @@ const backToTournaments = document.getElementById("wl-back-to-tournaments");
 // Arquivos e informações de cada torneio.
 let TOURNAMENT_DATA = {};
 
+let selectedTournamentId = null;
+
 // Evita inserir conteúdo dos JSON diretamente como HTML sem tratamento.
 function escapeTournamentHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, character => ({
+  return String(value ?? "").replace(
+    /[&<>"']/g,
+    (character) =>
+      ({
         "&": "&amp;",
         "<": "&lt;",
         ">": "&gt;",
         '"': "&quot;",
-        "'": "&#039;"
-    })[character]);
+        "'": "&#039;",
+      })[character],
+  );
 }
 
 // Guarda os dados carregados dos torneios.
@@ -34,71 +44,70 @@ const tournamentCache = {};
 
 // Carrega os dados de um torneio.
 async function loadTournamentData(tournamentId) {
-    if (tournamentCache[tournamentId]) {
-        return tournamentCache[tournamentId];
-    }
-
-    const selectedTournament = TOURNAMENT_DATA[tournamentId];
-
-    if (!selectedTournament) {
-        throw new Error("Torneio não encontrado.");
-    }
-
-    const [standingsResponse, sheetsResponse] = await Promise.all([
-        fetch(selectedTournament.standings),
-        fetch(selectedTournament.sheets)
-    ]);
-
-    if (!standingsResponse.ok || !sheetsResponse.ok) {
-        throw new Error("Não foi possível carregar os dados do torneio.");
-    }
-
-    const standingsData = await standingsResponse.json();
-    const sheets = await sheetsResponse.json();
-
-    const rows = Array.isArray(standingsData)
-        ? standingsData
-        : standingsData.rows || [];
-
-    tournamentCache[tournamentId] = {
-        tournament: selectedTournament,
-        rows,
-        sheets
-    };
-
+  if (tournamentCache[tournamentId]) {
     return tournamentCache[tournamentId];
+  }
+
+  const selectedTournament = TOURNAMENT_DATA[tournamentId];
+
+  if (!selectedTournament) {
+    throw new Error("Torneio não encontrado.");
+  }
+
+  const [standingsResponse, sheetsResponse] = await Promise.all([
+    fetch(selectedTournament.standings),
+    fetch(selectedTournament.sheets),
+  ]);
+
+  if (!standingsResponse.ok || !sheetsResponse.ok) {
+    throw new Error("Não foi possível carregar os dados do torneio.");
+  }
+
+  const standingsData = await standingsResponse.json();
+  const sheets = await sheetsResponse.json();
+
+  const rows = Array.isArray(standingsData)
+    ? standingsData
+    : standingsData.rows || [];
+
+  tournamentCache[tournamentId] = {
+    tournament: selectedTournament,
+    rows,
+    sheets,
+  };
+
+  return tournamentCache[tournamentId];
 }
 
 async function loadTournamentList() {
-    try {
-        const response = await fetch("http://localhost:3000/tournaments");
+  try {
+    const response = await fetch("http://localhost:3000/tournaments");
 
-        if (!response.ok)
-            throw new Error("Não foi possível carregar os torneios.");
+    if (!response.ok) throw new Error("Não foi possível carregar os torneios.");
 
-        const tournaments = await response.json();
+    const tournaments = await response.json();
 
-        TOURNAMENT_DATA = Object.fromEntries(
-            tournaments.map(tournament => [tournament.id, tournament])
-        );
+    TOURNAMENT_DATA = Object.fromEntries(
+      tournaments.map((tournament) => [tournament.id, tournament]),
+    );
 
-        renderTournamentSelection();
+    renderTournamentSelection();
+  } catch (error) {
+    console.error("Erro ao carregar torneios:", error);
 
-    } catch (error) {
-        console.error("Erro ao carregar torneios:", error);
-
-        tournamentSelectionList.innerHTML = `
+    tournamentSelectionList.innerHTML = `
             <p class="text-danger">
                 Não foi possível carregar os torneios. Verifique se o servidor está ativo.
             </p>
         `;
-    }
+  }
 }
 
 // Monta os cards de seleção dos torneios.
 function renderTournamentSelection() {
-    tournamentSelectionList.innerHTML = Object.entries(TOURNAMENT_DATA)
-        .map(([id, tournament]) => `
+  tournamentSelectionList.innerHTML = Object.entries(TOURNAMENT_DATA)
+    .map(
+      ([id, tournament]) => `
             <div class="col-12 col-md-6">
                 <button
                     type="button"
@@ -121,22 +130,25 @@ function renderTournamentSelection() {
 
                 </button>
             </div>
-        `).join("");
+        `,
+    )
+    .join("");
 }
 
 // Abre a listagem de equipes de um torneio.
 async function selectTournament(tournamentId) {
-    const selectedTournament = TOURNAMENT_DATA[tournamentId];
+  selectedTournamentId = tournamentId;
+  const selectedTournament = TOURNAMENT_DATA[tournamentId];
 
-    if (!selectedTournament) return;
+  if (!selectedTournament) return;
 
-    tournamentSelection.classList.add("d-none");
-    tournamentTeams.classList.remove("d-none");
-    tournamentSection.classList.add("d-none");
+  tournamentSelection.classList.add("d-none");
+  tournamentTeams.classList.remove("d-none");
+  tournamentSection.classList.add("d-none");
 
-    selectedTournamentName.textContent = selectedTournament.name;
+  selectedTournamentName.textContent = selectedTournament.name;
 
-    tournamentTeamList.innerHTML = `
+  tournamentTeamList.innerHTML = `
         <div class="wl-card p-3">
             <p class="fs-xs text-slate-muted mb-0">
                 Carregando equipes...
@@ -144,31 +156,30 @@ async function selectTournament(tournamentId) {
         </div>
     `;
 
-    try {
-        const data = await loadTournamentData(tournamentId);
+  try {
+    const data = await loadTournamentData(tournamentId);
 
-        // Filtra somente jogadores com equipe publicada.
-        const availableTeams = data.rows.filter(row => {
-            const position = Number(row[0]);
-            const team = data.sheets[String(position)];
+    // Filtra somente jogadores com equipe publicada.
+    const availableTeams = data.rows.filter((row) => {
+      const position = Number(row[0]);
+      const team = data.sheets[String(position)];
 
-            return Number(row[6]) === 1 &&
-                Array.isArray(team) &&
-                team.length > 0;
-        });
+      return Number(row[6]) === 1 && Array.isArray(team) && team.length > 0;
+    });
 
-        if (availableTeams.length === 0) {
-            tournamentTeamList.textContent =
-                "Nenhuma equipe publicada neste torneio.";
+    if (availableTeams.length === 0) {
+      tournamentTeamList.textContent =
+        "Nenhuma equipe publicada neste torneio.";
 
-            return;
-        }
+      return;
+    }
 
-        tournamentTeamList.innerHTML = availableTeams.map(player => {
-            const position = Number(player[0]);
-            const team = data.sheets[String(position)];
+    tournamentTeamList.innerHTML = availableTeams
+      .map((player) => {
+        const position = Number(player[0]);
+        const team = data.sheets[String(position)];
 
-            return `
+        return `
                 <article
                     class="wl-card p-3"
                     data-open-team="${position}"
@@ -214,75 +225,77 @@ async function selectTournament(tournamentId) {
                     </div>
                 </article>
             `;
-        }).join("");
+      })
+      .join("");
 
-        window.watchlogFavorites.updateSaveTeamButtons();
+    window.watchlogFavorites.updateSaveTeamButtons();
+  } catch (error) {
+    console.error("Erro ao carregar torneio:", error);
 
-    } catch (error) {
-        console.error("Erro ao carregar torneio:", error);
-
-        tournamentTeamList.textContent =
-            "Não foi possível carregar as equipes deste torneio.";
-    }
+    tournamentTeamList.textContent =
+      "Não foi possível carregar as equipes deste torneio.";
+  }
 }
 
 // Abre os detalhes de uma equipe.
 async function openTournamentTeam(tournamentId, position) {
-    const selectedTournament = TOURNAMENT_DATA[tournamentId];
+  const selectedTournament = TOURNAMENT_DATA[tournamentId];
 
-    if (!selectedTournament) return;
+  if (!selectedTournament) return;
 
-    try {
-        const data = await loadTournamentData(tournamentId);
+  try {
+    const data = await loadTournamentData(tournamentId);
 
-        const player = data.rows.find(
-            row => Number(row[0]) === Number(position)
-        );
+    const player = data.rows.find((row) => Number(row[0]) === Number(position));
 
-        if (!player || Number(player[6]) !== 1) {
-            throw new Error("Equipe não disponível.");
-        }
+    if (!player || Number(player[6]) !== 1) {
+      throw new Error("Equipe não disponível.");
+    }
 
-        const team = data.sheets[String(position)];
+    const team = data.sheets[String(position)];
 
-        if (!Array.isArray(team) || team.length === 0) {
-            throw new Error("Equipe não disponível.");
-        }
+    if (!Array.isArray(team) || team.length === 0) {
+      throw new Error("Equipe não disponível.");
+    }
 
-        tournamentTeams.classList.add("d-none");
-        tournamentSection.classList.remove("d-none");
+    tournamentTeams.classList.add("d-none");
+    tournamentSection.classList.remove("d-none");
 
-        teamContainer.innerHTML = `
+    teamContainer.innerHTML = `
             <p class="fs-xs text-slate-muted">
                 Carregando detalhes da equipe...
             </p>
         `;
 
-        const tournamentPaste = buildTournamentPaste(team);
+    const tournamentPaste = buildTournamentPaste(team);
 
-        // Gera os cards dos Pokémon.
-        const pokemonCards = await Promise.all(
-            team.map(async pokemon => {
-                const imageUrl = await getOfficialArtwork(pokemon.s);
-                const pokemonName = formatPokemonName(pokemon.s);
+    // Gera os cards dos Pokémon.
+    const pokemonCards = await Promise.all(
+      team.map(async (pokemon) => {
+        const imageUrl = await getOfficialArtwork(pokemon.s);
+        const pokemonName = formatPokemonName(pokemon.s);
 
-                return `
+        return `
                     <div class="col-12 col-sm-6 col-xl-4">
                         <article class="wl-card-dark p-3 h-100">
 
                             <div class="d-flex justify-content-center mb-2">
-                                ${imageUrl ? `
+                                ${
+                                  imageUrl
+                                    ? `
                                     <img
                                         src="${escapeTournamentHTML(imageUrl)}"
                                         alt="${escapeTournamentHTML(pokemonName)}"
                                         class="img-fluid"
                                         style="height:140px; object-fit:contain;"
                                     >
-                                ` : `
+                                `
+                                    : `
                                     <span class="text-slate-muted fs-xs">
                                         Imagem indisponível no momento.
                                     </span>
-                                `}
+                                `
+                                }
                             </div>
 
                             <h3 class="h6 fw-bold text-white mb-3">
@@ -315,18 +328,22 @@ async function openTournamentTeam(tournamentId, position) {
                             </p>
 
                             <ul class="fs-xs text-slate-muted mb-0 ps-3">
-                                ${pokemon.moves.map(move => `
+                                ${pokemon.moves
+                                  .map(
+                                    (move) => `
                                     <li>${escapeTournamentHTML(move)}</li>
-                                `).join("")}
+                                `,
+                                  )
+                                  .join("")}
                             </ul>
 
                         </article>
                     </div>
                 `;
-            })
-        );
+      }),
+    );
 
-        teamContainer.innerHTML = `
+    teamContainer.innerHTML = `
             <div class="d-flex flex-column gap-3">
 
                 <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
@@ -372,170 +389,158 @@ async function openTournamentTeam(tournamentId, position) {
             </div>
         `;
 
-        // Abre o modal de exportação existente.
-        document.getElementById("wl-tournament-export")
-            .addEventListener("click", () => {
-                window.openPasteModalData({
-                    name: `Equipe — ${player[2]}`,
-                    format: "Pokémon Champions VGC",
-                    author: selectedTournament.name,
-                    replicaId: "Não disponível",
-                    paste: tournamentPaste
-                });
-            });
+    // Abre o modal de exportação existente.
+    document
+      .getElementById("wl-tournament-export")
+      .addEventListener("click", () => {
+        window.openPasteModalData({
+          name: `Equipe — ${player[2]}`,
+          format: "Pokémon Champions VGC",
+          author: selectedTournament.name,
+          replicaId: "Não disponível",
+          paste: tournamentPaste,
+        });
+      });
 
-        document.getElementById("wl-back-to-team-list")
-            .addEventListener("click", () => {
-                tournamentSection.classList.add("d-none");
-                tournamentTeams.classList.remove("d-none");
-            });
+    document
+      .getElementById("wl-back-to-team-list")
+      .addEventListener("click", () => {
+        tournamentSection.classList.add("d-none");
+        tournamentTeams.classList.remove("d-none");
+      });
+  } catch (error) {
+    console.error("Erro ao abrir equipe:", error);
 
-    } catch (error) {
-        console.error("Erro ao abrir equipe:", error);
-
-        teamContainer.textContent =
-            "Não foi possível carregar os detalhes da equipe.";
-    }
+    teamContainer.textContent =
+      "Não foi possível carregar os detalhes da equipe.";
+  }
 }
 
 // Busca a artwork oficial do Pokémon.
 async function getOfficialArtwork(slug) {
-    async function fetchArtwork(name) {
-        const response = await fetch(
-            `https://pokeapi.co/api/v2/pokemon/${name}`
-        );
+  async function fetchArtwork(name) {
+    const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${name}`);
 
-        if (!response.ok)
-            throw new Error(`Erro HTTP: ${response.status}`);
+    if (!response.ok) throw new Error(`Erro HTTP: ${response.status}`);
 
-        const data = await response.json();
+    const data = await response.json();
 
-        return data.sprites?.other?.["official-artwork"]?.front_default ?? null;
-    }
+    return data.sprites?.other?.["official-artwork"]?.front_default ?? null;
+  }
+
+  try {
+    let image = null;
 
     try {
-        let image = null;
-
-        try {
-            image = await fetchArtwork(slug);
-        } catch (error) {
-            console.warn(`Falha ao buscar artwork de ${slug}:`, error);
-        }
-
-        const artworkFallbacks = {
-            basculegion:
-                "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/902.png",
-
-            indeedee:
-                "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/876.png"
-        };
-
-        if (!image && artworkFallbacks[slug]) {
-            image = artworkFallbacks[slug];
-        }
-
-        return image ?? "";
-
+      image = await fetchArtwork(slug);
     } catch (error) {
-        console.warn(`Não foi possível carregar a artwork de ${slug}:`, error);
-        return "";
+      console.warn(`Falha ao buscar artwork de ${slug}:`, error);
     }
+
+    const artworkFallbacks = {
+      basculegion:
+        "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/902.png",
+
+      indeedee:
+        "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/876.png",
+    };
+
+    if (!image && artworkFallbacks[slug]) {
+      image = artworkFallbacks[slug];
+    }
+
+    return image ?? "";
+  } catch (error) {
+    console.warn(`Não foi possível carregar a artwork de ${slug}:`, error);
+    return "";
+  }
 }
 
 // Converte a equipe para o formato de texto de exportação.
 function buildTournamentPaste(team) {
-    return team.map(pokemon => {
-        const species = pokemon.s
-            .split("-")
-            .map(part => part.charAt(0).toUpperCase() + part.slice(1))
-            .join("-");
+  return team
+    .map((pokemon) => {
+      const species = pokemon.s
+        .split("-")
+        .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+        .join("-");
 
-        return [
-            `${species} @ ${pokemon.item}`,
-            `Ability: ${pokemon.ab}`,
-            `${pokemon.nature} Nature`,
-            pokemon.tera ? `Tera Type: ${pokemon.tera}` : "",
-            ...pokemon.moves.map(move => `- ${move}`)
-        ].filter(Boolean).join("\n");
-
-    }).join("\n\n");
+      return [
+        `${species} @ ${pokemon.item}`,
+        `Ability: ${pokemon.ab}`,
+        `${pokemon.nature} Nature`,
+        pokemon.tera ? `Tera Type: ${pokemon.tera}` : "",
+        ...pokemon.moves.map((move) => `- ${move}`),
+      ]
+        .filter(Boolean)
+        .join("\n");
+    })
+    .join("\n\n");
 }
 
 // Formata o nome da espécie para exibição.
 function formatPokemonName(slug) {
-    return slug
-        .split("-")
-        .map(part => part.charAt(0).toUpperCase() + part.slice(1))
-        .join(" ");
+  return slug
+    .split("-")
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ");
 }
 
 // Eventos da seleção dos torneios.
-tournamentSelectionList.addEventListener("click", event => {
-    const button = event.target.closest("[data-select-tournament]");
+tournamentSelectionList.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-select-tournament]");
 
-    if (!button) return;
+  if (!button) return;
 
-    selectTournament(button.dataset.selectTournament);
+  selectTournament(button.dataset.selectTournament);
 });
 
 // Eventos da listagem de equipes.
-tournamentTeamList.addEventListener("click", event => {
-    const saveButton = event.target.closest(".wl-save-team-btn");
+tournamentTeamList.addEventListener("click", (event) => {
+  const saveButton = event.target.closest(".wl-save-team-btn");
 
-    if (saveButton) {
-        event.stopPropagation();
+  if (saveButton) {
+    event.stopPropagation();
 
-        window.watchlogFavorites.toggleSaveTeam(
-            saveButton.dataset.teamId
-        );
+    window.watchlogFavorites.toggleSaveTeam(saveButton.dataset.teamId);
 
-        return;
-    }
+    return;
+  }
 
-    const teamCard = event.target.closest("[data-open-team]");
+  const teamCard = event.target.closest("[data-open-team]");
 
-    if (!teamCard) return;
+  if (!teamCard) return;
 
-    openTournamentTeam(
-        Object.keys(TOURNAMENT_DATA).find(id =>
-            !tournamentTeams.classList.contains("d-none") &&
-            id === selectedTournamentId
-        ),
-        teamCard.dataset.openTeam
-    );
+  openTournamentTeam(
+    Object.keys(TOURNAMENT_DATA).find(
+      (id) =>
+        !tournamentTeams.classList.contains("d-none") &&
+        id === selectedTournamentId,
+    ),
+    teamCard.dataset.openTeam,
+  );
 });
-
-// Guarda o torneio atualmente selecionado.
-let selectedTournamentId = null;
-
-// Seleciona o torneio e atualiza o estado atual.
-const originalSelectTournament = selectTournament;
-
-selectTournament = async function(tournamentId) {
-    selectedTournamentId = tournamentId;
-    await originalSelectTournament(tournamentId);
-};
 
 // Botão para voltar à seleção de torneios.
 backToTournaments.addEventListener("click", () => {
-    tournamentTeams.classList.add("d-none");
-    tournamentSection.classList.add("d-none");
-    tournamentSelection.classList.remove("d-none");
+  tournamentTeams.classList.add("d-none");
+  tournamentSection.classList.add("d-none");
+  tournamentSelection.classList.remove("d-none");
 
-    selectedTournamentId = null;
+  selectedTournamentId = null;
 });
 
 // Inicialização.
 async function initTournamentPage() {
-    await loadTournamentList();
+  await loadTournamentList();
 
-    // Compatibilidade com links antigos que já abrem um torneio.
-    if (initialTournament && TOURNAMENT_DATA[initialTournament]) {
-        await selectTournament(initialTournament);
-        if (initialPlace) {
-            openTournamentTeam(initialTournament, initialPlace);
-        }
+  // Compatibilidade com links antigos que já abrem um torneio.
+  if (initialTournament && TOURNAMENT_DATA[initialTournament]) {
+    await selectTournament(initialTournament);
+    if (initialPlace) {
+      openTournamentTeam(initialTournament, initialPlace);
     }
+  }
 }
 
 initTournamentPage();

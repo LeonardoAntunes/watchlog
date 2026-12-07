@@ -109,4 +109,4 @@ Para entender as regras de negócio, o escopo e a arquitetura técnica da aplica
 ![Detalhes do Pokémon](docs/imagens/Detalhes.png)
 
 ### Login e cadastro
-![Login e cadastro](docs/imagens/PefildoUsuario.png)
+![Login e cadastro](docs/imagens/PerfildoUsuario.png)

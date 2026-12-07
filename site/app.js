@@ -1839,10 +1839,16 @@
 
       console.log(`Dados carregados: ${pokemonName}`, dados);
     } catch (erro) {
-      console.error("Erro ao carregar dados competitivos:", erro);
-    } finally {
-      delete panel.dataset.apiLoading;
-    }
+    console.error("Erro ao carregar dados competitivos:", erro);
+
+    const errorMessage = document.createElement("div");
+
+    errorMessage.className = "alert alert-danger mt-3";
+    errorMessage.textContent =
+      "Não foi possível carregar os dados competitivos. Tente novamente mais tarde.";
+
+    panel.appendChild(errorMessage);
+  }
   }
 
   function renderPokemonBuilds(dados, panel) {

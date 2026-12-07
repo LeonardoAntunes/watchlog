@@ -93,3 +93,20 @@ Para entender as regras de negócio, o escopo e a arquitetura técnica da aplica
   - Mantenha o JSON Server e o Live Server em execução simultaneamente.
 - Acessar a versão publicada pelo GitHub Pages: `https://leonardoantunes.github.io/watchlog/`.
   - Observação: a versão publicada hospeda os arquivos estáticos do frontend. As funcionalidades que dependem do JSON Server exigem uma API hospedada separadamente.
+
+## Telas do projeto
+
+### Página inicial
+![Página inicial](docs/imagens/TelaPrincipal.png)
+
+### Times
+![Página de times](docs/imagens/Times.png)
+
+### Torneios
+![Página de torneios](docs/imagens/Torneios.png)
+
+### Detalhes do Pokémon
+![Detalhes do Pokémon](docs/imagens/Detalhes.png)
+
+### Login e cadastro
+![Login e cadastro](docs/imagens/PefildoUsuario.png)
